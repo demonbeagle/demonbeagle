@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inquiries · demonbeagle</title>
+  <meta name="description" content="demonbeagle">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="menu" aria-label="Principal">
+    <a class="marca degradado" href="/">demonbeagle</a>
+    <ul>
+      <li><a href="/info/">info</a></li>
+      <li><a href="/stock/">stock</a></li>
+      <li><a href="/inquiries/">inquiries</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>inquiries</h1>
+    <p>Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.</p>
+
+    <!-- Reemplaza TU_ID con el de tu formulario en formspree.io -->
+    <form action="https://formspree.io/f/TU_ID" method="POST">
+      <label>Nombre
+        <input type="text" name="nombre" required>
+      </label>
+      <label>Correo
+        <input type="email" name="correo" required>
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" required></textarea>
+      </label>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="anio">2026</span> demonbeagle</span>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

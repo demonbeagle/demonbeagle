@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=4">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
   <meta name="description" content="demonbeagle · piezas personalizadas">
+  <link rel="stylesheet" href="/css/menu.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -224,37 +225,12 @@
       letter-spacing: -0.02em;
     }
 
-    .galeria-cabecera nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
-
-    .galeria-cabecera nav a {
-      padding: 0.25rem 0;
-      font-weight: bold;
-      color: var(--texto-suave);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-
-    .galeria-cabecera nav a:hover,
-    .galeria-cabecera nav a:focus-visible {
-      color: var(--texto);
-      border-bottom-color: var(--ambar);
-    }
-
     /* ---------- Inicio (HOME) ---------- */
     .home {
       width: 100%;
       max-width: 78rem;
       margin: 0 auto;
       padding: 0 clamp(1rem, 3vw, 2.5rem);
-    }
-
-    .home-lema {
-      margin: 1.25rem 0 1.5rem;
-      text-align: center;
-      font-size: clamp(0.8rem, 1.7vw, 1.05rem);
-      font-weight: 700;
-      letter-spacing: 0.5em;
-      text-indent: 0.5em;
     }
 
     /* ---------- Carrusel ---------- */
@@ -275,14 +251,13 @@
     .pista {
       display: flex;
       gap: var(--hueco);
-      cursor: grab;
-      touch-action: pan-y;
+      cursor: default;
+      pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
       will-change: transform;
     }
 
-    .carrusel.arrastrando .pista { cursor: grabbing; }
 
     .pieza {
       flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--hueco)) / var(--visibles));
@@ -381,40 +356,45 @@
     <div class="velo"></div>
 
     <h1 class="metal">DEMONBEAGLE</h1>
-    <p class="lema">ARTE TEXTIL</p>
-    <button class="entrar" id="entrar" type="button">INGRESAR</button>
+    <p class="lema" data-i18n="portada.lema">ARTE TEXTIL</p>
+    <button class="entrar" id="entrar" type="button" data-i18n="portada.entrar">INGRESAR</button>
   </section>
 
   <!-- Galería de trabajos -->
   <section class="galeria" id="galeria" aria-label="Inicio" inert>
     <header class="galeria-cabecera">
-      <button class="marca metal" id="volver" type="button" aria-label="Volver a la portada">DEMONBEAGLE</button>
-      <nav aria-label="Principal">
-        <a href="#home" aria-current="page">HOME</a>
-        <a href="/stock/">STOCK</a>
-        <a href="/inquiries/">INQUIRIES</a>
+      <button class="marca metal" id="volver" type="button" aria-label="Volver a la portada" data-i18n-aria="portada.volver">DEMONBEAGLE</button>
+      <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
+      <nav class="panel" id="menu-panel" aria-label="Principal">
+        <ul>
+          <li><a href="#home" aria-current="page">HOME</a></li>
+          <li><a href="/stock/">STOCK</a></li>
+          <li><a href="/inquiries/">INQUIRIES</a></li>
+        </ul>
+        <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
     </header>
 
     <main class="home">
-      <p class="home-lema">ARTE TEXTIL HECHO A MANO</p>
 
       <!-- Las fotos del carrusel se agregan en la lista "piezas" del script, más abajo -->
-      <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Piezas hechas a mano">
+      <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Piezas hechas a mano" data-i18n-aria="home.carrusel">
         <div class="pista" id="pista"></div>
       </div>
 
       <section class="sobre" aria-labelledby="sobre-titulo">
-        <h2 id="sobre-titulo">ABOUT THE ARTIST</h2>
+        <h2 id="sobre-titulo" data-i18n="home.titulo">SOBRE EL ARTISTA</h2>
         <div class="sobre-fila">
           <div class="sobre-foto">
-            <img src="/img/artista.jpg" alt="El artista sosteniendo un tapete hecho a mano" width="800" height="1000" loading="lazy">
+            <img src="/img/artista.jpg" alt="El artista sosteniendo un tapete hecho a mano" data-i18n-alt="home.foto" width="800" height="1000" loading="lazy">
           </div>
           <div class="sobre-texto">
-            <p>Artista independiente de Mexicali, Baja California. Desde hace dos años convierte dibujos salidos de pesadillas, tatuajes y cultura de barrio en tapetes hechos completamente a mano, uno por uno, hilo por hilo.</p>
-            <p>Aquí no hay fábricas ni atajos: cada pieza nace de un boceto, se teje con paciencia y termina en tu piso, en tu pared o donde tu cuarto lo pida. Hecho a mano, hecho en Mexicali, hecho con muy mala idea.</p>
-            <p>Ah, y sí: también está bien guapo.</p>
-            <a class="cta" href="/inquiries/">¿QUIERES UNA PIEZA PROPIA? ESCRÍBEME &rarr;</a>
+            <p data-i18n="home.p1">Artista independiente de Mexicali, Baja California. Desde hace dos años convierte dibujos salidos de pesadillas, tatuajes y cultura de barrio en tapetes hechos completamente a mano, uno por uno, hilo por hilo.</p>
+            <p data-i18n="home.p2">Aquí no hay fábricas ni atajos: cada pieza nace de un boceto, se teje con paciencia y termina en tu piso, en tu pared o donde tu cuarto lo pida. Hecho a mano, hecho en Mexicali, hecho con muy mala idea.</p>
+            <p data-i18n="home.p3">Ah, y sí: también está bien guapo.</p>
+            <a class="cta" href="/inquiries/" data-i18n="home.cta">¿QUIERES UNA PIEZA PROPIA? ESCRÍBEME &rarr;</a>
           </div>
         </div>
       </section>
@@ -425,6 +405,8 @@
     </main>
   </section>
 
+  <script src="/js/idioma.js"></script>
+  <script src="/js/menu.js"></script>
   <script>
     /* ============================================================
        FOTOS DEL CARRUSEL
@@ -515,6 +497,7 @@
 
       function sincronizar() {
         var abierta = estaAbierta();
+        if (abierta && !cuerpo.classList.contains("abierto")) lanzarGiro();
         cuerpo.classList.toggle("abierto", abierta);
         landing.inert = abierta;
         galeria.inert = !abierta;
@@ -547,7 +530,7 @@
 
       /* ---------- Carrusel ----------
          Camina solo, despacio, y se repite sin fin (tres copias de la lista).
-         Se pausa al pasar el mouse. Se mueve a mano arrastrando con el mouse o deslizando el dedo. */
+        Solo se ve; no se puede manipular. */
       var vista = document.getElementById("carrusel");
       var pista = document.getElementById("pista");
       var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -556,17 +539,20 @@
       var n = piezas.length;
       var paso = 0, ancho = 0;     // ancho de una pieza + hueco, y de una copia completa
       var pos = 0;                 // posición actual (se acumula; se usa con módulo)
-            var arrastre = null;
-      var encima = false;
-      var antes = performance.now();
+            var antes = performance.now();
+      var giro = giro || 0;                // velocidad extra de la entrada (px/s); se apaga sola
+      var GIRO_INICIAL = 4500;     // qué tan fuerte arranca el trompo
+      var GIRO_FRENADO = 0.7;      // segundos que tarda en calmarse (más alto = frena más lento)
+      function lanzarGiro() { if (!reducir) giro = GIRO_INICIAL; }
 
-      function crearPieza(p, clon) {
+      function crearPieza(p, clon, i) {
         var fig = document.createElement("figure");
         fig.className = "pieza";
         if (clon) fig.setAttribute("aria-hidden", "true");
         var img = document.createElement("img");
         img.src = p.src;
         img.alt = clon ? "" : p.alt;
+        if (!clon) img.setAttribute("data-i18n-alt", "obra." + i);
         img.draggable = false;
         img.decoding = "async";
         fig.appendChild(img);
@@ -574,8 +560,10 @@
       }
 
       for (var copia = 0; copia < 3; copia++) {
-        piezas.forEach(function (p) { pista.appendChild(crearPieza(p, copia !== 1)); });
+        piezas.forEach(function (p, i) { pista.appendChild(crearPieza(p, copia !== 1, i)); });
       }
+
+      if (window.idioma) window.idioma.aplicar();
 
       function medir() {
         var primera = pista.children[0];
@@ -592,27 +580,13 @@
         pista.style.transform = "translate3d(" + (-(ancho + mod(pos))) + "px,0,0)";
       }
 
-      vista.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") encima = true; });
-      vista.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") encima = false; });
-
-      vista.addEventListener("pointerdown", function (e) {
-        if ((e.pointerType === "mouse" && e.button !== 0)) return;
-        arrastre = { x: e.clientX, pos: pos };
-        vista.classList.add("arrastrando");
-        try { vista.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      vista.addEventListener("pointermove", function (e) {
-        if (arrastre) pos = arrastre.pos - (e.clientX - arrastre.x);
-      });
-      function soltar() { arrastre = null; vista.classList.remove("arrastrando"); }
-      vista.addEventListener("pointerup", soltar);
-      vista.addEventListener("pointercancel", soltar);
 
       function cuadro(t) {
         var dt = Math.min((t - antes) / 1000, 0.1);
         antes = t;
         if (cuerpo.classList.contains("abierto") && ancho) {
-          if (!reducir && !encima && !arrastre && !document.hidden) {
+          if (giro > 1) { pos += giro * dt; giro *= Math.exp(-dt / GIRO_FRENADO * 1.0); if (giro < 30) giro = 0; }
+          else if (!reducir && !document.hidden) {
             pos += VELOCIDAD * dt;
           }
           pintar();

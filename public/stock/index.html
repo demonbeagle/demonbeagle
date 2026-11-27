@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
   <meta name="description" content="demonbeagle">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/menu.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -17,23 +18,29 @@
 <body>
   <nav class="menu" aria-label="Principal">
     <a class="marca metal" href="/">DEMONBEAGLE</a>
-    <ul>
-      <li><a href="/#home">HOME</a></li>
-      <li><a href="/stock/">STOCK</a></li>
-      <li><a href="/inquiries/">INQUIRIES</a></li>
-    </ul>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
+    <div class="panel" id="menu-panel">
+      <ul>
+        <li><a href="/#home">HOME</a></li>
+        <li><a href="/stock/">STOCK</a></li>
+        <li><a href="/inquiries/">INQUIRIES</a></li>
+      </ul>
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </nav>
 
   <main>
     <h1>stock</h1>
-    <p>Piezas disponibles.</p>
+    <p data-i18n="stock.intro">Piezas disponibles.</p>
 
     <div class="rejilla">
       <article class="pieza">
-        <div class="foto"><img src="/img/ytek.png" alt="Descripción de la pieza" loading="lazy"></div>
+        <div class="foto"><img src="/img/ytek.png" alt="Descripción de la pieza" data-i18n-alt="stock.foto" loading="lazy"></div>
         <div class="datos">
           <h2>YTEK x DEMONBEAGLE</h2>
-          <p>Saludos cordiales</p>
+          <p data-i18n="stock.ytek">Saludos cordiales</p>
         </div>
       </article>
     </div>
@@ -42,6 +49,8 @@
   <footer>
     <span>&copy; <span id="anio">2026</span> demonbeagle</span>
   </footer>
+  <script src="/js/idioma.js"></script>
+  <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
 </body>
 </html>

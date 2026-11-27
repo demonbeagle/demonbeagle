@@ -10,39 +10,48 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
   <meta name="description" content="demonbeagle">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/menu.css">
 </head>
 <body>
   <nav class="menu" aria-label="Principal">
     <a class="marca metal" href="/">DEMONBEAGLE</a>
-    <ul>
-      <li><a href="/#home">HOME</a></li>
-      <li><a href="/stock/">STOCK</a></li>
-      <li><a href="/inquiries/">INQUIRIES</a></li>
-    </ul>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
+    <div class="panel" id="menu-panel">
+      <ul>
+        <li><a href="/#home">HOME</a></li>
+        <li><a href="/stock/">STOCK</a></li>
+        <li><a href="/inquiries/">INQUIRIES</a></li>
+      </ul>
+      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </nav>
 
   <main>
     <h1>inquiries</h1>
-    <p>Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.</p>
+    <p data-i18n="inq.intro">Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.</p>
 
     <!-- Reemplaza TU_ID con el de tu formulario en formspree.io -->
     <form action="https://formspree.io/f/TU_ID" method="POST">
-      <label>Nombre
+      <label><span data-i18n="inq.nombre">Nombre</span>
         <input type="text" name="nombre" required>
       </label>
-      <label>Correo
+      <label><span data-i18n="inq.correo">Correo</span>
         <input type="email" name="correo" required>
       </label>
-      <label>Mensaje
+      <label><span data-i18n="inq.mensaje">Mensaje</span>
         <textarea name="mensaje" required></textarea>
       </label>
-      <button type="submit">Enviar</button>
+      <button type="submit" data-i18n="inq.enviar">Enviar</button>
     </form>
   </main>
 
   <footer>
     <span>&copy; <span id="anio">2026</span> demonbeagle</span>
   </footer>
+  <script src="/js/idioma.js"></script>
+  <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
 </body>
 </html>

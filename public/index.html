@@ -184,6 +184,10 @@
 
     body.abierto .landing { transform: translateY(-100%); }
 
+    /* Sin animación al regresar desde otra página */
+    body.sin-anim .landing,
+    body.sin-anim .galeria { transition: none !important; }
+
     /* ---------- Galería ---------- */
     .galeria {
       position: fixed;
@@ -367,9 +371,9 @@
       <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
       <nav class="panel" id="menu-panel" aria-label="Principal">
         <ul>
-          <li><a href="#home" aria-current="page">HOME</a></li>
-          <li><a href="/stock/">STOCK</a></li>
-          <li><a href="/inquiries/">INQUIRIES</a></li>
+          <li><a href="#home" aria-current="page" data-i18n="nav.home">HOME</a></li>
+          <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
+          <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
         </ul>
         <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
           <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -495,9 +499,16 @@
         return window.location.hash === "#home" || window.location.hash === "#trabajos";
       }
 
+      /* La animación de entrada (portada subiendo + trompo) solo se ve la primera vez.
+         Si ya entraste y regresas desde STOCK o CUSTOMS, el inicio aparece directo. */
+      var yaEntro = false;
+      try { yaEntro = sessionStorage.getItem("dentro") === "1"; } catch (_) {}
+      if (yaEntro && estaAbierta()) cuerpo.classList.add("sin-anim");
+
       function sincronizar() {
         var abierta = estaAbierta();
-        if (abierta && !cuerpo.classList.contains("abierto")) lanzarGiro();
+        if (abierta) { try { sessionStorage.setItem("dentro", "1"); } catch (_) {} }
+        if (abierta && !cuerpo.classList.contains("abierto") && !cuerpo.classList.contains("sin-anim")) lanzarGiro();
         cuerpo.classList.toggle("abierto", abierta);
         landing.inert = abierta;
         galeria.inert = !abierta;
@@ -520,6 +531,9 @@
       btnVolver.addEventListener("click", volver);
       window.addEventListener("hashchange", sincronizar);
       sincronizar();
+      if (cuerpo.classList.contains("sin-anim")) {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { cuerpo.classList.remove("sin-anim"); }); });
+      }
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && cuerpo.classList.contains("abierto")) volver();

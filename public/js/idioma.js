@@ -8,6 +8,9 @@
 (function () {
   var TEXTOS = {
     es: {
+      "nav.home": "INICIO",
+      "nav.stock": "CATÁLOGO",
+      "nav.customs": "CUSTOMS",
       "menu.abrir": "Abrir menú",
       "menu.idioma": "Idioma",
       "portada.lema": "ARTE TEXTIL",
@@ -39,6 +42,9 @@
       "inq.enviar": "Enviar"
     },
     en: {
+      "nav.home": "HOME",
+      "nav.stock": "STOCK",
+      "nav.customs": "CUSTOMS",
       "menu.abrir": "Open menu",
       "menu.idioma": "Language",
       "portada.lema": "TEXTILE ART",

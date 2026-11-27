@@ -223,113 +223,134 @@
       border-bottom-color: var(--ambar);
     }
 
-    .rejilla {
-      columns: 16rem;
-      column-gap: 1rem;
-      padding: 1rem clamp(1rem, 3vw, 2.5rem) 4rem;
+    /* ---------- Inicio (HOME) ---------- */
+    .home {
+      width: 100%;
+      max-width: 78rem;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2.5rem);
     }
 
-    .obra {
-      margin: 0 0 1rem;
-      break-inside: avoid;
+    .home-lema {
+      margin: 1.25rem 0 1.5rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 1.7vw, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
     }
 
-    .obra button {
+    /* ---------- Carrusel ---------- */
+    .carrusel {
+      --regla: #4a4256;
+      --hueco: clamp(0.75rem, 2vw, 1.5rem);
+      --visibles: 1.35;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1rem, 2.5vw, 1.75rem) 0;
+      border-top: 1px solid var(--regla);
+      border-bottom: 1px solid var(--regla);
+    }
+
+    @media (min-width: 640px)  { .carrusel { --visibles: 2.2; } }
+    @media (min-width: 960px)  { .carrusel { --visibles: 3; } }
+
+    .pista {
+      display: flex;
+      gap: var(--hueco);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform;
+    }
+
+    .carrusel.arrastrando .pista { cursor: grabbing; }
+
+    .pieza {
+      flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--hueco)) / var(--visibles));
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--linea);
+    }
+
+    .pieza img {
       display: block;
       width: 100%;
-      padding: 0;
-      background: var(--linea);
-      border: 0;
-      border-radius: 3px;
-      overflow: hidden;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      filter: brightness(0.92);
+      transition: filter 0.5s;
     }
 
-    .obra img {
+    .carrusel:hover .pieza img { filter: brightness(1); }
+
+    /* ---------- Sobre el artista ---------- */
+    .sobre { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 6rem); }
+
+    .sobre h2 {
+      margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+      text-align: center;
+      font-size: clamp(1.5rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .sobre-fila {
+      display: grid;
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .sobre-foto img {
       display: block;
       width: 100%;
       height: auto;
-      transition: transform 0.8s var(--curva), opacity 0.4s;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
     }
 
-    .obra button:hover img,
-    .obra button:focus-visible img { transform: scale(1.03); opacity: 0.9; }
+    .sobre-texto p {
+      max-width: 50ch;
+      margin: 0 0 1.15rem;
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      line-height: 1.85;
+    }
 
-    .obra figcaption {
-      padding-top: 0.45rem;
+    .sobre-texto .cta {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ambar);
+    }
+
+    .sobre-texto .cta:hover, .sobre-texto .cta:focus-visible { color: var(--ambar); }
+
+    @media (max-width: 700px) {
+      .sobre-fila { grid-template-columns: 1fr; }
+      .sobre-foto { max-width: 20rem; margin: 0 auto; }
+    }
+
+    .home-pie {
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid var(--linea);
       color: var(--texto-suave);
       font-size: 0.85rem;
     }
-
-    /* Aparece cuando todavía no hay foto en esa ruta */
-    .vacia {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 4 / 5;
-      padding: 1rem;
-      color: var(--texto-suave);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    /* ---------- Visor (ampliar una obra) ---------- */
-    .visor {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--texto);
-    }
-
-    .visor::backdrop { background: rgba(10, 8, 13, 0.94); }
-
-    .visor-marco {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      width: 100%;
-      height: 100%;
-      padding: clamp(1rem, 4vw, 3rem);
-    }
-
-    .visor-lienzo { display: grid; place-items: center; min-height: 0; }
-
-    .visor-lienzo img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .visor-pie {
-      padding-top: 1rem;
-      color: var(--texto-suave);
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    .visor button {
-      position: absolute;
-      padding: 0.8rem 1rem;
-      background: none;
-      border: 0;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      color: var(--texto-suave);
-    }
-
-    .visor button:hover, .visor button:focus-visible { color: var(--texto); }
-
-    .visor .cerrar { top: 0.5rem; right: 0.75rem; }
-    .visor .anterior { left: 0.25rem; top: 50%; transform: translateY(-50%); }
-    .visor .siguiente { right: 0.25rem; top: 50%; transform: translateY(-50%); }
 
     /* ---------- Movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
       .metal, .landing h1, .lema, .entrar { animation: none; }
       .fondo-video { display: none; }
       .landing, .galeria, body.abierto .galeria { transition-duration: 0.01s; }
-      .obra img { transition: none; }
     }
   </style>
 </head>
@@ -348,94 +369,73 @@
   </section>
 
   <!-- Galería de trabajos -->
-  <section class="galeria" id="galeria" aria-label="Trabajos realizados" inert>
+  <section class="galeria" id="galeria" aria-label="Inicio" inert>
     <header class="galeria-cabecera">
       <button class="marca metal" id="volver" type="button" aria-label="Volver a la portada">DEMONBEAGLE</button>
       <nav aria-label="Principal">
-        <a href="/info/">INFO</a>
+        <a href="#home" aria-current="page">HOME</a>
         <a href="/stock/">STOCK</a>
         <a href="/inquiries/">INQUIRIES</a>
       </nav>
     </header>
-    <div class="rejilla" id="rejilla"></div>
-  </section>
 
-  <!-- Visor -->
-  <dialog class="visor" id="visor" aria-label="Obra ampliada">
-    <div class="visor-marco">
-      <div class="visor-lienzo"><img id="visor-img" alt=""></div>
-      <p class="visor-pie" id="visor-pie"></p>
-    </div>
-    <button class="cerrar" id="cerrar" type="button">cerrar</button>
-    <button class="anterior" id="anterior" type="button" aria-label="Obra anterior">anterior</button>
-    <button class="siguiente" id="siguiente" type="button" aria-label="Obra siguiente">siguiente</button>
-  </dialog>
+    <main class="home">
+      <p class="home-lema">ARTE TEXTIL HECHO A MANO</p>
+
+      <!-- Las fotos del carrusel se agregan en la lista "piezas" del script, más abajo -->
+      <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Piezas hechas a mano">
+        <div class="pista" id="pista"></div>
+      </div>
+
+      <section class="sobre" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo">ABOUT THE ARTIST</h2>
+        <div class="sobre-fila">
+          <div class="sobre-foto">
+            <img src="/img/artista.jpg" alt="El artista sosteniendo un tapete hecho a mano" width="800" height="1000" loading="lazy">
+          </div>
+          <div class="sobre-texto">
+            <p>Artista independiente de Mexicali, Baja California. Desde hace dos años convierte dibujos salidos de pesadillas, tatuajes y cultura de barrio en tapetes hechos completamente a mano, uno por uno, hilo por hilo.</p>
+            <p>Aquí no hay fábricas ni atajos: cada pieza nace de un boceto, se teje con paciencia y termina en tu piso, en tu pared o donde tu cuarto lo pida. Hecho a mano, hecho en Mexicali, hecho con muy mala idea.</p>
+            <p>Ah, y sí: también está bien guapo.</p>
+            <a class="cta" href="/inquiries/">¿QUIERES UNA PIEZA PROPIA? ESCRÍBEME &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="home-pie">
+        &copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.
+      </footer>
+    </main>
+  </section>
 
   <script>
     /* ============================================================
-       TUS TRABAJOS
-       Guarda las fotos en public/img/obras/ y agrega una línea por obra.
-       src    → ruta de la foto (siempre empieza con /img/obras/)
-       alt    → descripción corta de lo que se ve (accesibilidad)
-       titulo → texto opcional que aparece debajo de la foto
+       FOTOS DEL CARRUSEL
+       Guarda las fotos en public/img/carrusel/ y agrega una línea por pieza.
+       Tamaño ideal: 900 x 1125 px (formato 4:5), peso menor a 400 KB.
+       src → ruta de la foto (siempre empieza con /img/carrusel/)
+       alt → descripción corta de lo que se ve
        ============================================================ */
-    var obras = [
-      { src: "/img/obras/obra-01.jpg", alt: "Descripción de la obra 1", titulo: "Obra 01" },
-      { src: "/img/obras/obra-02.jpg", alt: "Descripción de la obra 2", titulo: "Obra 02" },
-      { src: "/img/obras/obra-03.jpg", alt: "Descripción de la obra 3", titulo: "Obra 03" },
-      { src: "/img/obras/obra-04.jpg", alt: "Descripción de la obra 4", titulo: "Obra 04" },
-      { src: "/img/obras/obra-05.jpg", alt: "Descripción de la obra 5", titulo: "Obra 05" },
-      { src: "/img/obras/obra-06.jpg", alt: "Descripción de la obra 6", titulo: "Obra 06" }
+    var piezas = [
+      { src: "/img/carrusel/obra-01.jpg", alt: "Tapete YTEK x DEMONBEAGLE: monstruo amarillo y rojo sobre fondo negro" },
+      { src: "/img/carrusel/obra-02.jpg", alt: "Tapete de dos fauces con colmillos, en rojo, negro y dorado" },
+      { src: "/img/carrusel/obra-03.jpg", alt: "Tapete con rostros y flamas, junto a un beagle" },
+      { src: "/img/carrusel/obra-04.jpg", alt: "Tapete de diablito rojo con corona amarilla" },
+      { src: "/img/carrusel/obra-05.jpg", alt: "Tapete tribal dorado con tres gemas rosas" },
+      { src: "/img/carrusel/obra-06.jpg", alt: "Tapete circular naranja con un rostro de bulldog" },
+      { src: "/img/carrusel/obra-07.jpg", alt: "Tapete de un niño robot, mitad piel y mitad mecanismos" },
+      { src: "/img/carrusel/obra-08.jpg", alt: "Tapete con un escudo negro y un toro dorado" },
+      { src: "/img/carrusel/obra-09.jpg", alt: "Tapete negro y blanco con la leyenda Parental Advisory" }
     ];
 
     (function () {
       var cuerpo = document.body;
       var landing = document.getElementById("landing");
       var galeria = document.getElementById("galeria");
-      var rejilla = document.getElementById("rejilla");
       var btnEntrar = document.getElementById("entrar");
       var btnVolver = document.getElementById("volver");
       var fondoVideo = document.getElementById("fondo-video");
-      var visor = document.getElementById("visor");
-      var visorImg = document.getElementById("visor-img");
-      var visorPie = document.getElementById("visor-pie");
-      var actual = 0;
       var temporizadorVideo;
-
-      /* ---------- Dibuja la galería ---------- */
-      obras.forEach(function (obra, i) {
-        var figura = document.createElement("figure");
-        figura.className = "obra";
-
-        var boton = document.createElement("button");
-        boton.type = "button";
-        boton.setAttribute("aria-label", "Ampliar: " + (obra.titulo || obra.alt));
-
-        var img = document.createElement("img");
-        img.src = obra.src;
-        img.alt = obra.alt || "";
-        img.loading = "lazy";
-        img.addEventListener("error", function () {
-          obra.fallo = true;           // todavía no existe esa foto
-          boton.disabled = true;
-          boton.innerHTML = "";
-          var hueco = document.createElement("div");
-          hueco.className = "vacia";
-          hueco.textContent = obra.titulo || "Aquí irá una obra";
-          boton.appendChild(hueco);
-        });
-
-        boton.appendChild(img);
-        boton.addEventListener("click", function () { abrirVisor(i); });
-        figura.appendChild(boton);
-
-        if (obra.titulo) {
-          var pie = document.createElement("figcaption");
-          pie.textContent = obra.titulo;
-          figura.appendChild(pie);
-        }
-        rejilla.appendChild(figura);
-      });
 
       /* ---------- Video: bucle continuo ---------- */
       function reproducir() {
@@ -467,9 +467,13 @@
         }
       }
 
-      /* ---------- Portada ⇄ galería ---------- */
+      /* ---------- Portada ⇄ inicio ---------- */
+      function estaAbierta() {
+        return window.location.hash === "#home" || window.location.hash === "#trabajos";
+      }
+
       function sincronizar() {
-        var abierta = window.location.hash === "#trabajos";
+        var abierta = estaAbierta();
         cuerpo.classList.toggle("abierto", abierta);
         landing.inert = abierta;
         galeria.inert = !abierta;
@@ -477,7 +481,7 @@
         if (abierta) { galeria.scrollTop = 0; btnVolver.focus({ preventScroll: true }); }
       }
 
-      function entrar() { window.location.hash = "trabajos"; }
+      function entrar() { window.location.hash = "home"; }
 
       function volver() {
         history.pushState(null, "", window.location.pathname + window.location.search);
@@ -490,40 +494,96 @@
       window.addEventListener("hashchange", sincronizar);
       sincronizar();
 
-      /* ---------- Visor ---------- */
-      function mostrar(i) {
-        actual = i;
-        visorImg.src = obras[i].src;
-        visorImg.alt = obras[i].alt || "";
-        visorPie.textContent = obras[i].titulo || "";
-      }
-
-      function abrirVisor(i) { mostrar(i); visor.showModal(); }
-
-      function mover(paso) {
-        var n = actual;
-        for (var k = 0; k < obras.length; k++) {
-          n = (n + paso + obras.length) % obras.length;
-          if (!obras[n].fallo) { mostrar(n); return; }
-        }
-      }
-
-      document.getElementById("cerrar").addEventListener("click", function () { visor.close(); });
-      document.getElementById("anterior").addEventListener("click", function () { mover(-1); });
-      document.getElementById("siguiente").addEventListener("click", function () { mover(1); });
-
-      visor.addEventListener("click", function (e) {
-        if (e.target === visor) visor.close();   // clic en el fondo
-      });
-
       document.addEventListener("keydown", function (e) {
-        if (visor.open) {
-          if (e.key === "ArrowLeft") mover(-1);
-          if (e.key === "ArrowRight") mover(1);
-        } else if (e.key === "Escape" && cuerpo.classList.contains("abierto")) {
-          volver();
-        }
+        if (e.key === "Escape" && cuerpo.classList.contains("abierto")) volver();
       });
+
+      var anio = document.getElementById("anio");
+      if (anio) anio.textContent = new Date().getFullYear();
+
+      /* ---------- Carrusel ----------
+         Camina solo, despacio, y se repite sin fin (tres copias de la lista).
+         Se pausa al pasar el mouse. Se mueve a mano arrastrando con el mouse o deslizando el dedo. */
+      var vista = document.getElementById("carrusel");
+      var pista = document.getElementById("pista");
+      var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var VELOCIDAD = 28;          // píxeles por segundo; baja el número para ir más lento
+      var n = piezas.length;
+      var paso = 0, ancho = 0;     // ancho de una pieza + hueco, y de una copia completa
+      var pos = 0;                 // posición actual (se acumula; se usa con módulo)
+            var arrastre = null;
+      var encima = false;
+      var antes = performance.now();
+
+      function crearPieza(p, clon) {
+        var fig = document.createElement("figure");
+        fig.className = "pieza";
+        if (clon) fig.setAttribute("aria-hidden", "true");
+        var img = document.createElement("img");
+        img.src = p.src;
+        img.alt = clon ? "" : p.alt;
+        img.draggable = false;
+        img.decoding = "async";
+        fig.appendChild(img);
+        return fig;
+      }
+
+      for (var copia = 0; copia < 3; copia++) {
+        piezas.forEach(function (p) { pista.appendChild(crearPieza(p, copia !== 1)); });
+      }
+
+      function medir() {
+        var primera = pista.children[0];
+        if (!primera) return;
+        var hueco = parseFloat(getComputedStyle(pista).columnGap) || 0;
+        paso = primera.getBoundingClientRect().width + hueco;
+        ancho = paso * n;
+      }
+
+      function mod(x) { return ((x % ancho) + ancho) % ancho; }
+
+      function pintar() {
+        if (!ancho) return;
+        pista.style.transform = "translate3d(" + (-(ancho + mod(pos))) + "px,0,0)";
+      }
+
+      vista.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") encima = true; });
+      vista.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") encima = false; });
+
+      vista.addEventListener("pointerdown", function (e) {
+        if ((e.pointerType === "mouse" && e.button !== 0)) return;
+        arrastre = { x: e.clientX, pos: pos };
+        vista.classList.add("arrastrando");
+        try { vista.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      vista.addEventListener("pointermove", function (e) {
+        if (arrastre) pos = arrastre.pos - (e.clientX - arrastre.x);
+      });
+      function soltar() { arrastre = null; vista.classList.remove("arrastrando"); }
+      vista.addEventListener("pointerup", soltar);
+      vista.addEventListener("pointercancel", soltar);
+
+      function cuadro(t) {
+        var dt = Math.min((t - antes) / 1000, 0.1);
+        antes = t;
+        if (cuerpo.classList.contains("abierto") && ancho) {
+          if (!reducir && !encima && !arrastre && !document.hidden) {
+            pos += VELOCIDAD * dt;
+          }
+          pintar();
+        }
+        requestAnimationFrame(cuadro);
+      }
+
+      medir();
+      window.addEventListener("resize", function () {
+        var relativo = ancho ? mod(pos) / ancho : 0;
+        medir();
+        pos = relativo * ancho;
+        pintar();
+      });
+      requestAnimationFrame(cuadro);
     })();
   </script>
 </body>

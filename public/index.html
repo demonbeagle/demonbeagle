@@ -35,9 +35,13 @@
     }
 
     a { color: inherit; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
     :focus-visible { outline: 2px solid var(--ambar); outline-offset: 4px; }
+
+    /* Al cambiar de portada a inicio el foco se pasa a la sección, no al logo,
+       así no aparece el cuadro naranja. */
+    .landing:focus, .galeria:focus { outline: none; }
 
     /* ---------- Texto metálico ----------
        Capa 1: brillo vertical fijo (luz arriba, sombra abajo) que da volumen.
@@ -99,6 +103,19 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    /* Nunca mostrar controles ni el botón de play del navegador (iPhone / Safari) */
+    .fondo-video { pointer-events: none; }
+    .fondo-video::-webkit-media-controls,
+    .fondo-video::-webkit-media-controls-enclosure,
+    .fondo-video::-webkit-media-controls-panel,
+    .fondo-video::-webkit-media-controls-play-button,
+    .fondo-video::-webkit-media-controls-start-playback-button,
+    .fondo-video::-webkit-media-controls-overlay-play-button {
+      display: none !important;
+      opacity: 0 !important;
+      -webkit-appearance: none;
     }
 
     /* Velo oscuro para que el texto se lea sobre el video */
@@ -358,7 +375,7 @@
 
   <!-- Portada -->
   <section class="landing" id="landing">
-    <video class="fondo-video" id="fondo-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <video class="fondo-video" id="fondo-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="/img/poster.jpg" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" aria-hidden="true">
       <source src="/video/video.mp4" type="video/mp4">
     </video>
     <div class="velo"></div>
@@ -437,13 +454,37 @@
       var fondoVideo = document.getElementById("fondo-video");
       var temporizadorVideo;
 
-      /* ---------- Video: bucle continuo ---------- */
+      /* ---------- Video: bucle continuo y arranque forzado ----------
+         Los navegadores solo dejan reproducir solo un video sin sonido, así que
+         se fuerza "muted" y se vuelve a intentar en cada oportunidad: al cargar,
+         al volver a la pestaña y en el primer toque o movimiento del usuario
+         (iPhone con ahorro de batería bloquea el arranque hasta ese primer toque). */
+      fondoVideo.muted = true;
+      fondoVideo.defaultMuted = true;
+      fondoVideo.setAttribute("muted", "");
+      fondoVideo.playsInline = true;
+      fondoVideo.setAttribute("playsinline", "");
+      fondoVideo.setAttribute("webkit-playsinline", "");
+      fondoVideo.controls = false;
+      fondoVideo.loop = true;
+
       function reproducir() {
+        if (cuerpo.classList.contains("abierto")) return;
         var intento = fondoVideo.play();
         if (intento && intento.catch) intento.catch(function () {});
       }
 
-      fondoVideo.loop = true;
+      ["loadedmetadata", "loadeddata", "canplay", "suspend", "stalled", "pause"].forEach(function (nombre) {
+        fondoVideo.addEventListener(nombre, reproducir);
+      });
+
+      ["touchstart", "touchend", "pointerdown", "click", "keydown", "scroll", "wheel", "mousemove"].forEach(function (nombre) {
+        document.addEventListener(nombre, reproducir, { passive: true, capture: true });
+      });
+
+      window.addEventListener("pageshow", reproducir);
+      window.addEventListener("load", reproducir);
+      reproducir();
 
       // Respaldo: si el navegador llega al final y se detiene, vuelve a empezar
       fondoVideo.addEventListener("ended", function () {
@@ -478,7 +519,7 @@
         landing.inert = abierta;
         galeria.inert = !abierta;
         controlarVideo(abierta);
-        if (abierta) { galeria.scrollTop = 0; btnVolver.focus({ preventScroll: true }); }
+        if (abierta) { galeria.scrollTop = 0; galeria.focus({ preventScroll: true }); }
       }
 
       function entrar() { window.location.hash = "home"; }
@@ -486,8 +527,11 @@
       function volver() {
         history.pushState(null, "", window.location.pathname + window.location.search);
         sincronizar();
-        btnEntrar.focus({ preventScroll: true });
+        landing.focus({ preventScroll: true });
       }
+
+      landing.setAttribute("tabindex", "-1");
+      galeria.setAttribute("tabindex", "-1");
 
       btnEntrar.addEventListener("click", entrar);
       btnVolver.addEventListener("click", volver);

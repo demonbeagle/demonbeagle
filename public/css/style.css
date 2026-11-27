@@ -22,6 +22,7 @@ body {
   color: var(--texto);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 a { color: inherit; }
@@ -112,8 +113,11 @@ main p { max-width: 60ch; color: var(--texto-suave); }
 
 /* Portada */
 .portada {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
   min-height: 60vh;
   text-align: center;
 }
@@ -193,7 +197,22 @@ footer {
   font-size: 0.85rem;
 }
 
+.foto-portada {
+  display: block;
+  width: min(80%, 40rem);   /* antes: min(90%, 40rem) */
+  height: auto;
+  border-radius: 4px;
+  animation: vaiven 1s ease-in-out infinite alternate;
+}
+
+@keyframes vaiven {
+  from { transform: translateX(-8%); }
+  to   { transform: translateX(8%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .degradado { animation: none; }
+  .foto-portada { animation: none; }
   html { scroll-behavior: auto; }
 }
+

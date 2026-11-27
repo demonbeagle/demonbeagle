@@ -23,7 +23,7 @@ body {
   background: var(--fondo);
   color: var(--texto);
   font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  line-height: 1.6;
+  line-height: 1.5;
   overflow-x: clip;
 }
 
@@ -76,6 +76,7 @@ a { color: inherit; }
 }
 
 .menu ul a {
+  display: block;
   text-decoration: none;
   color: var(--texto-suave);
   padding: 0.25rem 0;

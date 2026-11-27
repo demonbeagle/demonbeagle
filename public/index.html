@@ -4,29 +4,521 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>demonbeagle</title>
-  <meta name="description" content="demonbeagle">
-  <link rel="stylesheet" href="/css/style.css">
+  <meta name="description" content="demonbeagle · piezas personalizadas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #15111a;
+      --texto: #f2ece4;
+      --texto-suave: #a89fae;
+      --linea: #2c2535;
+      --ambar: #ff9d2e;
+      --curva: cubic-bezier(.77, 0, .18, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    :focus-visible { outline: 2px solid var(--ambar); outline-offset: 4px; }
+
+    /* ---------- Texto metálico ----------
+       Capa 1: brillo vertical fijo (luz arriba, sombra abajo) que da volumen.
+       Capa 2: bandas de metal que viajan de izquierda a derecha.
+       La capa 2 termina con el mismo color con el que empieza, así el ciclo no se corta. */
+    /* ---------- Texto blanco con efecto cristal ---------- */
+    .metal {
+      background-image:
+        linear-gradient(110deg,
+          rgba(255, 255, 255, 0) 38%,
+          rgba(255, 255, 255, 1) 50%,
+          rgba(255, 255, 255, 0) 62%),
+        linear-gradient(180deg,
+          #ffffff 0%,
+          #f3f5f8 44%,
+          #c7cfd8 52%,
+          #e8ecf1 100%);
+      background-size: 250% 100%, 100% 100%;
+      background-repeat: no-repeat, no-repeat;
+      background-position: 100% 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.18))
+        drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55));
+      animation: destello 6s ease-in-out infinite;
+    }
+
+    @keyframes destello {
+      0%   { background-position: 100% 0, 0 0; }
+      60%  { background-position: 0% 0, 0 0; }
+      100% { background-position: 0% 0, 0 0; }
+    }
+
+    /* ---------- Landing ---------- */
+    .landing {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding: 1.5rem;
+      background: var(--fondo);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 1s var(--curva);
+    }
+
+    /* Video de fondo: vive dentro de la portada, así sube junto con ella */
+    .fondo-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Velo oscuro para que el texto se lea sobre el video */
+    .velo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(rgba(21, 17, 26, 0.4), rgba(21, 17, 26, 0.65));
+      pointer-events: none;
+    }
+
+    .landing h1,
+    .lema,
+    .entrar { position: relative; z-index: 2; }
+
+    .landing h1 {
+      margin: 0;
+      padding: 0.05em 0.1em 0.15em;
+      font-size: clamp(2.4rem, 11vw, 10rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      animation: destello 6s ease-in-out infinite, aparecer 1.6s ease-out both;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(1.2rem); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .lema {
+      margin: 0;
+      color: var(--texto);
+      font-size: clamp(0.95rem, 2vw, 2.15rem);
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+      animation: aparecer 1.6s 0.5s ease-out both;
+    }
+
+    .entrar {
+      margin-top: 1rem;
+      padding: 0.6rem 0.2rem;
+      background: none;
+      border: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+      animation: aparecer 1.6s 0.9s ease-out both;
+    }
+
+    .entrar::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--texto);
+      transform: scaleX(0.35);
+      transform-origin: center;
+      transition: transform 0.5s var(--curva);
+    }
+
+    .entrar:hover::after,
+    .entrar:focus-visible::after { transform: scaleX(1); }
+
+    body.abierto .landing { transform: translateY(-100%); }
+
+    /* ---------- Galería ---------- */
+    .galeria {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow-y: auto;
+      background: var(--fondo);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(8%);
+      transition: transform 1s var(--curva), opacity 1s var(--curva), visibility 0s 1s;
+    }
+
+    body.abierto .galeria {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: transform 1s var(--curva), opacity 1s var(--curva), visibility 0s;
+    }
+
+    .galeria-cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding: 1.1rem clamp(1rem, 3vw, 2.5rem);
+      background: linear-gradient(var(--fondo) 70%, transparent);
+    }
+
+    .marca {
+      padding: 0 0 0.15em;
+      border: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .galeria-cabecera nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+
+    .galeria-cabecera nav a {
+      padding: 0.25rem 0;
+      color: var(--texto-suave);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .galeria-cabecera nav a:hover,
+    .galeria-cabecera nav a:focus-visible {
+      color: var(--texto);
+      border-bottom-color: var(--ambar);
+    }
+
+    .rejilla {
+      columns: 16rem;
+      column-gap: 1rem;
+      padding: 1rem clamp(1rem, 3vw, 2.5rem) 4rem;
+    }
+
+    .obra {
+      margin: 0 0 1rem;
+      break-inside: avoid;
+    }
+
+    .obra button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: var(--linea);
+      border: 0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .obra img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.8s var(--curva), opacity 0.4s;
+    }
+
+    .obra button:hover img,
+    .obra button:focus-visible img { transform: scale(1.03); opacity: 0.9; }
+
+    .obra figcaption {
+      padding-top: 0.45rem;
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+    }
+
+    /* Aparece cuando todavía no hay foto en esa ruta */
+    .vacia {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 5;
+      padding: 1rem;
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ---------- Visor (ampliar una obra) ---------- */
+    .visor {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+    }
+
+    .visor::backdrop { background: rgba(10, 8, 13, 0.94); }
+
+    .visor-marco {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      width: 100%;
+      height: 100%;
+      padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    .visor-lienzo { display: grid; place-items: center; min-height: 0; }
+
+    .visor-lienzo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .visor-pie {
+      padding-top: 1rem;
+      color: var(--texto-suave);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .visor button {
+      position: absolute;
+      padding: 0.8rem 1rem;
+      background: none;
+      border: 0;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--texto-suave);
+    }
+
+    .visor button:hover, .visor button:focus-visible { color: var(--texto); }
+
+    .visor .cerrar { top: 0.5rem; right: 0.75rem; }
+    .visor .anterior { left: 0.25rem; top: 50%; transform: translateY(-50%); }
+    .visor .siguiente { right: 0.25rem; top: 50%; transform: translateY(-50%); }
+
+    /* ---------- Movimiento reducido ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .metal, .landing h1, .lema, .entrar { animation: none; }
+      .fondo-video { display: none; }
+      .landing, .galeria, body.abierto .galeria { transition-duration: 0.01s; }
+      .obra img { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <nav class="menu" aria-label="Principal">
-    <a class="marca degradado" href="/">demonbeagle website</a>
-    <ul>
-      <li><a href="/info/">info</a></li>
-      <li><a href="/stock/">stock</a></li>
-      <li><a href="/inquiries/">inquiries</a></li>
-    </ul>
-  </nav>
 
-  <main>
-    <section class="portada">
-      <h1 class="degradado">puro pinche tempo</h1>
-      <img class="foto-portada" src="/img/tempo.png" alt="Describe la imagen aquí" loading="lazy">
-    </section>
-  </main>
+  <!-- Portada -->
+  <section class="landing" id="landing">
+    <video class="fondo-video" id="fondo-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="/video/video.mp4" type="video/mp4">
+    </video>
+    <div class="velo"></div>
 
-  <footer>
-    <span>&copy; <span id="anio">2026</span> demonbeagle</span>
-  </footer>
-  <script src="/js/main.js"></script>
+    <h1 class="metal">DEMONBEAGLE</h1>
+    <p class="lema">ARTE TEXTIL HECHO A LA MEDIDA</p>
+    <button class="entrar" id="entrar" type="button">INGRESAR</button>
+  </section>
+
+  <!-- Galería de trabajos -->
+  <section class="galeria" id="galeria" aria-label="Trabajos realizados" inert>
+    <header class="galeria-cabecera">
+      <button class="marca metal" id="volver" type="button" aria-label="Volver a la portada">demonbeagle</button>
+      <nav aria-label="Principal">
+        <a href="/info/">info</a>
+        <a href="/stock/">stock</a>
+        <a href="/inquiries/">inquiries</a>
+      </nav>
+    </header>
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+
+  <!-- Visor -->
+  <dialog class="visor" id="visor" aria-label="Obra ampliada">
+    <div class="visor-marco">
+      <div class="visor-lienzo"><img id="visor-img" alt=""></div>
+      <p class="visor-pie" id="visor-pie"></p>
+    </div>
+    <button class="cerrar" id="cerrar" type="button">cerrar</button>
+    <button class="anterior" id="anterior" type="button" aria-label="Obra anterior">anterior</button>
+    <button class="siguiente" id="siguiente" type="button" aria-label="Obra siguiente">siguiente</button>
+  </dialog>
+
+  <script>
+    /* ============================================================
+       TUS TRABAJOS
+       Guarda las fotos en public/img/obras/ y agrega una línea por obra.
+       src    → ruta de la foto (siempre empieza con /img/obras/)
+       alt    → descripción corta de lo que se ve (accesibilidad)
+       titulo → texto opcional que aparece debajo de la foto
+       ============================================================ */
+    var obras = [
+      { src: "/img/obras/obra-01.jpg", alt: "Descripción de la obra 1", titulo: "Obra 01" },
+      { src: "/img/obras/obra-02.jpg", alt: "Descripción de la obra 2", titulo: "Obra 02" },
+      { src: "/img/obras/obra-03.jpg", alt: "Descripción de la obra 3", titulo: "Obra 03" },
+      { src: "/img/obras/obra-04.jpg", alt: "Descripción de la obra 4", titulo: "Obra 04" },
+      { src: "/img/obras/obra-05.jpg", alt: "Descripción de la obra 5", titulo: "Obra 05" },
+      { src: "/img/obras/obra-06.jpg", alt: "Descripción de la obra 6", titulo: "Obra 06" }
+    ];
+
+    (function () {
+      var cuerpo = document.body;
+      var landing = document.getElementById("landing");
+      var galeria = document.getElementById("galeria");
+      var rejilla = document.getElementById("rejilla");
+      var btnEntrar = document.getElementById("entrar");
+      var btnVolver = document.getElementById("volver");
+      var fondoVideo = document.getElementById("fondo-video");
+      var visor = document.getElementById("visor");
+      var visorImg = document.getElementById("visor-img");
+      var visorPie = document.getElementById("visor-pie");
+      var actual = 0;
+      var temporizadorVideo;
+
+      /* ---------- Dibuja la galería ---------- */
+      obras.forEach(function (obra, i) {
+        var figura = document.createElement("figure");
+        figura.className = "obra";
+
+        var boton = document.createElement("button");
+        boton.type = "button";
+        boton.setAttribute("aria-label", "Ampliar: " + (obra.titulo || obra.alt));
+
+        var img = document.createElement("img");
+        img.src = obra.src;
+        img.alt = obra.alt || "";
+        img.loading = "lazy";
+        img.addEventListener("error", function () {
+          obra.fallo = true;           // todavía no existe esa foto
+          boton.disabled = true;
+          boton.innerHTML = "";
+          var hueco = document.createElement("div");
+          hueco.className = "vacia";
+          hueco.textContent = obra.titulo || "Aquí irá una obra";
+          boton.appendChild(hueco);
+        });
+
+        boton.appendChild(img);
+        boton.addEventListener("click", function () { abrirVisor(i); });
+        figura.appendChild(boton);
+
+        if (obra.titulo) {
+          var pie = document.createElement("figcaption");
+          pie.textContent = obra.titulo;
+          figura.appendChild(pie);
+        }
+        rejilla.appendChild(figura);
+      });
+
+      /* ---------- Video: bucle continuo ---------- */
+      function reproducir() {
+        var intento = fondoVideo.play();
+        if (intento && intento.catch) intento.catch(function () {});
+      }
+
+      fondoVideo.loop = true;
+
+      // Respaldo: si el navegador llega al final y se detiene, vuelve a empezar
+      fondoVideo.addEventListener("ended", function () {
+        fondoVideo.currentTime = 0;
+        reproducir();
+      });
+
+      // Si algo lo pausó (por ejemplo cambiar de pestaña) y la portada está visible, continúa
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && !cuerpo.classList.contains("abierto")) reproducir();
+      });
+
+      /* ---------- Video: se pausa cuando la portada ya no se ve ---------- */
+      function controlarVideo(abierta) {
+        clearTimeout(temporizadorVideo);
+        if (abierta) {
+          // espera a que termine de subir la portada antes de pausar
+          temporizadorVideo = setTimeout(function () { fondoVideo.pause(); }, 1100);
+        } else {
+          reproducir();
+        }
+      }
+
+      /* ---------- Portada ⇄ galería ---------- */
+      function sincronizar() {
+        var abierta = window.location.hash === "#trabajos";
+        cuerpo.classList.toggle("abierto", abierta);
+        landing.inert = abierta;
+        galeria.inert = !abierta;
+        controlarVideo(abierta);
+        if (abierta) { galeria.scrollTop = 0; btnVolver.focus({ preventScroll: true }); }
+      }
+
+      function entrar() { window.location.hash = "trabajos"; }
+
+      function volver() {
+        history.pushState(null, "", window.location.pathname + window.location.search);
+        sincronizar();
+        btnEntrar.focus({ preventScroll: true });
+      }
+
+      btnEntrar.addEventListener("click", entrar);
+      btnVolver.addEventListener("click", volver);
+      window.addEventListener("hashchange", sincronizar);
+      sincronizar();
+
+      /* ---------- Visor ---------- */
+      function mostrar(i) {
+        actual = i;
+        visorImg.src = obras[i].src;
+        visorImg.alt = obras[i].alt || "";
+        visorPie.textContent = obras[i].titulo || "";
+      }
+
+      function abrirVisor(i) { mostrar(i); visor.showModal(); }
+
+      function mover(paso) {
+        var n = actual;
+        for (var k = 0; k < obras.length; k++) {
+          n = (n + paso + obras.length) % obras.length;
+          if (!obras[n].fallo) { mostrar(n); return; }
+        }
+      }
+
+      document.getElementById("cerrar").addEventListener("click", function () { visor.close(); });
+      document.getElementById("anterior").addEventListener("click", function () { mover(-1); });
+      document.getElementById("siguiente").addEventListener("click", function () { mover(1); });
+
+      visor.addEventListener("click", function (e) {
+        if (e.target === visor) visor.close();   // clic en el fondo
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (visor.open) {
+          if (e.key === "ArrowLeft") mover(-1);
+          if (e.key === "ArrowRight") mover(1);
+        } else if (e.key === "Escape" && cuerpo.classList.contains("abierto")) {
+          volver();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

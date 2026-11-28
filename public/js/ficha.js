@@ -11,7 +11,7 @@
     ytek: {
       nombre: "YTEK x DEMONBEAGLE",
       nombreI18n: "pieza.ytek",
-      precio: 25000,                 // en pesos
+      precio: 43700,                 // en pesos (2,300 USD x 19)
       dim: "ficha.ytek.dim",
       fecha: "ficha.ytek.fecha",
       desc: "ficha.ytek.desc",
@@ -20,7 +20,7 @@
     eva01: {
       nombre: "EVA 01",
       nombreI18n: "pieza.eva01",
-      precio: 3500,
+      precio: 4750,                  // en pesos (250 USD x 19)
       dim: "ficha.eva01.dim",
       fecha: "ficha.eva01.fecha",
       desc: "ficha.eva01.desc",
@@ -29,7 +29,7 @@
     ojo: {
       nombre: "OJO FLAMEANTE",
       nombreI18n: "pieza.ojo",
-      precio: 3500,
+      precio: 4750,                  // en pesos (250 USD x 19)
       dim: "ficha.ojo.dim",
       fecha: "ficha.ojo.fecha",
       desc: "ficha.ojo.desc",

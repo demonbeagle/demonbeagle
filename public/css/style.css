@@ -191,6 +191,14 @@ button {
 
 button:hover { background: var(--crema); }
 
+/* Formulario: campo trampa, estado y envío */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+form.enviado { display: none; }
+.estado { margin: 1.5rem auto 0; color: var(--texto); font-weight: 700; letter-spacing: 0.02em; }
+.estado.ok { color: var(--ambar); }
+.estado.error { color: #ff7a6b; }
+.estado[hidden] { display: none; }
+
 /* Pie */
 footer {
   max-width: var(--ancho);

@@ -35,11 +35,14 @@
       "stock.intro": "Piezas disponibles.",
       "stock.foto": "Descripción de la pieza",
       "stock.ytek": "Saludos cordiales",
-      "inq.intro": "Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.",
-      "inq.nombre": "Nombre",
-      "inq.correo": "Correo",
-      "inq.mensaje": "Mensaje",
-      "inq.enviar": "Enviar"
+      "inq.intro": "TODO EMPIEZA CON UNA IDEA TUYA. ESCRIBEME LA PIEZA QUE IMAGINAS, EL ESPACIO DONDE VIVIRA Y LAS MEDIDAS QUE NECESITAS. YO LA DISEÑO, LA TEJO A MANO Y TE LA ENTREGO LISTA PARA COLGAR O PISAR.",
+      "inq.nombre": "NOMBRE",
+      "inq.correo": "CORREO",
+      "inq.mensaje": "DESCRIBE TU PIEZA",
+      "inq.enviar": "ENVIAR",
+      "inq.enviando": "ENVIANDO...",
+      "inq.ok": "GRACIAS, TE RESPONDO MUY PRONTO.",
+      "inq.error": "NO SE PUDO ENVIAR. INTENTA DE NUEVO."
     },
     en: {
       "nav.home": "HOME",
@@ -69,11 +72,14 @@
       "stock.intro": "Available pieces.",
       "stock.foto": "Piece description",
       "stock.ytek": "Kind regards",
-      "inq.intro": "Tell me which piece you're after, with approximate dimensions, and I'll get back to you with a quote.",
-      "inq.nombre": "Name",
-      "inq.correo": "Email",
-      "inq.mensaje": "Message",
-      "inq.enviar": "Send"
+      "inq.intro": "IT ALL STARTS WITH AN IDEA OF YOURS. TELL ME THE PIECE YOU IMAGINE, THE SPACE IT WILL LIVE IN AND THE SIZE YOU NEED. I DESIGN IT, WEAVE IT BY HAND AND DELIVER IT READY TO HANG OR WALK ON.",
+      "inq.nombre": "NAME",
+      "inq.correo": "EMAIL",
+      "inq.mensaje": "DESCRIBE YOUR PIECE",
+      "inq.enviar": "SEND",
+      "inq.enviando": "SENDING...",
+      "inq.ok": "THANK YOU, I'LL GET BACK TO YOU SOON.",
+      "inq.error": "COULD NOT SEND. PLEASE TRY AGAIN."
     }
   };
 

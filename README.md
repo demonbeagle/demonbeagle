@@ -17,5 +17,7 @@ public/
 - Conectar este repositorio desde Workers & Pages.
 - Sin comando de build. El directorio de assets es `public` (ya definido en `wrangler.jsonc`).
 
-## Formulario
-Reemplazar `TU_ID` en `public/inquiries/index.html` por el ID de Formspree.
+## Formulario (CUSTOMS)
+El formulario envía a `/api/customs`, que atiende el Worker `src/worker.js`.
+El Worker manda el correo con Cloudflare Email Service.
+Configuración en `wrangler.jsonc`: `DESTINO` (correo verificado en Email Routing) y `REMITENTE` (@demonbeagle.com).

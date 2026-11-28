@@ -30,31 +30,32 @@
     <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
     <div class="panel" id="menu-panel">
       <ul>
-        <li><a href="/#home" data-i18n="nav.home">HOME</a></li>
-        <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
-        <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+        <li><a href="/#home" data-i18n="nav.home">INICIO</a></li>
+        <li><a href="/stock/" data-i18n="nav.stock">CATÁLOGO</a></li>
+        <li><a href="/inquiries/" data-i18n="nav.customs">CUSTOMS</a></li>
       </ul>
       <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
     </div>
   </nav>
 
   <main>
-    <h1>customs</h1>
-    <p data-i18n="inq.intro">Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.</p>
+    <h1>CUSTOMS</h1>
+    <p data-i18n="inq.intro">TODO EMPIEZA CON UNA IDEA TUYA. ESCRIBEME LA PIEZA QUE IMAGINAS, EL ESPACIO DONDE VIVIRA Y LAS MEDIDAS QUE NECESITAS. YO LA DISEÑO, LA TEJO A MANO Y TE LA ENTREGO LISTA PARA COLGAR O PISAR.</p>
 
-    <!-- Reemplaza TU_ID con el de tu formulario en formspree.io -->
-    <form action="https://formspree.io/f/TU_ID" method="POST">
-      <label><span data-i18n="inq.nombre">Nombre</span>
+    <form id="form-customs" action="/api/customs" method="POST">
+      <label><span data-i18n="inq.nombre">NOMBRE</span>
         <input type="text" name="nombre" required>
       </label>
-      <label><span data-i18n="inq.correo">Correo</span>
+      <label><span data-i18n="inq.correo">CORREO</span>
         <input type="email" name="correo" required>
       </label>
-      <label><span data-i18n="inq.mensaje">Mensaje</span>
+      <label><span data-i18n="inq.mensaje">DESCRIBE TU PIEZA</span>
         <textarea name="mensaje" required></textarea>
       </label>
-      <button type="submit" data-i18n="inq.enviar">Enviar</button>
+      <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" data-i18n="inq.enviar">ENVIAR</button>
     </form>
+    <p id="estado" class="estado" role="status" aria-live="polite" hidden></p>
   </main>
 
   <footer class="pie">
@@ -64,5 +65,6 @@
   <script src="/js/idioma.js"></script>
   <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/customs.js"></script>
 </body>
 </html>

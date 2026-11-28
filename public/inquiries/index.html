@@ -52,7 +52,7 @@
       <label><span data-i18n="inq.mensaje">DESCRIBE TU PIEZA</span>
         <textarea name="mensaje" required></textarea>
       </label>
-      <div class="referencia">
+      <div class="referencia" id="referencia">
         <span class="etq" data-i18n="inq.imagen">IMAGEN DE REFERENCIA (OPCIONAL)</span>
         <input id="archivo" class="solo-lectores" type="file" accept="image/*" multiple>
         <label class="btn-img" for="archivo" data-i18n="inq.agregar">AGREGAR IMAGEN</label>
@@ -64,6 +64,14 @@
     </form>
     <p id="estado" class="estado" role="status" aria-live="polite" hidden></p>
   </main>
+
+  <div id="popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-texto" hidden>
+    <canvas id="confeti" class="confeti" aria-hidden="true"></canvas>
+    <div class="popup-caja">
+      <p id="popup-texto" class="popup-texto" data-i18n="inq.popup">DEMONBEAGLE HA RECIBIDO TU PETICION, GRACIAS POR TU INTERES</p>
+      <button type="button" id="popup-cerrar" class="popup-cerrar" data-i18n="inq.cerrar">CERRAR</button>
+    </div>
+  </div>
 
   <footer class="pie">
     <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>

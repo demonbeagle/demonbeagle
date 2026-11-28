@@ -27,7 +27,8 @@
 }
 
 /* Menú compartido: enlaces, selector ES / EN y menú hamburguesa (móvil) */
-.menu { position: relative; }
+/* El menú siempre por encima del contenido de la página (tarjetas, efectos), pero debajo de los popups */
+.menu { position: relative; z-index: 50; }
 
 .panel {
   display: flex;

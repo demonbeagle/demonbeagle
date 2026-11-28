@@ -23,6 +23,13 @@ function escaparHtml(texto) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+function aBytes(b64) {
+  const binario = atob(b64);
+  const bytes = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+  return bytes;
+}
+
 async function customs(request, env) {
   if (request.method !== "POST") return responder({ ok: false, error: "metodo" }, 405);
 
@@ -59,7 +66,7 @@ async function customs(request, env) {
       b64.indexOf("/9j/") === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(b64);
     if (!ok) return responder({ ok: false, error: "imagen" }, 400);
     adjuntos.push({
-      content: b64,
+      content: aBytes(b64),   // bytes reales de la imagen (no texto)
       filename: "referencia-" + (adjuntos.length + 1) + ".jpg",
       type: "image/jpeg",
       disposition: "attachment",

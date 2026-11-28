@@ -41,6 +41,11 @@
       "inq.mensaje": "DESCRIBE TU PIEZA",
       "inq.enviar": "ENVIAR",
       "inq.enviando": "ENVIANDO...",
+      "inq.imagen": "IMAGEN DE REFERENCIA (OPCIONAL)",
+      "inq.agregar": "AGREGAR IMAGEN",
+      "inq.limite": "MAXIMO 3 IMAGENES",
+      "inq.imgerror": "NO SE PUDO LEER LA IMAGEN. PRUEBA CON OTRA.",
+      "inq.quitar": "Quitar imagen",
       "inq.ok": "GRACIAS, TE RESPONDO MUY PRONTO.",
       "inq.error": "NO SE PUDO ENVIAR. INTENTA DE NUEVO."
     },
@@ -78,6 +83,11 @@
       "inq.mensaje": "DESCRIBE YOUR PIECE",
       "inq.enviar": "SEND",
       "inq.enviando": "SENDING...",
+      "inq.imagen": "REFERENCE IMAGE (OPTIONAL)",
+      "inq.agregar": "ADD IMAGE",
+      "inq.limite": "MAX 3 IMAGES",
+      "inq.imgerror": "COULD NOT READ THE IMAGE. TRY ANOTHER ONE.",
+      "inq.quitar": "Remove image",
       "inq.ok": "THANK YOU, I'LL GET BACK TO YOU SOON.",
       "inq.error": "COULD NOT SEND. PLEASE TRY AGAIN."
     }

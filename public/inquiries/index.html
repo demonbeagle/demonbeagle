@@ -52,6 +52,13 @@
       <label><span data-i18n="inq.mensaje">DESCRIBE TU PIEZA</span>
         <textarea name="mensaje" required></textarea>
       </label>
+      <div class="referencia">
+        <span class="etq" data-i18n="inq.imagen">IMAGEN DE REFERENCIA (OPCIONAL)</span>
+        <input id="archivo" class="solo-lectores" type="file" accept="image/*" multiple>
+        <label class="btn-img" for="archivo" data-i18n="inq.agregar">AGREGAR IMAGEN</label>
+        <small class="nota" data-i18n="inq.limite">MAXIMO 3 IMAGENES</small>
+        <div id="previas" class="previas"></div>
+      </div>
       <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" data-i18n="inq.enviar">ENVIAR</button>
     </form>

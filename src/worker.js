@@ -49,30 +49,52 @@ async function customs(request, env) {
   const correoValido = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(correo);
   if (!nombre || !correoValido || !mensaje) return responder({ ok: false, error: "datos" }, 400);
 
+  // Imágenes de referencia (JPEG en base64, hasta 3, ~5 MB cada una)
+  const MAX_IMAGENES = 3;
+  const MAX_CARACTERES = 7000000;
+  const recibidas = Array.isArray(datos.imagenes) ? datos.imagenes.slice(0, MAX_IMAGENES) : [];
+  const adjuntos = [];
+  for (const b64 of recibidas) {
+    const ok = typeof b64 === "string" && b64.length > 100 && b64.length <= MAX_CARACTERES &&
+      b64.indexOf("/9j/") === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(b64);
+    if (!ok) return responder({ ok: false, error: "imagen" }, 400);
+    adjuntos.push({
+      content: b64,
+      filename: "referencia-" + (adjuntos.length + 1) + ".jpg",
+      type: "image/jpeg",
+      disposition: "attachment",
+    });
+  }
+
   const texto =
     "Nueva solicitud de CUSTOMS\n\n" +
     "Nombre: " + nombre + "\n" +
     "Correo: " + correo + "\n" +
-    "Idioma del sitio: " + idioma.toUpperCase() + "\n\n" +
+    "Idioma del sitio: " + idioma.toUpperCase() + "\n" +
+    "Imagenes de referencia adjuntas: " + adjuntos.length + "\n\n" +
     "Pieza:\n" + mensaje + "\n";
 
   const html =
     "<h2>Nueva solicitud de CUSTOMS</h2>" +
     "<p><strong>Nombre:</strong> " + escaparHtml(nombre) + "<br>" +
     "<strong>Correo:</strong> " + escaparHtml(correo) + "<br>" +
-    "<strong>Idioma del sitio:</strong> " + idioma.toUpperCase() + "</p>" +
+    "<strong>Idioma del sitio:</strong> " + idioma.toUpperCase() + "<br>" +
+    "<strong>Imagenes de referencia adjuntas:</strong> " + adjuntos.length + "</p>" +
     "<p><strong>Pieza:</strong></p>" +
     "<p>" + escaparHtml(mensaje).replace(/\n/g, "<br>") + "</p>";
 
+  const mensajeCorreo = {
+    to: env.DESTINO,
+    from: env.REMITENTE,
+    replyTo: correo,
+    subject: "CUSTOMS · " + nombre,
+    text: texto,
+    html: html,
+  };
+  if (adjuntos.length) mensajeCorreo.attachments = adjuntos;
+
   try {
-    await env.EMAIL.send({
-      to: env.DESTINO,
-      from: env.REMITENTE,
-      replyTo: correo,
-      subject: "CUSTOMS · " + nombre,
-      text: texto,
-      html: html,
-    });
+    await env.EMAIL.send(mensajeCorreo);
     return responder({ ok: true });
   } catch (error) {
     console.error("Error al enviar CUSTOMS:", error && error.code, error && error.message);

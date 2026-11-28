@@ -191,6 +191,27 @@ button {
 
 button:hover { background: var(--crema); }
 
+/* Imagen de referencia */
+.referencia { display: grid; gap: 0.5rem; justify-items: start; color: var(--texto-suave); font-size: 0.95rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; }
+.btn-img {
+  display: inline-block; padding: 0.6rem 1.2rem; border: 1px dashed var(--texto-suave); border-radius: 4px;
+  color: var(--texto); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-img:hover, .solo-lectores:focus-visible + .btn-img { border-color: var(--ambar); color: var(--ambar); }
+.solo-lectores:focus-visible + .btn-img { outline: 2px solid var(--ambar); outline-offset: 2px; }
+.referencia .nota { font-size: 0.75rem; opacity: 0.7; }
+.previas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.previa { position: relative; width: 5.5rem; height: 5.5rem; border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; }
+.previa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.previa button {
+  position: absolute; top: 0.2rem; right: 0.2rem; width: 1.5rem; height: 1.5rem; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; background: rgba(21, 17, 26, 0.85);
+  color: var(--texto); font-size: 1rem; line-height: 1;
+}
+.previa button:hover { background: var(--ambar); color: #1b1208; }
+
 /* Formulario: campo trampa, estado y envío */
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 form.enviado { display: none; }

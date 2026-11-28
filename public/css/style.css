@@ -547,3 +547,15 @@ footer {
 .visor-x:hover, .visor-x:focus-visible { background: rgba(255, 157, 46, 0.18); color: var(--ambar); }
 .vuelo-m { position: fixed; z-index: 1001; pointer-events: none; max-width: none; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 1.2rem 2rem rgba(0, 0, 0, 0.65)); }
 @media (prefers-reduced-motion: reduce) { .sticker, .sticker.oculto { transition: none; } .visor, .visor.sale { animation: none; } }
+
+/* WhatsApp: enlace secundario en la ficha y línea de apoyo en customs */
+.ficha-wa, .inq-wa a {
+  display: inline-flex; align-items: center; gap: 0.45rem; justify-self: center;
+  color: var(--texto-suave); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em;
+  transition: color 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.ficha-wa { padding: 0.55rem 0; }
+.ficha-wa svg, .inq-wa svg { flex: none; }
+.ficha-wa:hover, .ficha-wa:focus-visible, .inq-wa a:hover, .inq-wa a:focus-visible { color: var(--texto); }
+.inq-wa { margin: 1.6rem auto 0; color: var(--texto-suave); font-size: 0.8rem; letter-spacing: 0.08em; text-align: center; }
+.inq-wa a { margin-left: 0.4rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linea); }

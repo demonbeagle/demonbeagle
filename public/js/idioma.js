@@ -26,6 +26,10 @@
       "home.disp": "PIEZAS DISPONIBLES",
       "home.disp.cta": "EXPLORA EL CATALOGO",
       "stock.muro": "TRABAJOS REALIZADOS",
+      "pie.wa": "Escribir por WhatsApp",
+      "ficha.wa": "PREGUNTAR POR WHATSAPP",
+      "wa.msg": "Hola, me interesa la pieza: ",
+      "inq.wa": "¿PREFIERES ESCRIBIR POR WHATSAPP?",
       "meta.home.t": "demonbeagle · tapetes de arte hechos a mano",
       "meta.home.d": "Arte textil hecho completamente a mano en Mexicali, México. Tapetes únicos, piezas de colección y trabajos personalizados.",
       "meta.stock.t": "Catálogo · demonbeagle",
@@ -104,7 +108,7 @@
       "inq.imgerror": "NO SE PUDO LEER LA IMAGEN. PRUEBA CON OTRA.",
       "inq.quitar": "Quitar imagen",
       "inq.ok": "GRACIAS, TE RESPONDERE PROXIMAMENTE",
-      "inq.error": "NO SE PUDO ENVIAR. INTENTA DE NUEVO."
+      "inq.error": "NO SE PUDO ENVIAR. INTENTA DE NUEVO O ESCRIBEME POR WHATSAPP."
     },
     en: {
       "nav.home": "HOME",
@@ -125,6 +129,10 @@
       "home.disp": "AVAILABLE PIECES",
       "home.disp.cta": "EXPLORE THE STOCK",
       "stock.muro": "COMPLETED WORK",
+      "pie.wa": "Message on WhatsApp",
+      "ficha.wa": "ASK ON WHATSAPP",
+      "wa.msg": "Hi, I'm interested in the piece: ",
+      "inq.wa": "PREFER TO WRITE ON WHATSAPP?",
       "meta.home.t": "demonbeagle · handmade art rugs",
       "meta.home.d": "Textile art made entirely by hand in Mexicali, Mexico. One-of-a-kind rugs, collectible pieces and custom commissions.",
       "meta.stock.t": "Catalog · demonbeagle",
@@ -203,7 +211,7 @@
       "inq.imgerror": "COULD NOT READ THE IMAGE. TRY ANOTHER ONE.",
       "inq.quitar": "Remove image",
       "inq.ok": "THANK YOU, I'LL GET BACK TO YOU SOON.",
-      "inq.error": "COULD NOT SEND. PLEASE TRY AGAIN."
+      "inq.error": "COULD NOT SEND. PLEASE TRY AGAIN OR WRITE ME ON WHATSAPP."
     }
   };
 

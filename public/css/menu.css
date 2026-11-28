@@ -187,3 +187,21 @@ body > footer.pie {
 @media (max-width: 640px) {
   .pie { font-size: 0.74rem; gap: 0.6rem 0.7rem; }
 }
+
+/* Enlace a WhatsApp en el pie: mismo tono tenue que el resto del pie */
+.pie-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0;                /* área de toque cómoda en celular */
+  margin: -0.5rem 0;
+  color: var(--texto-suave);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  transition: opacity 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pie-wa svg { flex: none; }
+.pie-wa:hover, .pie-wa:focus-visible { color: var(--texto); opacity: 1; }
+.pie-wa:focus-visible { outline: 1px solid var(--texto-suave); outline-offset: 4px; border-radius: 2px; }

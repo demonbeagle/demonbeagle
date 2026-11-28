@@ -50,6 +50,8 @@
   var elDesc = document.getElementById("ficha-desc");
   var elPrecio = document.getElementById("ficha-precio");
   var elAdquirir = document.getElementById("ficha-adquirir");
+  var elWa = document.getElementById("ficha-wa");
+  var claveActual = null;
 
   var actual = 0, total = 0, quien = null;
 
@@ -82,6 +84,14 @@
   car.addEventListener("pointercancel", function () { x0 = null; });
 
   /* ---------- Abrir y cerrar ---------- */
+  // WhatsApp con el mensaje ya escrito: "Hola, me interesa la pieza: <nombre>" en el idioma de quien escribe
+  function actualizarWa() {
+    if (!elWa || !claveActual || !window.idioma) return;
+    var texto = window.idioma.texto("wa.msg") + window.idioma.texto("pieza." + claveActual);
+    elWa.href = "https://wa.me/524521201009?text=" + encodeURIComponent(texto);
+  }
+  document.addEventListener("idioma-cambio", actualizarWa);
+
   function abrir(clave, origen) {
     var d = FICHAS[clave];
     if (!d || animando) return;
@@ -113,10 +123,12 @@
     elFecha.setAttribute("data-i18n", d.fecha);
     elDesc.setAttribute("data-i18n", d.desc);
     elPrecio.setAttribute("data-precio", String(d.precio));
+    claveActual = clave;
     elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
     caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE);
 
     if (window.idioma) window.idioma.aplicar();
+    actualizarWa();
     document.body.style.overflow = "hidden";
     caja.scrollTop = 0;
     ir(0);

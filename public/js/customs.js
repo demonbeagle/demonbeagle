@@ -212,6 +212,8 @@
           form.reset();
           imagenes = []; dibujar();
           form.classList.add("enviado");
+          var intro = document.getElementById("intro");
+          if (intro) intro.hidden = true;   // ya no hace falta el texto de invitación
           mostrar("inq.ok", "ok");
           abrirPopup();
         } else {

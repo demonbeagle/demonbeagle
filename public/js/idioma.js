@@ -48,7 +48,7 @@
       "inq.limite": "MAXIMO 3 IMAGENES",
       "inq.imgerror": "NO SE PUDO LEER LA IMAGEN. PRUEBA CON OTRA.",
       "inq.quitar": "Quitar imagen",
-      "inq.ok": "GRACIAS, TE RESPONDO MUY PRONTO.",
+      "inq.ok": "GRACIAS, TE RESPONDERE PROXIMAMENTE",
       "inq.error": "NO SE PUDO ENVIAR. INTENTA DE NUEVO."
     },
     en: {

@@ -31,7 +31,7 @@
     <div class="panel" id="menu-panel">
       <ul>
         <li><a href="/#home" data-i18n="nav.home">HOME</a></li>
-        <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
+        <li><a href="/stock/" data-i18n="nav.stock">CATALOGO</a></li>
         <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
       </ul>
       <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
@@ -39,19 +39,56 @@
   </nav>
 
   <main>
-    <h1>stock</h1>
-    <p data-i18n="stock.intro">Piezas disponibles.</p>
+    <h1 data-i18n="stock.titulo">CATALOGO</h1>
+    <p data-i18n="stock.intro">PIEZAS DISPONIBLES</p>
 
     <div class="rejilla">
-      <article class="pieza">
-        <div class="foto"><img src="/img/ytek.png" alt="Descripción de la pieza" data-i18n-alt="stock.foto"></div>
+      <article class="pieza" data-ficha="ytek">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/ytek.webp" width="1018" height="1502" alt="Pieza YTEK x DEMONBEAGLE" data-i18n-alt="stock.foto"></button></div>
         <div class="datos">
           <h2>YTEK x DEMONBEAGLE</h2>
-          <p data-i18n="stock.ytek">Saludos cordiales</p>
+          <p class="precio" data-precio="25000">$25,000 MXN</p>
+        </div>
+      </article>
+      <article class="pieza" data-ficha="eva01">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/eva01.webp" width="806" height="1126" alt="Pieza EVA 01" data-i18n-alt="stock.foto.eva01"></button></div>
+        <div class="datos">
+          <h2>EVA 01</h2>
+          <p class="precio" data-precio="3500">$3,500 MXN</p>
+        </div>
+      </article>
+      <article class="pieza" data-ficha="ojo">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/ojo.webp" width="941" height="621" alt="Pieza OJO FLAMEANTE" data-i18n-alt="stock.foto.ojo"></button></div>
+        <div class="datos">
+          <h2 data-i18n="ojo.nombre">OJO FLAMEANTE</h2>
+          <p class="precio" data-precio="3500">$3,500 MXN</p>
         </div>
       </article>
     </div>
   </main>
+
+  <!-- Ficha de la pieza (popup) -->
+  <div id="ficha" class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre" hidden>
+    <div class="ficha-caja" id="ficha-caja">
+      <button type="button" class="ficha-x" id="ficha-x" aria-label="Cerrar" data-i18n-aria="ficha.cerrar">&times;</button>
+      <div class="ficha-izq">
+        <div class="car" id="car" role="group" aria-roledescription="carrusel" aria-label="Fotos de la pieza" data-i18n-aria="ficha.fotos">
+          <div class="car-pista" id="car-pista"></div>
+          <button type="button" class="car-btn car-prev" id="car-prev" aria-label="Foto anterior" data-i18n-aria="ficha.anterior">&#8249;</button>
+          <button type="button" class="car-btn car-next" id="car-next" aria-label="Foto siguiente" data-i18n-aria="ficha.siguiente">&#8250;</button>
+          <div class="car-puntos" id="car-puntos"></div>
+        </div>
+        <p class="ficha-fecha" id="ficha-fecha"></p>
+      </div>
+      <div class="ficha-der">
+        <h2 class="ficha-nombre" id="ficha-nombre"></h2>
+        <p class="ficha-dim"><span data-i18n="ficha.dim">DIMENSIONES</span>: <span id="ficha-dim"></span></p>
+        <p class="ficha-desc" id="ficha-desc"></p>
+        <p class="ficha-precio" id="ficha-precio" data-precio="0"></p>
+        <a class="ficha-adquirir" id="ficha-adquirir" href="/inquiries/" data-i18n="ficha.adquirir">ADQUIRIR</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="pie">
     <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>
@@ -60,5 +97,6 @@
   <script src="/js/idioma.js"></script>
   <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/ficha.js"></script>
 </body>
 </html>

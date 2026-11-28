@@ -10,6 +10,15 @@
   var popup = document.getElementById("popup");
   var cerrar = document.getElementById("popup-cerrar");
   var lienzo = document.getElementById("confeti");
+  // Si llegan desde ADQUIRIR en el catálogo (/inquiries/?pieza=NOMBRE), el mensaje ya viene escrito
+  try {
+    var pedida = new URLSearchParams(window.location.search).get("pieza");
+    if (pedida && !form.mensaje.value) {
+      var idiomaActual = window.idioma ? window.idioma.obtener() : "es";
+      form.mensaje.value = (idiomaActual === "en" ? "I WANT TO ACQUIRE THE PIECE: " : "QUIERO ADQUIRIR LA PIEZA: ") +
+        pedida.slice(0, 80).toUpperCase() + "\n";
+    }
+  } catch (_) {}
   var MAX = 3;
   var LADO = 1600;          // lado mayor, en píxeles
   var imagenes = [];        // { datos: base64 jpeg, url: data URL }

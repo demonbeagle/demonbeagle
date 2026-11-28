@@ -9,7 +9,7 @@
   var TEXTOS = {
     es: {
       "nav.home": "INICIO",
-      "nav.stock": "CATÁLOGO",
+      "nav.stock": "CATALOGO",
       "nav.customs": "CUSTOMS",
       "menu.abrir": "Abrir menú",
       "menu.idioma": "Idioma",
@@ -32,9 +32,28 @@
       "obra.6": "Tapete de un niño robot, mitad piel y mitad mecanismos",
       "obra.7": "Tapete con un escudo negro y un toro dorado",
       "obra.8": "Tapete negro y blanco con la leyenda Parental Advisory",
-      "stock.intro": "Piezas disponibles.",
-      "stock.foto": "Descripción de la pieza",
-      "stock.ytek": "Saludos cordiales",
+      "ficha.ver": "Ver detalles de la pieza",
+      "ficha.cerrar": "Cerrar",
+      "ficha.fotos": "Fotos de la pieza",
+      "ficha.anterior": "Foto anterior",
+      "ficha.siguiente": "Foto siguiente",
+      "ficha.dim": "DIMENSIONES",
+      "ficha.adquirir": "ADQUIRIR",
+      "ficha.ytek.fecha": "OCTUBRE 2026",
+      "ficha.ytek.dim": "2 M x 1.3 M",
+      "ficha.ytek.desc": "UNA PIEZA HORRORIFICA DE OTRO MUNDO, INSPIRADA EN EL TRABAJO DE H.R. GIGER. DISEÑO ORIGINAL DE YTEK Y EJECUCION POR DEMONBEAGLE.",
+      "ficha.eva01.fecha": "MARZO 2026",
+      "ficha.eva01.dim": "110 CM x 80 CM",
+      "ficha.eva01.desc": "UN HOMENAJE AL MECHA MAS ICONICO DEL ANIME: LA UNIDAD 01 EN BLANCO Y NEGRO, CON UN CONTORNO ASIMETRICO Y RELIEVES SUAVES QUE LA HACEN SALTAR DEL PISO. EJECUCION 100% A MANO POR DEMONBEAGLE.",
+      "stock.foto.eva01": "Pieza EVA 01",
+      "ficha.ojo.fecha": "ABRIL 2026",
+      "ficha.ojo.dim": "90 CM x 80 CM",
+      "ficha.ojo.desc": "UN OJO CON ALAS DE MURCIELAGO QUE VUELA ENVUELTO EN LLAMAS, AL ESTILO STICKER DE ARTE URBANO. COLORES VIVOS, CONTORNOS GRUESOS Y MUCHA ACTITUD CALLEJERA. EJECUCION 100% A MANO POR DEMONBEAGLE.",
+      "ojo.nombre": "OJO FLAMEANTE",
+      "stock.foto.ojo": "Pieza OJO FLAMEANTE",
+      "stock.titulo": "CATALOGO",
+      "stock.intro": "PIEZAS DISPONIBLES",
+      "stock.foto": "Pieza YTEK x DEMONBEAGLE",
       "inq.intro": "TODO EMPIEZA CON TU IDEA. DESCRIBEME LA PIEZA QUE IMAGINAS, EL ESPACIO DONDE VIVIRA Y LAS MEDIDAS QUE NECESITAS. YO LA DISEÑO, LA TEJO A MANO Y TE LA ENTREGO LISTA PARA COLGAR O PISAR.",
       "inq.nombre": "NOMBRE",
       "inq.correo": "CORREO",
@@ -76,9 +95,28 @@
       "obra.6": "Rug of a robot boy, half skin and half machinery",
       "obra.7": "Rug with a black shield and a golden bull",
       "obra.8": "Black and white rug with the words Parental Advisory",
-      "stock.intro": "Available pieces.",
-      "stock.foto": "Piece description",
-      "stock.ytek": "Kind regards",
+      "ficha.ver": "View piece details",
+      "ficha.cerrar": "Close",
+      "ficha.fotos": "Piece photos",
+      "ficha.anterior": "Previous photo",
+      "ficha.siguiente": "Next photo",
+      "ficha.dim": "DIMENSIONS",
+      "ficha.adquirir": "ACQUIRE",
+      "ficha.ytek.fecha": "OCTOBER 2026",
+      "ficha.ytek.dim": "79 IN x 51 IN",
+      "ficha.ytek.desc": "A HORRIFIC PIECE FROM ANOTHER WORLD, INSPIRED BY THE WORK OF H.R. GIGER. ORIGINAL DESIGN BY YTEK AND EXECUTION BY DEMONBEAGLE.",
+      "ficha.eva01.fecha": "MARCH 2026",
+      "ficha.eva01.dim": "43 IN x 31 IN",
+      "ficha.eva01.desc": "A TRIBUTE TO THE MOST ICONIC MECHA IN ANIME: UNIT 01 IN BLACK AND WHITE, WITH AN ASYMMETRIC OUTLINE AND SOFT RELIEFS THAT MAKE IT JUMP OFF THE FLOOR. 100% HAND-MADE BY DEMONBEAGLE.",
+      "stock.foto.eva01": "EVA 01 piece",
+      "ficha.ojo.fecha": "APRIL 2026",
+      "ficha.ojo.dim": "35 IN x 31 IN",
+      "ficha.ojo.desc": "A BAT-WINGED EYEBALL FLYING THROUGH FLAMES, IN A STREET ART STICKER STYLE. VIVID COLORS, BOLD OUTLINES AND PLENTY OF STREET ATTITUDE. 100% HAND-MADE BY DEMONBEAGLE.",
+      "ojo.nombre": "FLAMING EYE",
+      "stock.foto.ojo": "FLAMING EYE piece",
+      "stock.titulo": "STOCK",
+      "stock.intro": "AVAILABLE PIECES",
+      "stock.foto": "YTEK x DEMONBEAGLE piece",
       "inq.intro": "IT ALL STARTS WITH YOUR IDEA. DESCRIBE THE PIECE YOU IMAGINE, THE SPACE IT WILL LIVE IN AND THE SIZE YOU NEED. I DESIGN IT, WEAVE IT BY HAND AND DELIVER IT READY TO HANG OR WALK ON.",
       "inq.nombre": "NAME",
       "inq.correo": "EMAIL",
@@ -110,6 +148,16 @@
     return String(langs[0]).toLowerCase().indexOf("en") === 0 ? "en" : "es";
   }
 
+  // Precios: se escriben en pesos (data-precio="25000"). En español se muestran en pesos
+  // y en inglés se convierten a dólares con este tipo de cambio.
+  var PESOS_POR_DOLAR = 19;
+
+  function precio(pesos, idioma) {
+    if (!isFinite(pesos)) return "";
+    if (idioma === "en") return "$" + Math.round(pesos / PESOS_POR_DOLAR).toLocaleString("en-US") + " USD";
+    return "$" + pesos.toLocaleString("en-US") + " MXN";
+  }
+
   function aplicar(idioma) {
     actual = idioma === "en" ? "en" : "es";
     var t = TEXTOS[actual];
@@ -123,6 +171,9 @@
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       var v = t[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-precio]").forEach(function (el) {
+      el.textContent = precio(Number(el.getAttribute("data-precio")), actual);
     });
     document.querySelectorAll("[data-l]").forEach(function (x) {
       x.classList.toggle("on", x.getAttribute("data-l") === actual);

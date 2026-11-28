@@ -1,0 +1,242 @@
+// Ficha de la pieza: popup con carrusel, datos y botón ADQUIRIR
+(function () {
+  var ficha = document.getElementById("ficha");
+  if (!ficha) return;
+
+  /* ---------- Datos de cada pieza ----------
+     Para agregar otra pieza: una entrada aquí, sus textos en idioma.js (ficha.NOMBRE.desc y .fecha)
+     y data-ficha="NOMBRE" en su <article class="pieza">. */
+  var LEGENDARIA_DESDE = 10000;   // igual que en main.js
+  var FICHAS = {
+    ytek: {
+      nombre: "YTEK x DEMONBEAGLE",
+      precio: 25000,                 // en pesos
+      dim: "ficha.ytek.dim",
+      fecha: "ficha.ytek.fecha",
+      desc: "ficha.ytek.desc",
+      fotos: ["/img/stock/ytek-1.jpg", "/img/stock/ytek-2.jpg", "/img/stock/ytek-3.jpg", "/img/stock/ytek-4.jpg", "/img/stock/ytek.webp"]
+    },
+    eva01: {
+      nombre: "EVA 01",
+      precio: 3500,
+      dim: "ficha.eva01.dim",
+      fecha: "ficha.eva01.fecha",
+      desc: "ficha.eva01.desc",
+      fotos: ["/img/stock/eva01-1.jpg", "/img/stock/eva01-2.jpg", "/img/stock/eva01-3.jpg", "/img/stock/eva01.webp"]
+    },
+    ojo: {
+      nombre: "OJO FLAMEANTE",
+      nombreI18n: "ojo.nombre",
+      precio: 3500,
+      dim: "ficha.ojo.dim",
+      fecha: "ficha.ojo.fecha",
+      desc: "ficha.ojo.desc",
+      fotos: ["/img/stock/ojo-1.jpg", "/img/stock/ojo-2.jpg", "/img/stock/ojo.webp"]
+    }
+  };
+
+  var caja = document.getElementById("ficha-caja");
+  var botonX = document.getElementById("ficha-x");
+  var pista = document.getElementById("car-pista");
+  var puntos = document.getElementById("car-puntos");
+  var car = document.getElementById("car");
+  var prev = document.getElementById("car-prev");
+  var next = document.getElementById("car-next");
+  var elNombre = document.getElementById("ficha-nombre");
+  var elDim = document.getElementById("ficha-dim");
+  var elFecha = document.getElementById("ficha-fecha");
+  var elDesc = document.getElementById("ficha-desc");
+  var elPrecio = document.getElementById("ficha-precio");
+  var elAdquirir = document.getElementById("ficha-adquirir");
+
+  var actual = 0, total = 0, quien = null;
+
+  function t(clave) { return clave; }   // los textos con data-i18n los traduce idioma.js
+
+  /* ---------- Carrusel sencillo ---------- */
+  function ir(i) {
+    if (!total) return;
+    actual = (i + total) % total;
+    pista.style.transform = "translateX(" + (-actual * 100) + "%)";
+    Array.prototype.forEach.call(puntos.children, function (p, k) {
+      p.classList.toggle("on", k === actual);
+      p.setAttribute("aria-current", k === actual ? "true" : "false");
+    });
+    Array.prototype.forEach.call(pista.children, function (s, k) { s.setAttribute("aria-hidden", k === actual ? "false" : "true"); });
+  }
+
+  prev.addEventListener("click", function () { ir(actual - 1); });
+  next.addEventListener("click", function () { ir(actual + 1); });
+
+  // Deslizar con el dedo
+  var x0 = null;
+  car.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+  car.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+  });
+  car.addEventListener("pointercancel", function () { x0 = null; });
+
+  /* ---------- Abrir y cerrar ---------- */
+  function abrir(clave, origen) {
+    var d = FICHAS[clave];
+    if (!d || animando) return;
+    quien = origen || document.activeElement;
+
+    pista.innerHTML = ""; puntos.innerHTML = "";
+    d.fotos.forEach(function (src, i) {
+      var s = document.createElement("div");
+      s.className = "car-slide";
+      if (/\.webp$/.test(src)) s.classList.add("contener");   // la pieza recortada se ve completa, sin cortar
+      var im = document.createElement("img");
+      im.src = src; im.alt = d.nombre + " " + (i + 1) + "/" + d.fotos.length;
+      im.draggable = false; im.decoding = "async";
+      if (i > 0) im.loading = "lazy";
+      s.appendChild(im); pista.appendChild(s);
+      var p = document.createElement("button");
+      p.type = "button"; p.className = "car-punto";
+      p.setAttribute("aria-label", (i + 1) + "/" + d.fotos.length);
+      p.addEventListener("click", function () { ir(i); });
+      puntos.appendChild(p);
+    });
+    total = d.fotos.length;
+    var unica = total < 2;
+    prev.hidden = unica; next.hidden = unica; puntos.hidden = unica;
+
+    elNombre.textContent = d.nombre;
+    if (d.nombreI18n) elNombre.setAttribute("data-i18n", d.nombreI18n); else elNombre.removeAttribute("data-i18n");
+    elDim.setAttribute("data-i18n", d.dim);
+    elFecha.setAttribute("data-i18n", d.fecha);
+    elDesc.setAttribute("data-i18n", d.desc);
+    elPrecio.setAttribute("data-precio", String(d.precio));
+    elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(d.nombre);
+    caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE);
+
+    if (window.idioma) window.idioma.aplicar();
+    document.body.style.overflow = "hidden";
+    caja.scrollTop = 0;
+    ir(0);
+
+    imgOrigen = origen && origen.querySelector ? origen.querySelector("img") : null;
+    if (reducido() || !imgOrigen || !imgOrigen.animate) {
+      ficha.hidden = false;
+      botonX.focus({ preventScroll: true });
+      return;
+    }
+    volarIda(imgOrigen);
+  }
+
+  /* ---------- Animación: la pieza vuela hacia el espectador y vuelve a su lugar ---------- */
+  var animando = false, imgOrigen = null;
+  var SOMBRA_CHICA = "drop-shadow(0 0.3rem 0.6rem rgba(0,0,0,0.45))";
+  var SOMBRA_GRANDE = "drop-shadow(0 2.4rem 3.2rem rgba(0,0,0,0.75))";
+  var SOMBRA_MEDIA = "drop-shadow(0 1rem 1.8rem rgba(0,0,0,0.6))";
+
+  function reducido() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  // Donde queda la pieza "en grande", centrada en la pantalla
+  function rectDestino(img) {
+    var r = img.getBoundingClientRect();
+    var ar = r.width / r.height || 0.68;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var h = Math.min(vh * 0.8, (vw * 0.86) / ar), w = h * ar;
+    return { left: (vw - w) / 2, top: (vh - h) / 2, width: w, height: h };
+  }
+
+  function crearVuelo(img, d) {
+    var v = document.createElement("img");
+    v.src = img.currentSrc || img.src; v.alt = ""; v.className = "vuelo";
+    v.setAttribute("aria-hidden", "true");
+    v.style.left = d.left + "px"; v.style.top = d.top + "px";
+    v.style.width = d.width + "px"; v.style.height = d.height + "px";
+    document.body.appendChild(v);
+    return v;
+  }
+
+  // transform que lleva la imagen grande (d) a la posición/tamaño de la tarjeta (o)
+  function haciaTarjeta(o, d) {
+    var dx = (o.left + o.width / 2) - (d.left + d.width / 2);
+    var dy = (o.top + o.height / 2) - (d.top + d.height / 2);
+    return "translate(" + dx + "px," + dy + "px) scale(" + (o.width / d.width) + "," + (o.height / d.height) + ")";
+  }
+
+  function volarIda(img) {
+    animando = true;
+    var o = img.getBoundingClientRect(), d = rectDestino(img);
+    var v = crearVuelo(img, d);
+    img.style.visibility = "hidden";
+    ficha.classList.add("preludio");     // se ve el fondo, la caja todavía no
+    ficha.hidden = false;
+    var a = v.animate([
+      { transform: haciaTarjeta(o, d), filter: SOMBRA_CHICA, offset: 0, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+      { transform: "translate(0,0) scale(1.1)", filter: SOMBRA_GRANDE, offset: 0.7, easing: "ease-in-out" },
+      { transform: "translate(0,0) scale(1)", filter: SOMBRA_MEDIA, offset: 1 }
+    ], { duration: 620, fill: "forwards" });
+    a.onfinish = function () {
+      ficha.classList.remove("preludio");  // aparece el recuadro
+      animando = false;
+      botonX.focus({ preventScroll: true });
+      var f = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: "forwards" });
+      f.onfinish = function () { v.remove(); };
+    };
+  }
+
+  function terminarCierre() {
+    ficha.classList.remove("sale-caja", "sale-fondo", "preludio");
+    ficha.hidden = true;
+    animando = false;
+    if (imgOrigen) imgOrigen.style.visibility = "";
+    document.body.style.overflow = "";
+    if (quien && quien.focus) quien.focus({ preventScroll: true });
+  }
+
+  function cerrar() {
+    if (ficha.hidden || animando) return;
+    var img = imgOrigen;
+    if (reducido() || !img || !img.animate) { terminarCierre(); return; }
+    animando = true;
+    var d = rectDestino(img);
+    var v = crearVuelo(img, d);
+    v.style.opacity = "0";
+    ficha.classList.add("sale-caja");    // el recuadro se va y queda la foto
+    var a = v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "forwards" });
+    a.onfinish = function () {
+      ficha.classList.add("sale-fondo");
+      var o = img.getBoundingClientRect();   // por si la tarjeta cambió de lugar
+      var b = v.animate([
+        { transform: "translate(0,0) scale(1)", filter: SOMBRA_MEDIA, offset: 0, easing: "ease-out" },
+        { transform: "translate(0,0) scale(1.07)", filter: SOMBRA_GRANDE, offset: 0.16, easing: "cubic-bezier(0.5, 0, 0.2, 1)" },
+        { transform: haciaTarjeta(o, d), filter: SOMBRA_CHICA, offset: 1 }
+      ], { duration: 560, fill: "forwards" });
+      b.onfinish = function () {
+        img.style.visibility = "";           // la foto original vuelve a su sitio
+        terminarCierre();
+        v.remove();
+      };
+    };
+  }
+
+  document.querySelectorAll(".pieza[data-ficha]").forEach(function (pieza) {
+    pieza.addEventListener("click", function () {
+      abrir(pieza.getAttribute("data-ficha"), pieza.querySelector(".abrir"));
+    });
+  });
+
+  botonX.addEventListener("click", cerrar);
+  ficha.addEventListener("click", function (e) { if (e.target === ficha) cerrar(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (ficha.hidden) return;
+    if (e.key === "Escape") { cerrar(); return; }
+    if (e.key === "ArrowLeft") { ir(actual - 1); return; }
+    if (e.key === "ArrowRight") { ir(actual + 1); return; }
+    if (e.key === "Tab") {            // el foco se queda dentro del popup
+      var f = Array.prototype.filter.call(caja.querySelectorAll("button, a[href]"), function (el) { return !el.hidden && el.offsetParent !== null; });
+      if (!f.length) return;
+      var primero = f[0], ultimo = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+    }
+  });
+})();

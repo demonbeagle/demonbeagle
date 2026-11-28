@@ -134,32 +134,210 @@ main .portada h1 {
   line-height: 1.1;
 }
 
-/* Stock */
+/* Stock: cada pieza flota sobre el fondo, sin caja ni marco */
 .rejilla {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 20rem));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 22rem));
   justify-content: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: clamp(2rem, 5vw, 3.5rem) 2rem;
+  margin-top: 2.5rem;
 }
 
-.pieza {
-  border: 1px solid var(--linea);
-  border-radius: 4px;
-  overflow: hidden;
-}
+.pieza { text-align: center; }
 
-.pieza .foto {
-  aspect-ratio: 4 / 5;
-  background: var(--linea);
-}
+.pieza .foto { display: block; }
 
-.pieza .foto img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.5s ease; }
+.pieza .foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, 0.55));
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .pieza .foto img.cargada { opacity: 1; }
+@media (hover: hover) { .pieza:hover .foto img.cargada { transform: translateY(-0.35rem) scale(1.015); } }
 
-.pieza .datos { text-align: left; padding: 0.9rem 1rem 1.1rem; }
-.pieza h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-.pieza p { margin: 0; font-size: 0.9rem; }
+.pieza .datos { padding: 1.1rem 0 0; }
+.pieza h2 { margin: 0 0 0.35rem; font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 700; letter-spacing: 0.02em; }
+.pieza p { margin: 0; color: var(--texto); font-size: 0.95rem; font-weight: 400; }
+
+/* ---------- Pieza LEGENDARIA (precio mayor a $10,000): rayos, aura y chispas, estilo arma legendaria ---------- */
+main { overflow-x: clip; }
+
+.pieza.legendaria { position: relative; isolation: isolate; }
+.pieza.legendaria .foto { position: relative; }
+.pieza.legendaria .foto img {
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 0 0.9rem rgba(255, 170, 60, 0.32)) drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, 0.6));
+}
+
+/* Rayos de luz que giran detrás de la pieza (dos capas en sentido contrario) */
+.pieza.legendaria::before,
+.pieza.legendaria::after {
+  content: "";
+  position: absolute; z-index: -1;
+  left: 50%; top: 42%;
+  width: 190%; aspect-ratio: 1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.75) 28%, rgba(0, 0, 0, 0.2) 42%, transparent 58%);
+          mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.75) 28%, rgba(0, 0, 0, 0.2) 42%, transparent 58%);
+}
+.pieza.legendaria::before {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 196, 90, 0.26) 0deg 3deg, transparent 3deg 11deg, rgba(255, 120, 20, 0.18) 11deg 13deg, transparent 13deg 24deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: legendaria-giro 46s linear infinite;
+}
+.pieza.legendaria::after {
+  background: repeating-conic-gradient(from 7deg, rgba(255, 226, 150, 0.2) 0deg 2deg, transparent 2deg 17deg, rgba(255, 140, 30, 0.15) 17deg 20deg, transparent 20deg 37deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: legendaria-giro 70s linear infinite reverse;
+}
+@keyframes legendaria-giro {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Aura dorada que respira, justo detrás de la pieza */
+.pieza.legendaria .foto::before {
+  content: "";
+  position: absolute; z-index: 0;
+  inset: -12% -22% -8%;
+  background:
+    radial-gradient(ellipse 52% 50% at 50% 50%, rgba(255, 190, 80, 0.3), rgba(255, 110, 20, 0.14) 46%, transparent 70%),
+    radial-gradient(ellipse 56% 10% at 50% 87%, rgba(255, 150, 40, 0.28), transparent 78%);
+  pointer-events: none;
+  animation: legendaria-aura 4.2s ease-in-out infinite;
+}
+@keyframes legendaria-aura {
+  0%, 100% { opacity: 0.7; transform: scale(0.98); }
+  50%      { opacity: 1;   transform: scale(1.03); }
+}
+
+/* Chispas que suben */
+.chispas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.chispas span {
+  position: absolute; left: var(--x); bottom: 4%;
+  width: var(--t); height: var(--t); border-radius: 50%;
+  background: radial-gradient(circle, #fff6d8 0%, #ffc15a 45%, rgba(255, 120, 20, 0) 75%);
+  box-shadow: 0 0 0.5rem 0.08rem rgba(255, 170, 60, 0.5);
+  opacity: 0;
+  animation: legendaria-chispa var(--d) ease-out var(--r) infinite;
+}
+@keyframes legendaria-chispa {
+  0%   { opacity: 0;   transform: translate(0, 0) scale(0.6); }
+  12%  { opacity: 1; }
+  100% { opacity: 0;   transform: translate(var(--v), -26rem) scale(0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pieza.legendaria::before, .pieza.legendaria::after, .pieza.legendaria .foto::before, .chispas span { animation: none; }
+  .chispas { display: none; }
+}
+
+/* La foto de la pieza es un botón (abre la ficha), sin verse como botón */
+.pieza { cursor: pointer; }
+.pieza .abrir {
+  display: block; width: 100%; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: 0; color: inherit; font: inherit; cursor: pointer;
+}
+.pieza .abrir:hover { background: none; }
+.pieza .abrir:focus-visible { outline: 2px solid var(--ambar); outline-offset: 0.4rem; }
+
+/* ---------- Ficha de la pieza (popup) ---------- */
+.ficha {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; padding: clamp(0.6rem, 3vw, 1.5rem);
+  background: rgba(21, 17, 26, 0.84);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  animation: popup-fondo 0.25s ease both;
+}
+.ficha[hidden] { display: none; }
+
+.ficha-caja {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(1.4rem, 4vw, 2.6rem); align-items: center;
+  width: min(100%, 58rem); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(1.3rem, 4vw, 2.4rem);
+  background: var(--fondo);
+  border: 1px solid rgba(255, 157, 46, 0.55); border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 157, 46, 0.12), 0 1.5rem 4rem rgba(0, 0, 0, 0.65);
+  animation: popup-entra 0.4s cubic-bezier(0.2, 1.15, 0.3, 1) 0.05s both;
+}
+.ficha-caja.legendaria {
+  background: radial-gradient(ellipse 55% 55% at 27% 42%, rgba(255, 157, 46, 0.13), transparent 72%), var(--fondo);
+}
+
+.ficha-x {
+  position: absolute; top: 0.55rem; right: 0.7rem; z-index: 5;
+  width: 2.4rem; height: 2.4rem; padding: 0; display: grid; place-items: center;
+  background: none; border-radius: 50%; color: var(--texto); font-size: 1.9rem; line-height: 1;
+}
+.ficha-x:hover { background: rgba(255, 157, 46, 0.18); color: var(--ambar); }
+
+/* Carrusel sencillo */
+.ficha-izq { display: grid; gap: 0.9rem; min-width: 0; }
+.car { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #000; border: 1px solid var(--linea); border-radius: 3px; touch-action: pan-y; }
+.car-pista { display: flex; height: 100%; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.car-slide { flex: 0 0 100%; height: 100%; }
+.car-slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.car-slide.contener { background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(255, 157, 46, 0.16), transparent 72%), #000; }
+.car-slide.contener img { object-fit: contain; box-sizing: border-box; padding: 1.4rem 1.2rem; filter: drop-shadow(0 0.8rem 1.2rem rgba(0, 0, 0, 0.6)); }
+
+.car-btn {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 3rem; height: 5rem; padding: 0; display: grid; place-items: center;
+  background: none; border-radius: 0; color: var(--texto); font-size: 3rem; font-weight: 300; line-height: 1;
+  text-shadow: 0 0 0.7rem rgba(0, 0, 0, 0.95), 0 0 0.2rem rgba(0, 0, 0, 0.9);
+  transition: color 0.2s, transform 0.2s;
+}
+.car-btn:hover { background: none; color: var(--ambar); }
+.car-prev:hover { transform: translateY(-50%) translateX(-2px); }
+.car-next:hover { transform: translateY(-50%) translateX(2px); }
+.car-prev { left: 0.1rem; }
+.car-next { right: 0.1rem; }
+.car-btn[hidden], .car-puntos[hidden] { display: none; }
+
+.car-puntos { position: absolute; left: 0; right: 0; bottom: 0.8rem; z-index: 2; display: flex; justify-content: center; gap: 0.55rem; }
+.car-punto {
+  width: 0.55rem; height: 0.55rem; padding: 0; border-radius: 50%;
+  background: rgba(242, 236, 228, 0.45); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transition: background 0.25s, transform 0.25s;
+}
+.car-punto:hover { background: var(--texto); }
+.car-punto.on { background: var(--ambar); transform: scale(1.3); }
+
+.ficha-fecha { margin: 0; text-align: center; color: var(--texto-suave); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+/* Datos */
+.ficha-der { display: grid; gap: 1rem; text-align: center; min-width: 0; }
+.ficha-nombre { margin: 0; font-size: clamp(1.3rem, 3.6vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.01em; }
+.ficha-dim { margin: 0; color: var(--texto-suave); font-size: 0.85rem; letter-spacing: 0.04em; }
+.ficha-desc { margin: 0.3rem 0; color: var(--texto-suave); font-size: clamp(0.88rem, 1.9vw, 0.98rem); line-height: 1.85; text-align: justify; text-align-last: center; }
+.ficha-precio { margin: 0; color: var(--texto); font-size: clamp(1.15rem, 3vw, 1.4rem); font-weight: 400; letter-spacing: 0.03em; }
+.ficha-adquirir {
+  justify-self: center; display: inline-block; padding: 0.8rem 2.4rem;
+  background: var(--ambar); color: #1b1208; border-radius: 4px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.ficha-adquirir:hover, .ficha-adquirir:focus-visible { background: var(--crema, #f2ece4); transform: translateY(-2px); }
+
+/* Animación de salida: la caja baja y se desvanece, el fondo se aclara */
+.ficha.sale-caja .ficha-caja { animation: ficha-sale-caja 0.2s ease-in both; }
+.ficha.sale-fondo { animation: ficha-sale-fondo 0.5s ease both; }
+.ficha.preludio .ficha-caja { animation: none; opacity: 0; }
+@keyframes ficha-sale-fondo { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ficha-sale-caja  { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
+/* La pieza que vuela entre la tarjeta y el popup */
+.vuelo { position: fixed; z-index: 1001; pointer-events: none; max-width: none; object-fit: contain; transform-origin: center; will-change: transform, opacity; }
+
+@media (max-width: 720px) {
+  .ficha-caja { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-top: 3rem; align-items: start; }
+  .car { aspect-ratio: 4 / 5; max-height: 62vh; max-height: 62dvh; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ficha, .ficha-caja, .ficha.sale-caja .ficha-caja, .ficha.sale-fondo, .car-pista { animation: none; transition: none; } }
 
 /* Formulario */
 form { display: grid; gap: 1.1rem; max-width: 36rem; margin: 2rem auto 0; text-align: left; }

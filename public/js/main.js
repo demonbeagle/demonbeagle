@@ -17,4 +17,28 @@
     function listo() { img.classList.add("cargada"); }
     if (img.complete) listo(); else { img.addEventListener("load", listo); img.addEventListener("error", listo); }
   });
+
+  // Piezas legendarias: toda pieza con precio mayor a este monto (en pesos) recibe la animación
+  var LEGENDARIA_DESDE = 10000;
+  document.querySelectorAll(".pieza").forEach(function (pieza) {
+    var etiqueta = pieza.querySelector("[data-precio]");
+    var pesos = etiqueta ? Number(etiqueta.getAttribute("data-precio")) : 0;
+    if (!(pesos > LEGENDARIA_DESDE)) return;
+    pieza.classList.add("legendaria");
+    var foto = pieza.querySelector(".foto");
+    if (!foto) return;
+    var chispas = document.createElement("div");
+    chispas.className = "chispas";
+    chispas.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 8; i++) {
+      var s = document.createElement("span");
+      s.style.setProperty("--x", (4 + Math.random() * 92).toFixed(1) + "%");
+      s.style.setProperty("--d", (4.2 + Math.random() * 3.8).toFixed(2) + "s");
+      s.style.setProperty("--r", (-(Math.random() * 7)).toFixed(2) + "s");
+      s.style.setProperty("--t", (0.14 + Math.random() * 0.22).toFixed(2) + "rem");
+      s.style.setProperty("--v", ((Math.random() - 0.5) * 3.2).toFixed(2) + "rem");
+      chispas.appendChild(s);
+    }
+    foto.appendChild(chispas);
+  });
 })();

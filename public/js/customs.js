@@ -10,15 +10,29 @@
   var popup = document.getElementById("popup");
   var cerrar = document.getElementById("popup-cerrar");
   var lienzo = document.getElementById("confeti");
-  // Si llegan desde ADQUIRIR en el catálogo (/inquiries/?pieza=NOMBRE), el mensaje ya viene escrito
+  // Si llegan desde ADQUIRIR en el catálogo (/inquiries/?pieza=CLAVE), el mensaje ya viene escrito,
+  // con el nombre de la pieza en el idioma actual (y si cambian de idioma, se actualiza solo).
+  var pidioClave = "", ultimoTexto = "";
+  function textoPedido() {
+    var i = window.idioma;
+    var nombre = (i && i.texto("pieza." + pidioClave)) || pidioClave;   // clave desconocida: se usa tal cual
+    return ((i && i.texto("inq.quiero")) || "QUIERO ADQUIRIR LA PIEZA: ") + nombre.slice(0, 80).toUpperCase() + "\n";
+  }
   try {
-    var pedida = new URLSearchParams(window.location.search).get("pieza");
-    if (pedida && !form.mensaje.value) {
-      var idiomaActual = window.idioma ? window.idioma.obtener() : "es";
-      form.mensaje.value = (idiomaActual === "en" ? "I WANT TO ACQUIRE THE PIECE: " : "QUIERO ADQUIRIR LA PIEZA: ") +
-        pedida.slice(0, 80).toUpperCase() + "\n";
+    pidioClave = (new URLSearchParams(window.location.search).get("pieza") || "").slice(0, 80);
+    if (pidioClave && !form.mensaje.value) {
+      ultimoTexto = textoPedido();
+      form.mensaje.value = ultimoTexto;
     }
   } catch (_) {}
+  document.addEventListener("idioma-cambio", function () {
+    if (!pidioClave || !ultimoTexto) return;
+    var v = form.mensaje.value;
+    if (v.indexOf(ultimoTexto) !== 0) return;      // la persona ya editó esa línea: no se toca
+    var nuevo = textoPedido();
+    form.mensaje.value = nuevo + v.slice(ultimoTexto.length);
+    ultimoTexto = nuevo;
+  });
   var MAX = 3;
   var LADO = 1600;          // lado mayor, en píxeles
   var imagenes = [];        // { datos: base64 jpeg, url: data URL }

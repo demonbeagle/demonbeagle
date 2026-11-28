@@ -51,7 +51,11 @@
       "ficha.ojo.fecha": "ABRIL 2026",
       "ficha.ojo.dim": "90 CM x 80 CM",
       "ficha.ojo.desc": "UN OJO CON ALAS DE MURCIELAGO QUE VUELA ENVUELTO EN LLAMAS, AL ESTILO STICKER DE ARTE URBANO. COLORES VIVOS, CONTORNOS GRUESOS Y MUCHA ACTITUD CALLEJERA. EJECUCION 100% A MANO POR DEMONBEAGLE.",
-      "ojo.nombre": "OJO FLAMEANTE",
+      "pieza.ojo": "OJO FLAMEANTE",
+      "pieza.ytek": "YTEK x DEMONBEAGLE",
+      "pieza.eva01": "EVA 01",
+      "inq.quiero": "QUIERO ADQUIRIR LA PIEZA: ",
+      "nav.principal": "Principal",
       "stock.foto.ojo": "Pieza OJO FLAMEANTE",
       "stock.titulo": "CATALOGO",
       "stock.intro": "PIEZAS DISPONIBLES",
@@ -116,7 +120,11 @@
       "ficha.ojo.fecha": "APRIL 2026",
       "ficha.ojo.dim": "35 IN x 31 IN",
       "ficha.ojo.desc": "A BAT-WINGED EYEBALL FLYING THROUGH FLAMES, IN A STREET ART STICKER STYLE. VIVID COLORS, BOLD OUTLINES AND PLENTY OF STREET ATTITUDE. 100% HAND-MADE BY DEMONBEAGLE.",
-      "ojo.nombre": "FLAMING EYE",
+      "pieza.ojo": "FLAMING EYE",
+      "pieza.ytek": "YTEK x DEMONBEAGLE",
+      "pieza.eva01": "EVA 01",
+      "inq.quiero": "I WANT TO ACQUIRE THE PIECE: ",
+      "nav.principal": "Main",
       "stock.foto.ojo": "FLAMING EYE piece",
       "stock.titulo": "STOCK",
       "stock.intro": "AVAILABLE PIECES",
@@ -191,8 +199,13 @@
     var nuevo = actual === "es" ? "en" : "es";
     try { localStorage.setItem("idioma", nuevo); } catch (_) {}
     aplicar(nuevo);
+    document.dispatchEvent(new CustomEvent("idioma-cambio", { detail: nuevo }));
   });
 
-  window.idioma = { aplicar: function () { aplicar(actual); }, obtener: function () { return actual; } };
+  window.idioma = {
+    aplicar: function () { aplicar(actual); },
+    obtener: function () { return actual; },
+    texto: function (clave) { var v = TEXTOS[actual][clave]; return v == null ? "" : v; }
+  };
   aplicar(detectar());
 })();

@@ -10,6 +10,7 @@
   var FICHAS = {
     ytek: {
       nombre: "YTEK x DEMONBEAGLE",
+      nombreI18n: "pieza.ytek",
       precio: 25000,                 // en pesos
       dim: "ficha.ytek.dim",
       fecha: "ficha.ytek.fecha",
@@ -18,6 +19,7 @@
     },
     eva01: {
       nombre: "EVA 01",
+      nombreI18n: "pieza.eva01",
       precio: 3500,
       dim: "ficha.eva01.dim",
       fecha: "ficha.eva01.fecha",
@@ -26,7 +28,7 @@
     },
     ojo: {
       nombre: "OJO FLAMEANTE",
-      nombreI18n: "ojo.nombre",
+      nombreI18n: "pieza.ojo",
       precio: 3500,
       dim: "ficha.ojo.dim",
       fecha: "ficha.ojo.fecha",
@@ -51,7 +53,8 @@
 
   var actual = 0, total = 0, quien = null;
 
-  function t(clave) { return clave; }   // los textos con data-i18n los traduce idioma.js
+  // Nombre de la pieza en el idioma actual
+  function nombreDe(d) { return (window.idioma && d.nombreI18n && window.idioma.texto(d.nombreI18n)) || d.nombre; }
 
   /* ---------- Carrusel sencillo ---------- */
   function ir(i) {
@@ -90,7 +93,7 @@
       s.className = "car-slide";
       if (/\.webp$/.test(src)) s.classList.add("contener");   // la pieza recortada se ve completa, sin cortar
       var im = document.createElement("img");
-      im.src = src; im.alt = d.nombre + " " + (i + 1) + "/" + d.fotos.length;
+      im.src = src; im.alt = nombreDe(d) + " " + (i + 1) + "/" + d.fotos.length;
       im.draggable = false; im.decoding = "async";
       if (i > 0) im.loading = "lazy";
       s.appendChild(im); pista.appendChild(s);
@@ -110,7 +113,7 @@
     elFecha.setAttribute("data-i18n", d.fecha);
     elDesc.setAttribute("data-i18n", d.desc);
     elPrecio.setAttribute("data-precio", String(d.precio));
-    elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(d.nombre);
+    elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
     caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE);
 
     if (window.idioma) window.idioma.aplicar();

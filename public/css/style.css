@@ -244,6 +244,22 @@ main { overflow-x: clip; }
 .pieza .abrir:hover { background: none; }
 .pieza .abrir:focus-visible { outline: 2px solid var(--ambar); outline-offset: 0.4rem; }
 
+/* Latido (solo en móvil): las piezas DISPONIBLES laten muy poquito, como un corazón, para invitar a darles clic.
+   Solo las que llevan class="pieza disponible"; las vendidas / no disponibles no la llevan. */
+@media (max-width: 720px) {
+  .pieza.disponible .abrir { transform-origin: 50% 55%; animation: latido 3.4s ease-in-out infinite; }
+  .pieza.disponible:nth-child(2n) .abrir { animation-delay: -0.9s; }
+  .pieza.disponible:nth-child(3n) .abrir { animation-delay: -1.7s; }
+}
+@keyframes latido {
+  0%   { transform: scale(1); }
+  12%  { transform: scale(1.014); }
+  24%  { transform: scale(1); }
+  38%  { transform: scale(1.009); }
+  54%, 100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .pieza.disponible .abrir { animation: none; } }
+
 /* ---------- Ficha de la pieza (popup) ---------- */
 .ficha {
   position: fixed; inset: 0; z-index: 1000;

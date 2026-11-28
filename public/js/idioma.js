@@ -26,6 +26,12 @@
       "home.disp": "PIEZAS DISPONIBLES",
       "home.disp.cta": "EXPLORA EL CATALOGO",
       "stock.muro": "TRABAJOS REALIZADOS",
+      "meta.home.t": "demonbeagle · tapetes de arte hechos a mano",
+      "meta.home.d": "Arte textil hecho completamente a mano en Mexicali, México. Tapetes únicos, piezas de colección y trabajos personalizados.",
+      "meta.stock.t": "Catálogo · demonbeagle",
+      "meta.stock.d": "Piezas disponibles de demonbeagle: tapetes de arte textil hechos a mano, con ficha, medidas y precio. Más un archivo de trabajos realizados.",
+      "meta.customs.t": "Customs · demonbeagle",
+      "meta.customs.d": "Pide un tapete personalizado hecho a mano por demonbeagle. Cuéntame tu idea y te respondo por correo.",
       "muro.visor": "Pieza en grande",
       "muro.1": "Tapete de un lobo negro con ojos azules",
       "muro.2": "Tapete circular de los Dodgers",
@@ -119,6 +125,12 @@
       "home.disp": "AVAILABLE PIECES",
       "home.disp.cta": "EXPLORE THE STOCK",
       "stock.muro": "COMPLETED WORK",
+      "meta.home.t": "demonbeagle · handmade art rugs",
+      "meta.home.d": "Textile art made entirely by hand in Mexicali, Mexico. One-of-a-kind rugs, collectible pieces and custom commissions.",
+      "meta.stock.t": "Catalog · demonbeagle",
+      "meta.stock.d": "Available demonbeagle pieces: handmade textile art rugs with details, size and price. Plus an archive of completed work.",
+      "meta.customs.t": "Customs · demonbeagle",
+      "meta.customs.d": "Commission a custom handmade rug from demonbeagle. Tell me your idea and I will reply by email.",
       "muro.visor": "Enlarged piece",
       "muro.1": "Rug of a black wolf with blue eyes",
       "muro.2": "Round Dodgers rug",
@@ -225,6 +237,9 @@
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var v = t[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
+      var v = t[el.getAttribute("data-i18n-content")]; if (v != null) el.setAttribute("content", v);
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var v = t[el.getAttribute("data-i18n-alt")]; if (v != null) el.setAttribute("alt", v);

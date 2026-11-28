@@ -17,12 +17,12 @@
       "portada.entrar": "INGRESAR",
       "portada.volver": "Volver a la portada",
       "home.carrusel": "Piezas hechas a mano",
-      "home.titulo": "SOBRE EL ARTISTA",
+      "home.titulo": "JOSE SANCHEZ [DEMONBEAGLE]",
       "home.foto": "El artista sosteniendo un tapete hecho a mano",
-      "home.p1": "Artista independiente de Mexicali, Baja California. Desde hace dos años convierte dibujos salidos de pesadillas, tatuajes y cultura de barrio en tapetes hechos completamente a mano, uno por uno, hilo por hilo.",
-      "home.p2": "Aquí no hay fábricas ni atajos: cada pieza nace de un boceto, se teje con paciencia y termina en tu piso, en tu pared o donde tu cuarto lo pida. Hecho a mano, hecho en Mexicali, hecho con muy mala idea.",
-      "home.p3": "Ah, y sí: también está bien guapo.",
-      "home.cta": "¿QUIERES UNA PIEZA PROPIA? ESCRÍBEME →",
+      "home.p1": "ARTISTA INDEPENDIENTE DE MEXICALI, BAJA CALIFORNIA. ACTIVO DESDE 2025 BRINDANDO UNA PROPUESTA FRESCA Y UNICA A ESPACIOS ESPECIALES PARA TODO EL MUNDO.",
+      "home.p2": "HECHO COMPLETAMENTE A MANO, PULIENDO DETALLES PARA BRINDAR VIDA A CADA PIEZA QUE ES UNICA Y DEJANDO EL CORAZON.",
+      "home.p3": "CADA PIEZA CUENTA UNA HISTORIA: NACE DE UNA IDEA, SE TEJE HILO POR HILO Y TERMINA HABITANDO TU ESPACIO COMO UN FRAGMENTO DE ARTE QUE LO CAMBIA PARA SIEMPRE.",
+      "home.cta": "ADQUIERE TU PIEZA PERSONALIZADA",
       "obra.0": "Tapete YTEK x DEMONBEAGLE: monstruo amarillo y rojo sobre fondo negro",
       "obra.1": "Tapete de dos fauces con colmillos, en rojo, negro y dorado",
       "obra.2": "Tapete con rostros y flamas, junto a un beagle",
@@ -51,12 +51,12 @@
       "portada.entrar": "ENTER",
       "portada.volver": "Back to the cover",
       "home.carrusel": "Handmade pieces",
-      "home.titulo": "ABOUT THE ARTIST",
+      "home.titulo": "JOSE SANCHEZ [DEMONBEAGLE]",
       "home.foto": "The artist holding a handmade rug",
-      "home.p1": "Independent artist based in Mexicali, Baja California. For the past two years, drawings born from nightmares, tattoos and neighborhood culture have been turned into rugs made entirely by hand, one by one, thread by thread.",
-      "home.p2": "No factories, no shortcuts: every piece starts as a sketch, is woven with patience, and ends up on your floor, your wall, or wherever your room demands. Handmade, made in Mexicali, made with very bad intentions.",
-      "home.p3": "Oh, and yes: also pretty good-looking.",
-      "home.cta": "WANT A PIECE OF YOUR OWN? WRITE ME →",
+      "home.p1": "INDEPENDENT ARTIST FROM MEXICALI, BAJA CALIFORNIA. ACTIVE SINCE 2025, OFFERING A FRESH AND UNIQUE TAKE ON SPECIAL SPACES FOR THE WHOLE WORLD.",
+      "home.p2": "ENTIRELY HANDMADE, POLISHING EVERY DETAIL TO BRING EACH UNIQUE PIECE TO LIFE, AND PUTTING MY HEART INTO IT.",
+      "home.p3": "EVERY PIECE TELLS A STORY: IT STARTS AS AN IDEA, IS WOVEN THREAD BY THREAD AND ENDS UP LIVING IN YOUR SPACE AS A PIECE OF ART THAT CHANGES IT FOREVER.",
+      "home.cta": "GET YOUR CUSTOM PIECE",
       "obra.0": "YTEK x DEMONBEAGLE rug: yellow and red monster on a black background",
       "obra.1": "Rug with two fanged jaws, in red, black and gold",
       "obra.2": "Rug with faces and flames, next to a beagle",
@@ -104,15 +104,16 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       var v = t[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
     });
-    document.querySelectorAll("[data-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === actual ? "true" : "false");
+    document.querySelectorAll("[data-l]").forEach(function (x) {
+      x.classList.toggle("on", x.getAttribute("data-l") === actual);
     });
   }
 
+  // Un solo botón: cada toque cambia de idioma
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-lang]");
+    var b = e.target.closest && e.target.closest("[data-cambiar]");
     if (!b) return;
-    var nuevo = b.getAttribute("data-lang");
+    var nuevo = actual === "es" ? "en" : "es";
     try { localStorage.setItem("idioma", nuevo); } catch (_) {}
     aplicar(nuevo);
   });

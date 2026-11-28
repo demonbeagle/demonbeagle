@@ -3,14 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>inquiries · demonbeagle</title>
+  <title>customs · demonbeagle</title>
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=4">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
-  <meta name="description" content="demonbeagle">
+  <meta name="description" content="ARTE TEXTIL">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="demonbeagle">
+  <meta property="og:title" content="demonbeagle">
+  <meta property="og:description" content="ARTE TEXTIL">
+  <meta property="og:url" content="https://demonbeagle.com/">
+  <meta property="og:image" content="https://demonbeagle.com/img/favicon-512.png?v=4">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="demonbeagle">
+  <meta name="twitter:description" content="ARTE TEXTIL">
+  <meta name="twitter:image" content="https://demonbeagle.com/img/favicon-512.png?v=4">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/menu.css">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <nav class="menu" aria-label="Principal">
@@ -22,14 +34,12 @@
         <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
         <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
       </ul>
-      <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
-        <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
+      <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
     </div>
   </nav>
 
   <main>
-    <h1>inquiries</h1>
+    <h1>customs</h1>
     <p data-i18n="inq.intro">Cuéntame qué pieza buscas, con medidas aproximadas, y te respondo con una cotización.</p>
 
     <!-- Reemplaza TU_ID con el de tu formulario en formspree.io -->
@@ -47,8 +57,9 @@
     </form>
   </main>
 
-  <footer>
-    <span>&copy; <span id="anio">2026</span> demonbeagle</span>
+  <footer class="pie">
+    <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>
+    <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
   </footer>
   <script src="/js/idioma.js"></script>
   <script src="/js/menu.js"></script>

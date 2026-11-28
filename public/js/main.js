@@ -11,4 +11,10 @@
   // Año actual en el pie de página
   var anio = document.getElementById("anio");
   if (anio) anio.textContent = new Date().getFullYear();
+
+  // Las fotos aparecen con un fundido suave cuando terminan de cargar
+  document.querySelectorAll(".pieza .foto img").forEach(function (img) {
+    function listo() { img.classList.add("cargada"); }
+    if (img.complete) listo(); else { img.addEventListener("load", listo); img.addEventListener("error", listo); }
+  });
 })();

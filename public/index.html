@@ -8,11 +8,36 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=4">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
-  <meta name="description" content="demonbeagle · piezas personalizadas">
+  <meta name="description" content="ARTE TEXTIL">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="demonbeagle">
+  <meta property="og:title" content="demonbeagle">
+  <meta property="og:description" content="ARTE TEXTIL">
+  <meta property="og:url" content="https://demonbeagle.com/">
+  <meta property="og:image" content="https://demonbeagle.com/img/favicon-512.png?v=4">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="demonbeagle">
+  <meta name="twitter:description" content="ARTE TEXTIL">
+  <meta name="twitter:image" content="https://demonbeagle.com/img/favicon-512.png?v=4">
   <link rel="stylesheet" href="/css/menu.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/img/carrusel/obra-01.jpg">
+  <link rel="preload" as="image" href="/img/carrusel/obra-02.jpg">
+  <link rel="preload" as="image" href="/img/carrusel/obra-03.jpg">
+  <link rel="preload" as="image" href="/img/carrusel/obra-04.jpg">
+  <script>
+    /* Si ya entraste y regresas al inicio desde otra página, se oculta la portada
+       desde el primer instante para que el video no parpadee. */
+    (function () {
+      try {
+        var h = location.hash;
+        if ((h === "#home" || h === "#trabajos") && sessionStorage.getItem("dentro") === "1") {
+          document.documentElement.classList.add("pre-inicio");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --fondo: #15111a;
@@ -188,6 +213,10 @@
     body.sin-anim .landing,
     body.sin-anim .galeria { transition: none !important; }
 
+    /* Antes de que cargue el script: portada oculta e inicio visible */
+    html.pre-inicio .landing { visibility: hidden; transform: translateY(-100%); transition: none !important; }
+    html.pre-inicio .galeria { visibility: visible; opacity: 1; transform: none; transition: none !important; }
+
     /* ---------- Galería ---------- */
     .galeria {
       position: fixed;
@@ -232,7 +261,7 @@
     /* ---------- Inicio (HOME) ---------- */
     .home {
       width: 100%;
-      max-width: 78rem;
+      max-width: none;          /* el contenido ocupa todo el ancho de la pantalla */
       margin: 0 auto;
       padding: 0 clamp(1rem, 3vw, 2.5rem);
     }
@@ -241,19 +270,23 @@
     .carrusel {
       --regla: #4a4256;
       --hueco: clamp(0.75rem, 2vw, 1.5rem);
-      --visibles: 1.59;
+      --visibles: 1.99;
       position: relative;
       overflow: hidden;
       padding: clamp(1rem, 2.5vw, 1.75rem) 0;
       border-top: 1px solid var(--regla);
       border-bottom: 1px solid var(--regla);
+      container-type: inline-size;   /* para reservar la altura de las fotos antes de que carguen */
     }
 
+
     @media (min-width: 640px)  { .carrusel { --visibles: 2.59; } }
-    @media (min-width: 960px)  { .carrusel { --visibles: 3.53; } }
+    @media (min-width: 960px)  { .carrusel { --visibles: 5.04; } }
 
     .pista {
       display: flex;
+      /* altura de una foto (4:5), reservada desde el inicio para que nada brinque */
+      min-height: calc((100cqw - (var(--visibles) - 1) * var(--hueco)) / var(--visibles) * 1.25);
       gap: var(--hueco);
       cursor: default;
       pointer-events: none;
@@ -268,7 +301,6 @@
       margin: 0;
       aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: var(--linea);
     }
 
     .pieza img {
@@ -279,8 +311,11 @@
       pointer-events: none;
       -webkit-user-drag: none;
       filter: brightness(0.92);
-      transition: filter 0.5s;
+      opacity: 0;
+      transition: filter 0.5s, opacity 0.45s ease;
     }
+
+    .pieza img.ok { opacity: 1; }
 
     .carrusel:hover .pieza img { filter: brightness(1); }
 
@@ -296,11 +331,13 @@
       line-height: 1.15;
     }
 
+    /* foto + texto, juntos y centrados en la pantalla */
     .sobre-fila {
       display: grid;
-      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-      gap: clamp(1.25rem, 4vw, 3.5rem);
-      align-items: start;
+      grid-template-columns: minmax(0, 22rem) minmax(0, 36rem);
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: center;
     }
 
     .sobre-foto img {
@@ -311,16 +348,19 @@
       object-fit: cover;
     }
 
+    .sobre-texto { text-align: center; }
+
     .sobre-texto p {
-      max-width: 50ch;
       margin: 0 0 1.15rem;
+      text-align: justify;
+      text-align-last: center;
       font-size: clamp(0.95rem, 1.6vw, 1.1rem);
       line-height: 1.85;
     }
 
     .sobre-texto .cta {
       display: inline-block;
-      margin-top: 0.5rem;
+      margin-top: 0.75rem;
       padding: 0.25rem 0;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -331,15 +371,8 @@
     .sobre-texto .cta:hover, .sobre-texto .cta:focus-visible { color: var(--ambar); }
 
     @media (max-width: 700px) {
-      .sobre-fila { grid-template-columns: 1fr; }
-      .sobre-foto { max-width: 20rem; margin: 0 auto; }
-    }
-
-    .home-pie {
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid var(--linea);
-      color: var(--texto-suave);
-      font-size: 0.85rem;
+      .sobre-fila { grid-template-columns: minmax(0, 1fr); }
+      .sobre-foto { max-width: 20rem; width: 100%; margin: 0 auto; }
     }
 
     /* ---------- Movimiento reducido ---------- */
@@ -375,9 +408,7 @@
           <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
           <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
         </ul>
-        <div class="idioma" role="group" aria-label="Idioma" data-i18n-aria="menu.idioma">
-          <button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+      <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
       </nav>
     </header>
 
@@ -389,23 +420,24 @@
       </div>
 
       <section class="sobre" aria-labelledby="sobre-titulo">
-        <h2 id="sobre-titulo" data-i18n="home.titulo">SOBRE EL ARTISTA</h2>
+        <h2 id="sobre-titulo" data-i18n="home.titulo">JOSE SANCHEZ [DEMONBEAGLE]</h2>
         <div class="sobre-fila">
           <div class="sobre-foto">
             <img src="/img/artista.jpg" alt="El artista sosteniendo un tapete hecho a mano" data-i18n-alt="home.foto" width="800" height="1000" loading="lazy">
           </div>
           <div class="sobre-texto">
-            <p data-i18n="home.p1">Artista independiente de Mexicali, Baja California. Desde hace dos años convierte dibujos salidos de pesadillas, tatuajes y cultura de barrio en tapetes hechos completamente a mano, uno por uno, hilo por hilo.</p>
-            <p data-i18n="home.p2">Aquí no hay fábricas ni atajos: cada pieza nace de un boceto, se teje con paciencia y termina en tu piso, en tu pared o donde tu cuarto lo pida. Hecho a mano, hecho en Mexicali, hecho con muy mala idea.</p>
-            <p data-i18n="home.p3">Ah, y sí: también está bien guapo.</p>
-            <a class="cta" href="/inquiries/" data-i18n="home.cta">¿QUIERES UNA PIEZA PROPIA? ESCRÍBEME &rarr;</a>
+            <p data-i18n="home.p1">ARTISTA INDEPENDIENTE DE MEXICALI, BAJA CALIFORNIA. ACTIVO DESDE 2025 BRINDANDO UNA PROPUESTA FRESCA Y UNICA A ESPACIOS ESPECIALES PARA TODO EL MUNDO.</p>
+            <p data-i18n="home.p2">HECHO COMPLETAMENTE A MANO, PULIENDO DETALLES PARA BRINDAR VIDA A CADA PIEZA QUE ES UNICA Y DEJANDO EL CORAZON.</p>
+            <p data-i18n="home.p3">CADA PIEZA CUENTA UNA HISTORIA: NACE DE UNA IDEA, SE TEJE HILO POR HILO Y TERMINA HABITANDO TU ESPACIO COMO UN FRAGMENTO DE ARTE QUE LO CAMBIA PARA SIEMPRE.</p>
+            <a class="cta" href="/inquiries/" data-i18n="home.cta">ADQUIERE TU PIEZA PERSONALIZADA</a>
           </div>
         </div>
       </section>
 
-      <footer class="home-pie">
-        &copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.
-      </footer>
+      <footer class="pie">
+    <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>
+    <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
+  </footer>
     </main>
   </section>
 
@@ -420,15 +452,14 @@
        alt → descripción corta de lo que se ve
        ============================================================ */
     var piezas = [
-      { src: "/img/carrusel/obra-01.jpg", alt: "Tapete YTEK x DEMONBEAGLE: monstruo amarillo y rojo sobre fondo negro" },
+      { src: "/img/carrusel/obra-05.jpg", alt: "Tapete tribal dorado con tres gemas rosas" },  
+      { src: "/img/carrusel/obra-10.jpg", alt: "Tapete circular naranja con un rostro de bulldog" },
       { src: "/img/carrusel/obra-02.jpg", alt: "Tapete de dos fauces con colmillos, en rojo, negro y dorado" },
-      { src: "/img/carrusel/obra-03.jpg", alt: "Tapete con rostros y flamas, junto a un beagle" },
-      { src: "/img/carrusel/obra-04.jpg", alt: "Tapete de diablito rojo con corona amarilla" },
-      { src: "/img/carrusel/obra-05.jpg", alt: "Tapete tribal dorado con tres gemas rosas" },
-      { src: "/img/carrusel/obra-06.jpg", alt: "Tapete circular naranja con un rostro de bulldog" },
+      { src: "/img/carrusel/obra-01.jpg", alt: "Tapete YTEK x DEMONBEAGLE: monstruo amarillo y rojo sobre fondo negro" },
       { src: "/img/carrusel/obra-07.jpg", alt: "Tapete de un niño robot, mitad piel y mitad mecanismos" },
+      { src: "/img/carrusel/obra-04.jpg", alt: "Tapete de diablito rojo con corona amarilla" },
       { src: "/img/carrusel/obra-08.jpg", alt: "Tapete con un escudo negro y un toro dorado" },
-      { src: "/img/carrusel/obra-09.jpg", alt: "Tapete negro y blanco con la leyenda Parental Advisory" }
+      
     ];
 
     (function () {
@@ -532,7 +563,7 @@
       window.addEventListener("hashchange", sincronizar);
       sincronizar();
       if (cuerpo.classList.contains("sin-anim")) {
-        requestAnimationFrame(function () { requestAnimationFrame(function () { cuerpo.classList.remove("sin-anim"); }); });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { cuerpo.classList.remove("sin-anim"); document.documentElement.classList.remove("pre-inicio"); }); });
       }
 
       document.addEventListener("keydown", function (e) {
@@ -570,6 +601,9 @@
         img.draggable = false;
         img.decoding = "async";
         fig.appendChild(img);
+        // la foto aparece con un fundido en cuanto está lista para pintarse
+        function lista() { img.classList.add("ok"); }
+        (img.decode ? img.decode() : Promise.resolve()).then(lista, lista);
         return fig;
       }
 
@@ -578,6 +612,16 @@
       }
 
       if (window.idioma) window.idioma.aplicar();
+
+      /* El carrusel aparece con un fundido cuando las primeras fotos ya están listas */
+      (function () {
+        var primeras = Array.prototype.slice.call(pista.querySelectorAll("img")).slice(n, n + 4);
+        var mostrado = false;
+        function mostrar() { if (!mostrado) { mostrado = true; vista.classList.add("lista"); } }
+        Promise.all(primeras.map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); })).then(mostrar);
+        setTimeout(mostrar, 1500);
+        if (cuerpo.classList.contains("sin-anim")) mostrar();   // al regresar de otra página: sin fundido
+      })();
 
       function medir() {
         var primera = pista.children[0];
@@ -608,9 +652,22 @@
         requestAnimationFrame(cuadro);
       }
 
+      /* Tamaño de las fotos según el ancho de la ventana, de forma continua (no a saltos):
+         más ancha la pantalla, más fotos caben a la vez. En el celular (menos de 640 px) manda el CSS. */
+      function ajustar() {
+        var w = window.innerWidth;
+        if (w < 640) { vista.style.removeProperty("--visibles"); return; }
+        var v;
+        if (w < 960)  v = 2.59 + (w - 640) / (960 - 640) * (3.5 - 2.59);     // tableta: 2.59 → 3.5
+        else          v = 3.5 + Math.min(w - 960, 944) / 944 * (5.04 - 3.5);  // escritorio: 3.5 → 5.04
+        vista.style.setProperty("--visibles", v.toFixed(3));
+      }
+
+      ajustar();
       medir();
       window.addEventListener("resize", function () {
         var relativo = ancho ? mod(pos) / ancho : 0;
+        ajustar();
         medir();
         pos = relativo * ancho;
         pintar();

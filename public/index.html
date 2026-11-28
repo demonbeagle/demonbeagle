@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="/css/menu.css">
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/img/poster.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="/img/carrusel/obra-01.jpg">
   <link rel="preload" as="image" href="/img/carrusel/obra-02.jpg">
   <link rel="preload" as="image" href="/img/carrusel/obra-03.jpg">
@@ -207,6 +208,31 @@
     .entrar:hover::after,
     .entrar:focus-visible::after { transform: scaleX(1); }
 
+    /* Mientras el video no esté corriendo, la portada solo muestra el poster y una línea de carga.
+       El título, el lema y INGRESAR aparecen cuando el video ya está reproduciéndose. */
+    .landing:not(.listo) h1,
+    .landing:not(.listo) .lema,
+    .landing:not(.listo) .entrar { opacity: 0; animation: none; pointer-events: none; }
+
+    .carga {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: clamp(2rem, 8vh, 4rem);
+      width: 3rem;
+      height: 1px;
+      margin-left: -1.5rem;
+      background: var(--ambar);
+      pointer-events: none;
+      animation: cargando 1.4s ease-in-out infinite;
+      transition: opacity 0.4s ease;
+    }
+    .landing.listo .carga { opacity: 0; animation: none; }
+    @keyframes cargando {
+      0%, 100% { transform: scaleX(0.25); opacity: 0.4; }
+      50%      { transform: scaleX(1);    opacity: 1; }
+    }
+
     body.abierto .landing { transform: translateY(-100%); }
 
     /* Sin animación al regresar desde otra página */
@@ -391,6 +417,7 @@
       <source src="/video/video.mp4" type="video/mp4">
     </video>
     <div class="velo"></div>
+    <div class="carga" id="carga" aria-hidden="true"></div>
 
     <h1 class="metal">DEMONBEAGLE</h1>
     <p class="lema" data-i18n="portada.lema">ARTE TEXTIL</p>
@@ -502,6 +529,34 @@
       window.addEventListener("pageshow", reproducir);
       window.addEventListener("load", reproducir);
       reproducir();
+
+      /* ---------- La portada se muestra hasta que el video ya está corriendo ----------
+         Se espera a que el primer cuadro del video se dibuje. Si el navegador no lo deja
+         arrancar (ahorro de batería, red muy lenta) se muestra igual a los 6 segundos,
+         para que nadie se quede viendo una pantalla vacía. */
+      var portadaLista = false;
+      var topeCarga;
+
+      function mostrarPortada() {
+        if (portadaLista) return;
+        portadaLista = true;
+        clearTimeout(topeCarga);
+        landing.classList.add("listo");
+      }
+
+      function alCorrer() {
+        if (portadaLista) return;
+        if (fondoVideo.requestVideoFrameCallback) fondoVideo.requestVideoFrameCallback(mostrarPortada);
+        else mostrarPortada();
+      }
+
+      fondoVideo.addEventListener("playing", alCorrer);
+      fondoVideo.addEventListener("timeupdate", function () { if (fondoVideo.currentTime > 0) mostrarPortada(); });
+      topeCarga = setTimeout(mostrarPortada, 6000);
+
+      var sinMovimiento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (sinMovimiento || estaAbierta()) mostrarPortada();   // sin video o portada ya fuera de pantalla
+      else if (!fondoVideo.paused && fondoVideo.readyState >= 3) alCorrer();
 
       // Respaldo: si el navegador llega al final y se detiene, vuelve a empezar
       fondoVideo.addEventListener("ended", function () {

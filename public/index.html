@@ -400,7 +400,7 @@
   <!-- Galería de trabajos -->
   <section class="galeria" id="galeria" aria-label="Inicio" inert>
     <header class="galeria-cabecera">
-      <button class="marca metal" id="volver" type="button" aria-label="Volver a la portada" data-i18n-aria="portada.volver">DEMONBEAGLE</button>
+      <button class="marca metal" id="volver" type="button" aria-label="Ir al inicio" data-i18n-aria="portada.volver">DEMONBEAGLE</button>
       <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
       <nav class="panel" id="menu-panel" aria-label="Principal">
         <ul>
@@ -549,17 +549,17 @@
 
       function entrar() { window.location.hash = "home"; }
 
-      function volver() {
-        history.pushState(null, "", window.location.pathname + window.location.search);
-        sincronizar();
-        landing.focus({ preventScroll: true });
+      /* DEMONBEAGLE ya no regresa a la portada: lleva al inicio (arriba del todo). */
+      function irInicio() {
+        if (!estaAbierta()) { window.location.hash = "home"; return; }
+        galeria.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       landing.setAttribute("tabindex", "-1");
       galeria.setAttribute("tabindex", "-1");
 
       btnEntrar.addEventListener("click", entrar);
-      btnVolver.addEventListener("click", volver);
+      btnVolver.addEventListener("click", irInicio);
       window.addEventListener("hashchange", sincronizar);
       sincronizar();
       if (cuerpo.classList.contains("sin-anim")) {
@@ -567,7 +567,6 @@
       }
 
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && cuerpo.classList.contains("abierto")) volver();
       });
 
       var anio = document.getElementById("anio");

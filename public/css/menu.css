@@ -132,7 +132,7 @@
     align-items: stretch;
     flex-wrap: nowrap;
     gap: 0;
-    padding: 0.25rem clamp(1rem, 3vw, 2.5rem) 1.25rem;
+    padding: 0.25rem clamp(1.5rem, 5vw, 2.5rem) 1.25rem;
     background: var(--fondo);
     border-bottom: 1px solid var(--linea);
     visibility: hidden;
@@ -177,7 +177,7 @@
 
 body > footer.pie {
   /* misma caja que el contenido: la línea y el texto quedan alineados con él */
-  width: calc(100% - 2 * clamp(1rem, 3vw, 2.5rem));
+  width: calc(100% - 2 * clamp(1.5rem, 5vw, 2.5rem));
   max-width: none;
   margin: 0 auto;
   padding: 1.5rem 0 2rem;

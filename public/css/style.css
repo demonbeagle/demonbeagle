@@ -54,7 +54,7 @@ a { color: inherit; }
   gap: 0.5rem 2rem;
   width: 100%;
   margin: 0;
-  padding: 1.1rem clamp(1rem, 3vw, 2.5rem);
+  padding: 1.1rem clamp(1.5rem, 5vw, 2.5rem);
 }
 
 .menu .marca {
@@ -101,7 +101,7 @@ main {
   width: 100%;
   max-width: none;           /* todo el ancho de la pantalla, igual que el inicio */
   margin: 0 auto;
-  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  padding: 2rem clamp(1.5rem, 5vw, 2.5rem) 4rem;
   text-align: center;
 }
 

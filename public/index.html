@@ -132,6 +132,17 @@
       object-fit: cover;
     }
 
+    /* El video y la portada van en su propia capa de la GPU: en iPhone evita que el video
+       se quede congelado sin repintarse hasta que algo mueve la pantalla. */
+    .fondo-video {
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .landing { will-change: transform; }
+
     /* Nunca mostrar controles ni el botón de play del navegador (iPhone / Safari) */
     .fondo-video { pointer-events: none; }
     .fondo-video::-webkit-media-controls,
@@ -512,10 +523,17 @@
       fondoVideo.controls = false;
       fondoVideo.loop = true;
 
+      var autoplayBloqueado = false;
+
       function reproducir() {
         if (cuerpo.classList.contains("abierto")) return;
         var intento = fondoVideo.play();
-        if (intento && intento.catch) intento.catch(function () {});
+        if (intento && intento.then) {
+          intento.then(function () { autoplayBloqueado = false; }, function (err) {
+            // El navegador no deja arrancar solo (ahorro de batería, etc.): arranca en el primer toque.
+            if (err && err.name === "NotAllowedError") { autoplayBloqueado = true; mostrarPortada(); }
+          });
+        }
       }
 
       ["loadedmetadata", "loadeddata", "canplay", "suspend", "stalled", "pause"].forEach(function (nombre) {
@@ -529,6 +547,14 @@
       window.addEventListener("pageshow", reproducir);
       window.addEventListener("load", reproducir);
       reproducir();
+
+      // Reintenta cada medio segundo durante los primeros 15 s mientras el video no esté corriendo
+      var reintentos = 0;
+      var reintentador = setInterval(function () {
+        var corre = !fondoVideo.paused && fondoVideo.currentTime > 0;
+        if (corre || cuerpo.classList.contains("abierto") || ++reintentos > 30) { clearInterval(reintentador); return; }
+        reproducir();
+      }, 500);
 
       /* ---------- La portada se muestra hasta que el video ya está corriendo ----------
          Se espera a que el primer cuadro del video se dibuje. Si el navegador no lo deja

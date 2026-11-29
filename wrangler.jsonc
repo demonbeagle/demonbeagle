@@ -6,7 +6,9 @@
     "directory": "./public",
     "binding": "ASSETS",
     // El Worker solo se ejecuta para /api/*. Todo lo demás se sirve directo desde public/.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // Cualquier ruta que no exista muestra public/404.html (con estado 404).
+    "not_found_handling": "404-page"
   },
   // Correo de CUSTOMS: llega a DESTINO (debe estar verificado en Email Routing)
   // y sale desde REMITENTE (debe terminar en @demonbeagle.com).

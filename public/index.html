@@ -27,13 +27,12 @@
   <meta name="twitter:image" content="https://demonbeagle.com/img/og.jpg?v=1">
   <meta name="theme-color" content="#15111a">
   <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/nube.css">
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/poster.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="/img/carrusel/obra-01.jpg">
-  <link rel="preload" as="image" href="/img/carrusel/obra-02.jpg">
-  <link rel="preload" as="image" href="/img/carrusel/obra-03.jpg">
-  <link rel="preload" as="image" href="/img/carrusel/obra-04.jpg">
+  <link rel="preload" as="image" href="/img/carrusel/obra-05.jpg">
+  <link rel="preload" as="image" href="/img/carrusel/obra-10.jpg">
   <script>
     /* Si ya entraste y regresas al inicio desde otra página, se oculta la portada
        desde el primer instante para que el video no parpadee. */
@@ -510,24 +509,14 @@
       .caminante img, .caminante::after { animation: none; }
     }
 
-    /* ---------- Instagram: el logo rodea el texto, distinto en cada visita ---------- */
+    /* ---------- Instagram: el logo rodea el texto, distinto en cada visita (la nube vive en css/nube.css) ---------- */
     .instagram { position: relative; border-top: 1px solid #4a4256; height: clamp(21rem, 56vw, 31rem); overflow: hidden; }
-    .ig-nube { position: absolute; inset: 0; pointer-events: none; }
-    .ig-logo {
-      position: absolute; display: block; height: auto; opacity: 0; transform: scale(0.6) rotate(var(--giro, 0deg));
-      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-      transition-delay: var(--retardo, 0s);
-      -webkit-user-drag: none; user-select: none;
-    }
-    .ig-logo.on { opacity: 0.88; transform: rotate(var(--giro, 0deg)); }
     .ig-enlace {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
       padding: 0.4rem 0.2rem; white-space: nowrap;
       font-size: clamp(1.35rem, 5.2vw, 2.6rem); font-weight: 700; letter-spacing: 0.1em; text-decoration: none;
       border-bottom: 1px solid var(--ambar);
     }
     .ig-enlace:hover, .ig-enlace:focus-visible { color: var(--ambar); }
-    @media (prefers-reduced-motion: reduce) { .ig-logo { transition: none; } }
 
     /* ---------- Movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
@@ -604,9 +593,9 @@
         <a class="cta" href="/stock/" data-i18n="home.disp.cta">EXPLORA EL CATALOGO</a>
       </section>
 
-      <section class="instagram" id="instagram" aria-label="Instagram">
-        <div class="ig-nube" id="ig-nube" aria-hidden="true"></div>
-        <a class="ig-enlace" id="ig-enlace" href="https://www.instagram.com/demonbeagle/" target="_blank" rel="noopener" aria-label="Instagram @demonbeagle" data-i18n-aria="home.ig.aria">INSTAGRAM</a>
+      <section class="instagram" data-nube aria-label="Instagram">
+        <div class="nube" data-nube-capa aria-hidden="true"></div>
+        <a class="ig-enlace nube-texto" data-nube-texto href="https://www.instagram.com/demonbeagle/" target="_blank" rel="noopener" aria-label="Instagram @demonbeagle" data-i18n-aria="home.ig.aria">INSTAGRAM</a>
       </section>
 
       <footer class="pie">
@@ -787,9 +776,6 @@
         requestAnimationFrame(function () { requestAnimationFrame(function () { cuerpo.classList.remove("sin-anim"); document.documentElement.classList.remove("pre-inicio"); }); });
       }
 
-      document.addEventListener("keydown", function (e) {
-      });
-
       var anio = document.getElementById("anio");
       if (anio) anio.textContent = new Date().getFullYear();
 
@@ -804,7 +790,7 @@
       var n = piezas.length;
       var paso = 0, ancho = 0;     // ancho de una pieza + hueco, y de una copia completa
       var pos = 0;                 // posición actual (se acumula; se usa con módulo)
-            var antes = performance.now();
+      var antes = performance.now();
       var giro = giro || 0;                // velocidad extra de la entrada (px/s); se apaga sola
       var GIRO_INICIAL = 4500;     // qué tan fuerte arranca el trompo
       var GIRO_FRENADO = 0.7;      // segundos que tarda en calmarse (más alto = frena más lento)
@@ -817,7 +803,7 @@
         var img = document.createElement("img");
         img.src = p.src;
         img.alt = clon ? "" : p.alt;
-        if (!clon) img.setAttribute("data-i18n-alt", "obra." + i);
+        if (!clon) img.setAttribute("data-i18n-alt", "obra." + p.src.match(/obra-(\d+)/)[1]);
         img.draggable = false;
         img.decoding = "async";
         fig.appendChild(img);

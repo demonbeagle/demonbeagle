@@ -30,6 +30,18 @@
 /* El menú siempre por encima del contenido de la página (tarjetas, efectos), pero debajo de los popups */
 .menu { position: relative; z-index: 50; }
 
+/* Línea fina bajo el menú (STOCK e INQUIRIES), igual a la que enmarca el carrusel del inicio.
+   Va dentro del menú para que se quede quieta al cambiar de página. */
+.menu-regla::after {
+  content: "";
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 2.5rem);
+  right: clamp(1.5rem, 5vw, 2.5rem);
+  bottom: 0;
+  border-top: 1px solid #4a4256;   /* mismo tono que --regla del carrusel */
+  pointer-events: none;
+}
+
 .panel {
   display: flex;
   flex-wrap: wrap;

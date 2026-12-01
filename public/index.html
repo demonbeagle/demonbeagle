@@ -51,7 +51,7 @@
       --texto: #f2ece4;
       --texto-suave: #a89fae;
       --linea: #2c2535;
-      --ambar: #ff9d2e;
+      --ambar: #ffd400;
       --curva: cubic-bezier(.77, 0, .18, 1);
     }
 
@@ -73,7 +73,7 @@
     :focus-visible { outline: 2px solid var(--ambar); outline-offset: 4px; }
 
     /* Al cambiar de portada a inicio el foco se pasa a la sección, no al logo,
-       así no aparece el cuadro naranja. */
+       así no aparece el cuadro amarillo. */
     .landing:focus, .galeria:focus { outline: none; }
 
     /* ---------- Texto metálico ----------
@@ -427,7 +427,7 @@
       position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -46%);
       padding: 0.7rem 1.4rem; white-space: nowrap;
       font-size: clamp(0.95rem, 2.2vw, 1.25rem); font-weight: 700; letter-spacing: 0.1em;
-      background: rgba(21, 17, 26, 0.78); border: 1px solid rgba(255, 157, 46, 0.55); border-radius: 999px;
+      background: rgba(21, 17, 26, 0.78); border: 1px solid var(--ambar); border-radius: 999px;
       -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
       opacity: 0; transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1); pointer-events: none;
     }
@@ -472,7 +472,7 @@
       animation: caminar var(--t) ease-in-out var(--d) infinite;
       -webkit-user-drag: none;
     }
-    .caminante.leg img { filter: drop-shadow(0 0 1rem rgba(255, 157, 46, 0.38)); }
+    .caminante.leg img { filter: drop-shadow(0 0 1rem rgba(255, 212, 0, 0.38)); }
     /* sombra en el piso, se achica cuando la pieza "salta" */
     .caminante::after {
       content: ""; position: absolute; left: 12%; right: 12%; bottom: -0.7rem; height: 0.8rem;

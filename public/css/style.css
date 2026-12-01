@@ -4,7 +4,7 @@
   --texto-suave: #a89fae;
   --linea: #2c2535;
   --brasa: #e5301f;
-  --ambar: #ff9d2e;
+  --ambar: #ffd400;
   --crema: #fbe9c6;
   --ancho: 68rem;
 }
@@ -261,12 +261,12 @@ main { overflow-x: clip; }
   overflow-y: auto; overscroll-behavior: contain;
   padding: clamp(1.3rem, 4vw, 2.4rem);
   background: var(--fondo);
-  border: 1px solid rgba(255, 157, 46, 0.55); border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(255, 157, 46, 0.12), 0 1.5rem 4rem rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--ambar); border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 212, 0, 0.12), 0 1.5rem 4rem rgba(0, 0, 0, 0.65);
   animation: popup-entra 0.4s cubic-bezier(0.2, 1.15, 0.3, 1) 0.05s both;
 }
 .ficha-caja.legendaria {
-  background: radial-gradient(ellipse 55% 55% at 27% 42%, rgba(255, 157, 46, 0.13), transparent 72%), var(--fondo);
+  background: radial-gradient(ellipse 55% 55% at 27% 42%, rgba(255, 212, 0, 0.13), transparent 72%), var(--fondo);
 }
 
 .ficha-x {
@@ -274,7 +274,7 @@ main { overflow-x: clip; }
   width: 2.4rem; height: 2.4rem; padding: 0; display: grid; place-items: center;
   background: none; border-radius: 50%; color: var(--texto); font-size: 1.9rem; line-height: 1;
 }
-.ficha-x:hover { background: rgba(255, 157, 46, 0.18); color: var(--ambar); }
+.ficha-x:hover { background: rgba(255, 212, 0, 0.18); color: var(--ambar); }
 
 /* Carrusel sencillo */
 .ficha-izq { display: grid; gap: 0.9rem; min-width: 0; }
@@ -282,7 +282,7 @@ main { overflow-x: clip; }
 .car-pista { display: flex; height: 100%; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .car-slide { flex: 0 0 100%; height: 100%; }
 .car-slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
-.car-slide.contener { background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(255, 157, 46, 0.16), transparent 72%), #000; }
+.car-slide.contener { background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(255, 212, 0, 0.16), transparent 72%), #000; }
 .car-slide.contener img { object-fit: contain; box-sizing: border-box; padding: 1.4rem 1.2rem; filter: drop-shadow(0 0.8rem 1.2rem rgba(0, 0, 0, 0.6)); }
 
 .car-btn {
@@ -405,7 +405,7 @@ button:hover { background: var(--crema); }
 .popup-caja {
   position: relative; z-index: 1; width: min(100%, 26rem); text-align: center;
   padding: 2.2rem 1.6rem 1.8rem; background: var(--fondo); border: 1px solid var(--ambar);
-  border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 157, 46, 0.15), 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+  border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 212, 0, 0.15), 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
   animation: popup-entra 0.45s cubic-bezier(0.2, 1.2, 0.3, 1) 0.1s both;
 }
 .popup-texto { margin: 0 0 1.6rem; color: var(--texto); font-size: clamp(1rem, 4vw, 1.15rem); font-weight: 700; line-height: 1.6; letter-spacing: 0.02em; }
@@ -512,7 +512,7 @@ footer {
   display: grid; place-items: center; background: none; border: 0; border-radius: 50%;
   color: var(--texto); font-size: 1.9rem; line-height: 1; cursor: pointer;
 }
-.visor-x:hover, .visor-x:focus-visible { background: rgba(255, 157, 46, 0.18); color: var(--ambar); }
+.visor-x:hover, .visor-x:focus-visible { background: rgba(255, 212, 0, 0.18); color: var(--ambar); }
 .vuelo-m { position: fixed; z-index: 1001; pointer-events: none; max-width: none; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 1.2rem 2rem rgba(0, 0, 0, 0.65)); }
 @media (prefers-reduced-motion: reduce) { .sticker, .sticker.oculto { transition: none; } .visor, .visor.sale { animation: none; } }
 

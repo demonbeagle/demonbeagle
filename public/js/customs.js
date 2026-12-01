@@ -110,7 +110,7 @@
   });
 
   /* ---------- Confeti: explota desde la parte de abajo ---------- */
-  var COLORES = ["#ff9d2e", "#f2ece4", "#d7263d", "#ffc477", "#a89fae", "#e8543f"];
+  var COLORES = ["#ffd400", "#f2ece4", "#d7263d", "#ffe680", "#a89fae", "#e8543f"];
   var animacion = null;
 
   function confeti() {

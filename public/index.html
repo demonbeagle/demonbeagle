@@ -526,6 +526,22 @@
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"demonbeagle","url":"https://demonbeagle.com/","logo":"https://demonbeagle.com/img/favicon-512.png","description":"Arte textil hecho completamente a mano desde Mexicali, Baja California. Piezas únicas, de colección y trabajos personalizados.","sameAs":["https://www.instagram.com/demonbeagle/"],"address":{"@type":"PostalAddress","addressLocality":"Mexicali","addressCountry":"MX"}}</script>
+  <script>
+    /* Si la página va a verse en inglés, el cuerpo se oculta un instante para que no se vea el español antes del cambio de idioma
+       (idioma.js lo muestra en cuanto traduce; el temporizador es solo un seguro). */
+    (function () {
+      try {
+        var g = localStorage.getItem("idioma");
+        var l = (g === "es" || g === "en") ? g : (String((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+        if (l === "en") {
+          document.documentElement.classList.add("i18n-espera");
+          setTimeout(function () { document.documentElement.classList.remove("i18n-espera"); }, 1500);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>html.i18n-espera body { visibility: hidden; }</style>
+  <link rel="expect" href="#i18n-listo" blocking="render">
 </head>
 <body>
 
@@ -552,6 +568,7 @@
           <li><a href="#home" aria-current="page" data-i18n="nav.home">HOME</a></li>
           <li><a href="/stock/" data-i18n="nav.stock">STOCK</a></li>
           <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+          <li><a href="/faq/" data-i18n="nav.faq">FAQ</a></li>
         </ul>
       <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
       </nav>
@@ -607,6 +624,7 @@
   </section>
 
   <script src="/js/idioma.js"></script>
+  <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js"></script>
   <script src="/js/paseo.js"></script>
   <script src="/js/nube.js"></script>

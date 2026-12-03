@@ -24,6 +24,22 @@
     .perdido-texto a { display: inline-block; padding: 0.4rem 0.2rem; color: var(--texto-suave); font-size: 0.85rem; letter-spacing: 0.1em; text-decoration: none; border-bottom: 1px solid var(--ambar); }
     .perdido-texto a:hover, .perdido-texto a:focus-visible { color: var(--ambar); }
   </style>
+  <script>
+    /* Si la página va a verse en inglés, el cuerpo se oculta un instante para que no se vea el español antes del cambio de idioma
+       (idioma.js lo muestra en cuanto traduce; el temporizador es solo un seguro). */
+    (function () {
+      try {
+        var g = localStorage.getItem("idioma");
+        var l = (g === "es" || g === "en") ? g : (String((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+        if (l === "en") {
+          document.documentElement.classList.add("i18n-espera");
+          setTimeout(function () { document.documentElement.classList.remove("i18n-espera"); }, 1500);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>html.i18n-espera body { visibility: hidden; }</style>
+  <link rel="expect" href="#i18n-listo" blocking="render">
 </head>
 <body>
   <nav class="menu" aria-label="Principal" data-i18n-aria="nav.principal">
@@ -34,6 +50,7 @@
         <li><a href="/#home" data-i18n="nav.home">HOME</a></li>
         <li><a href="/stock/" data-i18n="nav.stock">CATALOGO</a></li>
         <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+        <li><a href="/faq/" data-i18n="nav.faq">FAQ</a></li>
       </ul>
       <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
     </div>
@@ -53,6 +70,7 @@
     <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
   </footer>
   <script src="/js/idioma.js"></script>
+  <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/nube.js"></script>

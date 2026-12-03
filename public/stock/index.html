@@ -30,6 +30,22 @@
   <link rel="stylesheet" href="/css/menu.css">
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Si la página va a verse en inglés, el cuerpo se oculta un instante para que no se vea el español antes del cambio de idioma
+       (idioma.js lo muestra en cuanto traduce; el temporizador es solo un seguro). */
+    (function () {
+      try {
+        var g = localStorage.getItem("idioma");
+        var l = (g === "es" || g === "en") ? g : (String((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+        if (l === "en") {
+          document.documentElement.classList.add("i18n-espera");
+          setTimeout(function () { document.documentElement.classList.remove("i18n-espera"); }, 1500);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>html.i18n-espera body { visibility: hidden; }</style>
+  <link rel="expect" href="#i18n-listo" blocking="render">
 </head>
 <body>
   <nav class="menu menu-regla" aria-label="Principal" data-i18n-aria="nav.principal">
@@ -40,6 +56,7 @@
         <li><a href="/#home" data-i18n="nav.home">HOME</a></li>
         <li><a href="/stock/" data-i18n="nav.stock">CATALOGO</a></li>
         <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+        <li><a href="/faq/" data-i18n="nav.faq">FAQ</a></li>
       </ul>
       <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
     </div>
@@ -71,14 +88,40 @@
           <p class="precio" data-precio="4750">$4,750 MXN</p>
         </div>
       </article>
+      <article class="pieza vendida" data-ficha="lobo">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/lobo.webp" width="1062" height="703" alt="Pieza LOBO NEGRO" data-i18n-alt="stock.foto.lobo"></button><span class="sello" aria-hidden="true" data-i18n="stock.vendida">VENDIDO</span></div>
+        <div class="datos">
+          <h2 data-i18n="pieza.lobo">LOBO NEGRO</h2>
+          <p class="precio" data-precio="6500">$6,500 MXN</p>
+        </div>
+      </article>
+      <article class="pieza vendida" data-ficha="astro">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/astro.webp" width="422" height="1062" alt="Pieza ASTRO BOY" data-i18n-alt="stock.foto.astro"></button><span class="sello" aria-hidden="true" data-i18n="stock.vendida">VENDIDO</span></div>
+        <div class="datos">
+          <h2 data-i18n="pieza.astro">ASTRO BOY</h2>
+          <p class="precio" data-precio="5800">$5,800 MXN</p>
+        </div>
+      </article>
+      <article class="pieza vendida" data-ficha="dualidad">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/dualidad.webp" width="1062" height="778" alt="Pieza DUALIDAD" data-i18n-alt="stock.foto.dualidad"></button><span class="sello" aria-hidden="true" data-i18n="stock.vendida">VENDIDO</span></div>
+        <div class="datos">
+          <h2 data-i18n="pieza.dualidad">DUALIDAD</h2>
+          <p class="precio" data-precio="4900">$4,900 MXN</p>
+        </div>
+      </article>
+      <article class="pieza vendida" data-ficha="ventana">
+        <div class="foto"><button type="button" class="abrir" aria-haspopup="dialog" data-i18n-aria="ficha.ver" aria-label="Ver detalles de la pieza"><img src="/img/stock/ventana.webp" width="979" height="1062" alt="Pieza VENTANA ENREJADA" data-i18n-alt="stock.foto.ventana"></button><span class="sello" aria-hidden="true" data-i18n="stock.vendida">VENDIDO</span></div>
+        <div class="datos">
+          <h2 data-i18n="pieza.ventana">VENTANA ENREJADA</h2>
+          <p class="precio" data-precio="5200">$5,200 MXN</p>
+        </div>
+      </article>
     </div>
 
       <section class="muro" aria-labelledby="muro-titulo">
         <h2 class="muro-titulo" id="muro-titulo" data-i18n="stock.muro">TRABAJOS REALIZADOS</h2>
         <div class="muro-rejilla" id="muro">
-        <button type="button" class="sticker" style="--f: 1.23; --g: -4deg" data-grande="/img/muro/01.webp" data-giro="-4" aria-haspopup="dialog"><img src="/img/muro/01-s.webp" width="440" height="291" alt="Tapete de un lobo negro con ojos azules" data-i18n-alt="muro.1" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.08; --g: 3deg" data-grande="/img/muro/02.webp" data-giro="3" aria-haspopup="dialog"><img src="/img/muro/02-s.webp" width="440" height="375" alt="Tapete circular de los Dodgers" data-i18n-alt="muro.2" loading="lazy" decoding="async"></button>
-        <button type="button" class="sticker" style="--f: 0.63; --g: -2deg" data-grande="/img/muro/03.webp" data-giro="-2" aria-haspopup="dialog"><img src="/img/muro/03-s.webp" width="175" height="440" alt="Tapete de Astro Boy, mitad robot" data-i18n-alt="muro.3" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.01; --g: 5deg" data-grande="/img/muro/04.webp" data-giro="5" aria-haspopup="dialog"><img src="/img/muro/04-s.webp" width="440" height="433" alt="Tapete con parches de bandas de rock y logos" data-i18n-alt="muro.4" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 0.94; --g: -5deg" data-grande="/img/muro/05.webp" data-giro="-5" aria-haspopup="dialog"><img src="/img/muro/05-s.webp" width="386" height="440" alt="Tapete de Tony Tony Chopper con su gorro rosa" data-i18n-alt="muro.5" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 0.75; --g: 2deg" data-grande="/img/muro/06.webp" data-giro="2" aria-haspopup="dialog"><img src="/img/muro/06-s.webp" width="249" height="440" alt="Tapete de un gato de la suerte" data-i18n-alt="muro.6" loading="lazy" decoding="async"></button>
@@ -87,7 +130,6 @@
         <button type="button" class="sticker" style="--f: 0.96; --g: 3deg" data-grande="/img/muro/09.webp" data-giro="3" aria-haspopup="dialog"><img src="/img/muro/09-s.webp" width="408" height="440" alt="Tapete con el emblema de las Alas de la Libertad" data-i18n-alt="muro.9" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 0.87; --g: -5deg" data-grande="/img/muro/10.webp" data-giro="-5" aria-haspopup="dialog"><img src="/img/muro/10-s.webp" width="331" height="440" alt="Tapete de un rostro rojo llorando" data-i18n-alt="muro.10" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.04; --g: 2deg" data-grande="/img/muro/11.webp" data-giro="2" aria-haspopup="dialog"><img src="/img/muro/11-s.webp" width="440" height="405" alt="Tapete de una carita feliz amarilla con parche en el ojo" data-i18n-alt="muro.11" loading="lazy" decoding="async"></button>
-        <button type="button" class="sticker" style="--f: 1.17; --g: -2deg" data-grande="/img/muro/12.webp" data-giro="-2" aria-haspopup="dialog"><img src="/img/muro/12-s.webp" width="440" height="322" alt="Tapete rectangular con dos rostros de anime" data-i18n-alt="muro.12" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 0.83; --g: 5deg" data-grande="/img/muro/13.webp" data-giro="5" aria-haspopup="dialog"><img src="/img/muro/13-s.webp" width="302" height="440" alt="Tapete de camuflaje estilo Bape" data-i18n-alt="muro.13" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.07; --g: -4deg" data-grande="/img/muro/14.webp" data-giro="-4" aria-haspopup="dialog"><img src="/img/muro/14-s.webp" width="440" height="382" alt="Tapete del escudo de Hylia de Zelda" data-i18n-alt="muro.14" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 0.82; --g: 3deg" data-grande="/img/muro/15.webp" data-giro="3" aria-haspopup="dialog"><img src="/img/muro/15-s.webp" width="296" height="440" alt="Tapete de Snoopy dormido sobre su casita" data-i18n-alt="muro.15" loading="lazy" decoding="async"></button>
@@ -96,7 +138,6 @@
         <button type="button" class="sticker" style="--f: 1.48; --g: -2deg" data-grande="/img/muro/18.webp" data-giro="-2" aria-haspopup="dialog"><img src="/img/muro/18-s.webp" width="440" height="201" alt="Tapete con el logo de Evangelion" data-i18n-alt="muro.18" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.50; --g: 5deg" data-grande="/img/muro/19.webp" data-giro="5" aria-haspopup="dialog"><img src="/img/muro/19-s.webp" width="440" height="174" alt="Tapete con la palabra Blasphemous" data-i18n-alt="muro.19" loading="lazy" decoding="async"></button>
         <button type="button" class="sticker" style="--f: 1.00; --g: -4deg" data-grande="/img/muro/20.webp" data-giro="-4" aria-haspopup="dialog"><img src="/img/muro/20-s.webp" width="440" height="440" alt="Tapete de anime visto en ángulo, con un perrito encima" data-i18n-alt="muro.20" loading="lazy" decoding="async"></button>
-        <button type="button" class="sticker" style="--f: 0.96; --g: 2deg" data-grande="/img/muro/21.webp" data-giro="2" aria-haspopup="dialog"><img src="/img/muro/21-s.webp" width="406" height="440" alt="El artista sosteniendo un tapete con una ventana enrejada" data-i18n-alt="muro.21" loading="lazy" decoding="async"></button>
         </div>
       </section>
   </main>
@@ -119,6 +160,7 @@
         <p class="ficha-dim"><span data-i18n="ficha.dim">DIMENSIONES</span>: <span id="ficha-dim"></span></p>
         <p class="ficha-desc" id="ficha-desc"></p>
         <p class="ficha-precio" id="ficha-precio" data-precio="0"></p>
+        <p class="ficha-vendida" id="ficha-vendida" data-i18n="ficha.vendida" style="display:none">PIEZA VENDIDA</p>
         <a class="ficha-adquirir" id="ficha-adquirir" href="/inquiries/" data-i18n="ficha.adquirir">ADQUIRIR</a>
         <a class="ficha-wa" id="ficha-wa" href="https://wa.me/524521201009" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="ficha.wa">PREGUNTAR POR WHATSAPP</span></a>
       </div>
@@ -137,6 +179,7 @@
     <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
   </footer>
   <script src="/js/idioma.js"></script>
+  <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/ficha.js"></script>

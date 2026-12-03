@@ -34,6 +34,46 @@
       fecha: "ficha.ojo.fecha",
       desc: "ficha.ojo.desc",
       fotos: ["/img/stock/ojo-1.jpg", "/img/stock/ojo-2.jpg", "/img/stock/ojo.webp"]
+    },
+    lobo: {
+      nombre: "LOBO NEGRO",
+      nombreI18n: "pieza.lobo",
+      vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
+      precio: 6500,                 // en pesos (EJEMPLO: ajustar)
+      dim: "ficha.lobo.dim",
+      fecha: "ficha.lobo.fecha",
+      desc: "ficha.lobo.desc",
+      fotos: ["/img/stock/lobo.webp"]
+    },
+    astro: {
+      nombre: "ASTRO BOY",
+      nombreI18n: "pieza.astro",
+      vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
+      precio: 5800,                 // en pesos (EJEMPLO: ajustar)
+      dim: "ficha.astro.dim",
+      fecha: "ficha.astro.fecha",
+      desc: "ficha.astro.desc",
+      fotos: ["/img/stock/astro.webp"]
+    },
+    dualidad: {
+      nombre: "DUALIDAD",
+      nombreI18n: "pieza.dualidad",
+      vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
+      precio: 4900,                 // en pesos (EJEMPLO: ajustar)
+      dim: "ficha.dualidad.dim",
+      fecha: "ficha.dualidad.fecha",
+      desc: "ficha.dualidad.desc",
+      fotos: ["/img/stock/dualidad.webp"]
+    },
+    ventana: {
+      nombre: "VENTANA ENREJADA",
+      nombreI18n: "pieza.ventana",
+      vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
+      precio: 5200,                 // en pesos (EJEMPLO: ajustar)
+      dim: "ficha.ventana.dim",
+      fecha: "ficha.ventana.fecha",
+      desc: "ficha.ventana.desc",
+      fotos: ["/img/stock/ventana.webp"]
     }
   };
 
@@ -50,6 +90,7 @@
   var elDesc = document.getElementById("ficha-desc");
   var elPrecio = document.getElementById("ficha-precio");
   var elAdquirir = document.getElementById("ficha-adquirir");
+  var elVendida = document.getElementById("ficha-vendida");
   var elWa = document.getElementById("ficha-wa");
   var claveActual = null;
 
@@ -124,7 +165,12 @@
     elDesc.setAttribute("data-i18n", d.desc);
     elPrecio.setAttribute("data-precio", String(d.precio));
     claveActual = clave;
-    elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
+    // Pieza vendida: sin WhatsApp y con la leyenda "PIEZA VENDIDA"; el botón invita a pedir una parecida
+    var vendida = !!d.vendida;
+    if (elVendida) elVendida.style.display = vendida ? "" : "none";
+    if (elWa) elWa.style.display = vendida ? "none" : "";
+    elAdquirir.setAttribute("data-i18n", vendida ? "ficha.similar" : "ficha.adquirir");
+    elAdquirir.href = vendida ? "/inquiries/" : "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
     caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE);
 
     if (window.idioma) window.idioma.aplicar();

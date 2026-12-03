@@ -1,0 +1,79 @@
+/* Página FAQ: preguntas en acordeón (details/summary, sin JavaScript) */
+.faq-lista { max-width: 760px; margin: 2.5rem auto 0; text-align: left; }
+
+.faq-grupo { margin-bottom: 2.5rem; }
+
+.faq-grupo h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ambar);
+}
+
+.faq-item { border-bottom: 1px solid var(--linea); }
+.faq-grupo .faq-item:first-of-type { border-top: 1px solid var(--linea); }
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 700;
+  color: var(--texto);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--texto-suave);
+}
+.faq-item[open] summary::after { content: "\2212"; color: var(--ambar); }
+.faq-item summary:hover span { color: var(--ambar); }
+.faq-item summary:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+.faq-resp { padding: 0 2.2rem 1.3rem 0; color: var(--texto-suave); }
+.faq-resp p { margin: 0 0 0.9rem; max-width: none; text-align: left; }
+.faq-resp p:last-child { margin-bottom: 0; }
+.faq-resp ul { margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.faq-resp li { position: relative; padding-left: 1.3rem; margin: 0.35rem 0; }
+.faq-resp li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; border-top: 1px solid var(--ambar); }
+
+.faq-link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ambar);
+}
+.faq-link:hover, .faq-link:focus-visible { color: var(--ambar); }
+
+.faq-cierre { margin: 3rem auto 0; max-width: 760px; padding-top: 2rem; border-top: 1px solid #4a4256; }
+.faq-cierre .faq-dudas { margin: 0 auto 1.2rem; font-weight: 700; color: var(--texto); }
+.faq-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.faq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--texto);
+  text-decoration: none;
+  border: 1px solid #4a4256;
+}
+.faq-btn:hover, .faq-btn:focus-visible { border-color: var(--ambar); color: var(--ambar); }
+
+@media (max-width: 640px) {
+  .faq-resp { padding-right: 0; }
+  .faq-lista { margin-top: 1.8rem; }
+}

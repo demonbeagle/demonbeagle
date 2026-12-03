@@ -117,23 +117,30 @@ main .portada h1 {
   line-height: 1.1;
 }
 
-/* Stock: cada pieza flota sobre el fondo, sin caja ni marco */
+/* Stock: cuadrícula de máximo 5 piezas por fila en escritorio (2 en móvil); cada pieza flota en su casilla, sin caja ni marco */
 .rejilla {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 22rem));
-  justify-content: center;
-  gap: clamp(2rem, 5vw, 3.5rem) 2rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2.2rem, 4vw, 3.2rem) clamp(1rem, 2vw, 1.75rem);
+  max-width: 1400px;
+  margin: 2.5rem auto 0;
 }
+@media (max-width: 1099px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 820px)  { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1rem; } }
 
 .pieza { text-align: center; }
 
-.pieza .foto { display: block; }
+/* Casilla de tamaño fijo: la foto se ve completa y centrada, así todos los nombres y precios quedan alineados */
+.pieza .foto { display: block; position: relative; aspect-ratio: 1 / 1.15; }
 
 .pieza .foto img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
   opacity: 0;
   filter: drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, 0.55));
   transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -142,7 +149,7 @@ main .portada h1 {
 @media (hover: hover) { .pieza:hover .foto img.cargada { transform: translateY(-0.35rem) scale(1.015); } }
 
 .pieza .datos { padding: 1.1rem 0 0; }
-.pieza h2 { margin: 0 0 0.35rem; font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 700; letter-spacing: 0.02em; }
+.pieza h2 { margin: 0 0 0.35rem; font-size: clamp(0.85rem, 1.25vw, 1.05rem); font-weight: 700; letter-spacing: 0.02em; }
 .pieza p { margin: 0; color: var(--texto); font-size: 0.95rem; font-weight: 400; }
 
 /* ---------- Pieza LEGENDARIA (precio mayor a $10,000): rayos, aura y chispas, estilo arma legendaria ---------- */
@@ -221,7 +228,7 @@ main { overflow-x: clip; }
 /* La foto de la pieza es un botón (abre la ficha), sin verse como botón */
 .pieza { cursor: pointer; }
 .pieza .abrir {
-  display: block; width: 100%; padding: 0; margin: 0;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
   background: none; border: 0; border-radius: 0; color: inherit; font: inherit; cursor: pointer;
 }
 .pieza .abrir:hover { background: none; }
@@ -527,3 +534,22 @@ footer {
 .ficha-wa:hover, .ficha-wa:focus-visible, .inq-wa a:hover, .inq-wa a:focus-visible { color: var(--texto); }
 .inq-wa { margin: 1.6rem auto 0; color: var(--texto-suave); font-size: 0.8rem; letter-spacing: 0.08em; text-align: center; }
 .inq-wa a { margin-left: 0.4rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linea); }
+
+/* Piezas vendidas en el catálogo: en gris y con sello (sin la clase "disponible": no laten) */
+.pieza.vendida .foto img { filter: grayscale(0.7) brightness(0.72) drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, 0.55)); }
+.pieza .sello {
+  position: absolute; z-index: 3; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(-13deg);
+  padding: 0.12em 0.5em 0.08em;
+  border: 0.15em solid #ff3b2b;
+  outline: 0.06em solid #ff3b2b; outline-offset: -0.32em;
+  color: #ff3b2b;
+  font: 900 clamp(1.3rem, 2.4vw, 1.9rem) / 1 Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+  letter-spacing: 0.04em; white-space: nowrap; text-transform: uppercase;
+  background: rgba(21, 17, 26, 0.55);
+  opacity: 1; pointer-events: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.ficha-vendida { margin: 0; color: var(--brasa); font-size: clamp(0.95rem, 2.4vw, 1.1rem); font-weight: 700; letter-spacing: 0.16em; }

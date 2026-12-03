@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.design.t">Design · demonbeagle</title>
+  <link rel="canonical" href="https://demonbeagle.com/design/">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=4">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
+  <meta name="description" content="Mockups visuales hechos con ayuda de IA para imaginar las piezas de demonbeagle en espacios de diseñador, más el proceso de elaboración de los tapetes." data-i18n-content="meta.design.d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="demonbeagle">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Design · demonbeagle" data-i18n-content="meta.design.t">
+  <meta property="og:description" content="Mockups visuales hechos con ayuda de IA para imaginar las piezas de demonbeagle en espacios de diseñador, más el proceso de elaboración de los tapetes." data-i18n-content="meta.design.d">
+  <meta property="og:url" content="https://demonbeagle.com/design/">
+  <meta property="og:image" content="https://demonbeagle.com/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="demonbeagle · arte textil hecho a mano">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Design · demonbeagle" data-i18n-content="meta.design.t">
+  <meta name="twitter:description" content="Mockups visuales hechos con ayuda de IA para imaginar las piezas de demonbeagle en espacios de diseñador, más el proceso de elaboración de los tapetes." data-i18n-content="meta.design.d">
+  <meta name="twitter:image" content="https://demonbeagle.com/img/og.jpg?v=1">
+  <meta name="theme-color" content="#15111a">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Si la página va a verse en inglés, el cuerpo se oculta un instante para que no se vea el español antes del cambio de idioma
+       (idioma.js lo muestra en cuanto traduce; el temporizador es solo un seguro). */
+    (function () {
+      try {
+        var g = localStorage.getItem("idioma");
+        var l = (g === "es" || g === "en") ? g : (String((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+        if (l === "en") {
+          document.documentElement.classList.add("i18n-espera");
+          setTimeout(function () { document.documentElement.classList.remove("i18n-espera"); }, 1500);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>html.i18n-espera body { visibility: hidden; }</style>
+  <link rel="expect" href="#i18n-listo" blocking="render">
+  <style>
+    .design { padding-top: clamp(1.5rem, 4vw, 3rem); }
+    .design h1 { margin-bottom: 0.9rem; }
+    .design-nota .rojo { color: var(--brasa); font-weight: 700; -webkit-text-stroke: 0.5px currentColor; font-size: 1.08em; }
+    .design-nota { margin: 0 auto clamp(2rem, 5vw, 3.5rem); max-width: 46ch; font-size: 0.8rem; letter-spacing: 0.14em; line-height: 1.8; color: var(--texto-suave); opacity: 0.85; }
+
+    /* galería: la imagen ancha y el video vertical miden lo mismo de alto (4:3 contra 9:16) */
+    .galeria-d { display: grid; gap: clamp(1.5rem, 4vw, 3rem); max-width: 1180px; margin: 0 auto; text-align: left; }
+    .fila { display: grid; grid-template-columns: minmax(0, 2.37fr) minmax(0, 1fr); gap: clamp(0.6rem, 1.4vw, 1rem); align-items: start; }
+    .fila.invertida { grid-template-columns: minmax(0, 1fr) minmax(0, 2.37fr); }
+    .fila.par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fila.proceso { grid-template-columns: minmax(0, 1fr) minmax(0, 3.16fr); }
+    .clip.clip-h .marco { aspect-ratio: 16 / 9; }
+    .fila.sola { grid-template-columns: minmax(0, 1fr); }
+    .fila figure { margin: 0; }
+    .marco { position: relative; overflow: hidden; background: #000; }
+    .mock .marco { aspect-ratio: 4 / 3; }
+    .clip .marco { aspect-ratio: 9 / 16; }
+    .marco img, .marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .mock img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .mock:hover img { transform: scale(1.03); }
+    figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.7rem; font-size: 0.78rem; letter-spacing: 0.16em; color: var(--texto-suave); }
+    figcaption.der { justify-content: flex-end; text-align: right; }
+    figcaption b { color: var(--texto); font-weight: 700; }
+
+
+    /* aparecen suavemente al llegar a la pantalla (solo si hay JS y no se pidió reducir movimiento) */
+    .con-js .revelar { opacity: 0; transform: translateY(1.4rem); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .con-js .revelar.visto { opacity: 1; transform: none; }
+
+    @media (max-width: 700px) {
+      .fila, .fila.invertida, .fila.par, .fila.proceso { grid-template-columns: minmax(0, 1fr); }
+      .fila .clip.clip-h { width: auto; margin: 0; }
+      .fila .clip { width: min(72vw, 20rem); margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .con-js .revelar { opacity: 1; transform: none; transition: none; }
+      .mock img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="menu menu-regla" aria-label="Principal" data-i18n-aria="nav.principal">
+    <a class="marca" href="/#home"><img class="logo-marca" src="/img/logo.webp" width="1800" height="397" alt="DEMONBEAGLE"></a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
+    <div class="panel" id="menu-panel">
+      <ul>
+        <li><a href="/#home" data-i18n="nav.home">HOME</a></li>
+        <li><a href="/stock/" data-i18n="nav.stock">CATALOGO</a></li>
+        <li><a class="nav-design" href="/design/" data-i18n="nav.design">DESIGN</a></li>
+        <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+        <li><a href="/faq/" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+      <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    </div>
+  </nav>
+
+  <main class="design">
+    <h1 data-i18n="design.titulo">PAGINA PARA DISEÑADORES</h1>
+    <p class="design-nota" data-i18n="design.nota" data-i18n-html>ESTOS SON <b class="rojo">MOCKUPS</b> VISUALES HECHOS CON AYUDA DE LA <b class="rojo">IA</b> PARA IMAGINARSE LA PIEZA EN UN ESPACIO DE DISEÑADOR.</p>
+
+    <div class="galeria-d">
+      <div class="fila">
+        <figure class="mock revelar">
+          <div class="marco"><img src="/img/design/ytek.webp" alt="Mockup de la pieza YTEK x DEMONBEAGLE colgada en la pared de concreto de una sala moderna" data-i18n-alt="design.alt.ytek" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <figcaption><span><b>PORTAL by YTEK x DEMONBEAGLE</b></span></figcaption>
+        </figure>
+        <figure class="clip revelar">
+          <div class="marco">
+            <video class="proceso-video" data-src="/video/proceso-ytek.mp4" poster="/video/proceso-ytek.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Video del proceso" data-i18n-aria="design.video.aria"></video>
+          </div>
+          <figcaption aria-hidden="true">&nbsp;</figcaption>
+        </figure>
+      </div>
+      <div class="fila invertida">
+        <figure class="clip revelar">
+          <div class="marco">
+            <video class="proceso-video" data-src="/video/proceso-guts.mp4" poster="/video/proceso-guts.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Video del proceso" data-i18n-aria="design.video.aria"></video>
+          </div>
+          <figcaption aria-hidden="true">&nbsp;</figcaption>
+        </figure>
+        <figure class="mock revelar">
+          <div class="marco"><img src="/img/design/guts.webp" alt="Mockup de la pieza Eclipse Guts colgada en una pared gris de una sala con libreros y una lámpara" data-i18n-alt="design.alt.guts" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <figcaption class="der"><span><b>ECLIPSE GUTS</b></span></figcaption>
+        </figure>
+      </div>
+      <div class="fila">
+        <figure class="mock revelar">
+          <div class="marco"><img src="/img/design/astro.webp" alt="Mockup de la pieza Astro Boy colgada en la pared de una sala con libreros y una planta" data-i18n-alt="design.alt.astro" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <figcaption><span><b>ASTRO BOY MECHA</b></span></figcaption>
+        </figure>
+        <figure class="clip revelar">
+          <div class="marco">
+            <video class="proceso-video" data-src="/video/proceso-astro.mp4" poster="/video/proceso-astro.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Video del proceso" data-i18n-aria="design.video.aria"></video>
+          </div>
+          <figcaption aria-hidden="true">&nbsp;</figcaption>
+        </figure>
+      </div>
+      <div class="fila par">
+        <figure class="mock revelar">
+          <div class="marco"><img src="/img/design/goblin.webp" alt="Mockup de la pieza Goblin colgada en una pared de piedra junto a un sillón de piel" data-i18n-alt="design.alt.goblin" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <figcaption><span><b>GOBLIN</b></span></figcaption>
+        </figure>
+        <figure class="mock revelar">
+          <div class="marco"><img src="/img/design/lobo.webp" alt="Mockup de la pieza Lobo Estepario colgada en una pared oscura de una sala de estilo japonés" data-i18n-alt="design.alt.lobo" width="1800" height="1350" loading="lazy" decoding="async"></div>
+          <figcaption class="der"><span><b>LOBO ESTEPARIO</b></span></figcaption>
+        </figure>
+      </div>
+      <div class="fila proceso">
+        <figure class="clip revelar">
+          <div class="marco">
+            <video class="proceso-video" data-src="/video/proceso-nig.mp4" poster="/video/proceso-nig.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Video del proceso" data-i18n-aria="design.video.aria"></video>
+          </div>
+          <figcaption aria-hidden="true">&nbsp;</figcaption>
+        </figure>
+        <figure class="clip clip-h revelar">
+          <div class="marco">
+            <video class="proceso-video" data-src="/video/proceso.mp4" poster="/video/proceso.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Video del proceso" data-i18n-aria="design.video.aria"></video>
+          </div>
+          <figcaption class="der"><span data-i18n="design.procesos">VIDEOS DE PROCESO</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>
+    <a class="pie-wa" href="https://wa.me/524521201009" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-i18n-aria="pie.wa"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WHATSAPP</span></a>
+    <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
+  </footer>
+  <script src="/js/idioma.js"></script>
+  <i id="i18n-listo" hidden></i>
+  <script src="/js/menu.js"></script>
+  <script src="/js/proceso.js"></script>
+  <script>
+    (function () {
+      var el = document.querySelectorAll(".revelar");
+      var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!("IntersectionObserver" in window) || reducido) return;
+      document.documentElement.classList.add("con-js");
+      var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); o.unobserve(e.target); } }); }, { threshold: 0.12 });
+      el.forEach(function (x) { o.observe(x); });
+    })();
+  </script>
+</body>
+</html>

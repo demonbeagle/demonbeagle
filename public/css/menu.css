@@ -106,7 +106,7 @@
 /* Botón hamburguesa: oculto en pantallas grandes */
 .hamb { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .hamb {
     display: flex;
     flex-direction: column;
@@ -232,9 +232,13 @@ body > footer.pie {
 @media (prefers-reduced-motion: reduce) {
   .menu li, .galeria-cabecera li, .menu .hamb, .galeria-cabecera .hamb, .menu-oculto li, .menu-oculto .hamb { transition: none; }
 }
-@media (min-width: 641px) {
+@media (min-width: 901px) {
   .menu .panel, .galeria-cabecera .panel,
   .menu ul, .galeria-cabecera ul { display: contents; }
-  .menu li:nth-child(2), .galeria-cabecera li:nth-child(2) { margin-right: auto; }   /* 2 opciones a la izquierda, 2 a la derecha */
+  .menu li:nth-child(3), .galeria-cabecera li:nth-child(3) { margin-right: auto; }   /* HOME, STOCK y DESIGN a la izquierda; CUSTOMS y FAQ a la derecha */
   .menu, .galeria-cabecera { flex-wrap: nowrap; }
 }
+
+/* DESIGN va en rojo */
+.menu li a.nav-design, .galeria-cabecera li a.nav-design, .panel li a.nav-design { color: var(--brasa, #e5301f); }
+.menu li a.nav-design:hover, .menu li a.nav-design:focus-visible, .galeria-cabecera li a.nav-design:hover, .galeria-cabecera li a.nav-design:focus-visible, .panel li a.nav-design:hover, .panel li a.nav-design:focus-visible { color: #ff5a44; }

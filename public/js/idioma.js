@@ -12,6 +12,7 @@
       "nav.stock": "CATALOGO",
       "nav.customs": "CUSTOMS",
       "nav.faq": "FAQ",
+      "nav.design": "DESIGN",
       "meta.faq.t": "FAQ · demonbeagle",
       "meta.faq.d": "Preguntas frecuentes de demonbeagle: materiales, cómo se hacen los tapetes, cuidados, piezas personalizadas y compra.",
       "faq.intro": "LO QUE NECESITAS SABER SOBRE MIS TAPETES: DE QUE ESTAN HECHOS, COMO CUIDARLOS Y COMO PEDIR LA TUYA.",
@@ -100,6 +101,8 @@
       "meta.home.d": "Arte textil hecho completamente a mano desde Mexicali, Baja California. Piezas únicas, de colección y trabajos personalizados.",
       "meta.stock.t": "Catálogo · demonbeagle",
       "meta.stock.d": "Piezas disponibles de demonbeagle: tapetes de arte textil hechos a mano, con ficha, medidas y precio. Más un archivo de trabajos realizados.",
+      "meta.design.t": "Design · demonbeagle",
+      "meta.design.d": "Mockups visuales hechos con ayuda de IA para imaginar las piezas de demonbeagle en espacios de diseñador, más el proceso de elaboración de los tapetes.",
       "meta.customs.t": "Customs · demonbeagle",
       "meta.customs.d": "Pide un tapete personalizado hecho a mano por demonbeagle. Cuéntame tu idea y te respondo por correo.",
       "muro.visor": "Pieza en grande",
@@ -180,6 +183,16 @@
       "ficha.eclipse.desc": "LA NOCHE DEL ECLIPSE, CUANDO GUTS ABRIO LOS OJOS EN MEDIO DEL INFIERNO Y LO HICIERON PEDAZOS. LO TEJI A MANO CON TODO Y LAGRIMA, SANGRE Y RENCOR, HILO POR HILO, EN UNA SOLA PIEZA QUE NO SE VUELVE A REPETIR.",
       "stock.foto.eclipse": "Pieza ECLIPSE GUTS",
       "stock.titulo": "CATALOGO",
+      "design.titulo": "PAGINA PARA DISEÑADORES",
+      "design.nota": "ESTOS SON <b class=\"rojo\">MOCKUPS</b> VISUALES HECHOS CON AYUDA DE LA <b class=\"rojo\">IA</b> PARA IMAGINARSE LA PIEZA EN UN ESPACIO DE DISEÑADOR.",
+      "design.proceso": "PROCESO",
+      "design.procesos": "VIDEOS DE PROCESO",
+      "design.video.aria": "Video del proceso de elaboración de una pieza",
+      "design.alt.astro": "Mockup de la pieza Astro Boy colgada en la pared de una sala con libreros y una planta",
+      "design.alt.lobo": "Mockup de la pieza Lobo Estepario colgada en una pared oscura de una sala de estilo japonés",
+      "design.alt.ytek": "Mockup de la pieza YTEK x DEMONBEAGLE colgada en la pared de concreto de una sala moderna",
+      "design.alt.guts": "Mockup de la pieza Eclipse Guts colgada en una pared gris de una sala con libreros y una lámpara",
+      "design.alt.goblin": "Mockup de la pieza Goblin colgada en una pared de piedra junto a un sillón de piel",
       "stock.intro": "PIEZAS DISPONIBLES",
       "stock.foto": "Pieza YTEK x DEMONBEAGLE",
       "inq.intro": "TODO EMPIEZA CON TU IDEA. DESCRIBEME LA PIEZA QUE IMAGINAS, EL ESPACIO DONDE VIVIRA Y LAS MEDIDAS QUE NECESITAS. YO LA DISEÑO, LA TEJO A MANO Y TE LA ENTREGO LISTA PARA COLGAR O PISAR.",
@@ -203,6 +216,7 @@
       "nav.stock": "STOCK",
       "nav.customs": "CUSTOMS",
       "nav.faq": "FAQ",
+      "nav.design": "DESIGN",
       "meta.faq.t": "FAQ · demonbeagle",
       "meta.faq.d": "demonbeagle FAQ: materials, how the rugs are made, care, custom pieces and how to buy.",
       "faq.intro": "WHAT YOU NEED TO KNOW ABOUT MY RUGS: WHAT THEY ARE MADE OF, HOW TO CARE FOR THEM AND HOW TO ORDER YOURS.",
@@ -291,6 +305,8 @@
       "meta.home.d": "Textile art made entirely by hand from Mexicali, Baja California. One-of-a-kind and collectible pieces, plus custom commissions.",
       "meta.stock.t": "Catalog · demonbeagle",
       "meta.stock.d": "Available demonbeagle pieces: handmade textile art rugs with details, size and price. Plus an archive of completed work.",
+      "meta.design.t": "Design · demonbeagle",
+      "meta.design.d": "Visual mockups made with the help of AI to imagine demonbeagle pieces in designer spaces, plus the making of the rugs.",
       "meta.customs.t": "Customs · demonbeagle",
       "meta.customs.d": "Commission a custom handmade rug from demonbeagle. Tell me your idea and I will reply by email.",
       "muro.visor": "Enlarged piece",
@@ -371,6 +387,16 @@
       "ficha.eclipse.desc": "THE NIGHT OF THE ECLIPSE, WHEN GUTS OPENED HIS EYES IN THE MIDDLE OF HELL AND THEY TORE HIM TO PIECES. I WOVE IT BY HAND, TEARS, BLOOD AND GRUDGE INCLUDED, THREAD BY THREAD, IN ONE PIECE THAT WILL NEVER BE REPEATED.",
       "stock.foto.eclipse": "ECLIPSE GUTS piece",
       "stock.titulo": "STOCK",
+      "design.titulo": "DESIGNER'S PAGE",
+      "design.nota": "THESE ARE VISUAL <b class=\"rojo\">MOCKUPS</b> MADE WITH THE HELP OF <b class=\"rojo\">AI</b> TO IMAGINE THE PIECE IN A DESIGNER SPACE.",
+      "design.proceso": "PROCESS",
+      "design.procesos": "PROCESS VIDEOS",
+      "design.video.aria": "Video of a piece being made",
+      "design.alt.astro": "Mockup of the Astro Boy piece hanging on the wall of a living room with bookshelves and a plant",
+      "design.alt.lobo": "Mockup of the Lobo Estepario piece hanging on a dark wall in a Japanese-style room",
+      "design.alt.ytek": "Mockup of the YTEK x DEMONBEAGLE piece hanging on the concrete wall of a modern living room",
+      "design.alt.guts": "Mockup of the Eclipse Guts piece hanging on a gray wall in a living room with bookshelves and a lamp",
+      "design.alt.goblin": "Mockup of the Goblin piece hanging on a stone wall next to a leather armchair",
       "stock.intro": "AVAILABLE PIECES",
       "stock.foto": "YTEK x DEMONBEAGLE piece",
       "inq.intro": "IT ALL STARTS WITH YOUR IDEA. DESCRIBE THE PIECE YOU IMAGINE, THE SPACE IT WILL LIVE IN AND THE SIZE YOU NEED. I DESIGN IT, WEAVE IT BY HAND AND DELIVER IT READY TO HANG OR WALK ON.",
@@ -420,7 +446,7 @@
     document.documentElement.lang = actual;
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = t[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+      var v = t[el.getAttribute("data-i18n")]; if (v != null) { if (el.hasAttribute("data-i18n-html")) el.innerHTML = v; else el.textContent = v; }
     });
     document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
       var v = t[el.getAttribute("data-i18n-content")]; if (v != null) el.setAttribute("content", v);

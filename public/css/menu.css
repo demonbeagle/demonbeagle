@@ -28,7 +28,7 @@
 
 /* Menú compartido: enlaces, selector ES / EN y menú hamburguesa (móvil) */
 /* El menú siempre por encima del contenido de la página (tarjetas, efectos), pero debajo de los popups */
-.menu { position: sticky; top: 0; z-index: 50; background: linear-gradient(var(--fondo) 70%, transparent); }   /* mismo degradado que el menú del inicio; el menú se queda pegado arriba al bajar, como en el inicio */
+.menu { position: sticky; top: 0; z-index: 50; background: linear-gradient(var(--fondo) 75%, transparent); }   /* mismo degradado que el menú del inicio; el menú se queda pegado arriba al bajar, como en el inicio */   /* mismo degradado que el menú del inicio; el menú se queda pegado arriba al bajar, como en el inicio */
 
 /* Línea fina bajo el menú (STOCK, CUSTOMS y FAQ), igual a la que enmarca el carrusel del inicio.
    Va en el borde superior del contenido: se queda debajo del menú y se va con el scroll (no se queda pegada). */
@@ -36,7 +36,7 @@
 .menu-regla + main::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 1rem;                       /* justo debajo de la barra oscura */
   left: clamp(1.5rem, 5vw, 2.5rem);
   right: clamp(1.5rem, 5vw, 2.5rem);
   border-top: 1px solid #4a4256;   /* mismo tono que --regla del carrusel */
@@ -218,3 +218,23 @@ body > footer.pie {
 .pie-wa svg { flex: none; }
 .pie-wa:hover, .pie-wa:focus-visible { color: var(--texto); opacity: 1; }
 .pie-wa:focus-visible { outline: 1px solid var(--texto-suave); outline-offset: 4px; border-radius: 2px; }
+
+/* Logo de la marca en el menú (imagen con fondo transparente) */
+.menu .marca, .galeria-cabecera .marca { display: inline-flex; align-items: center; padding: 0; line-height: 0; background: none; border: 0; cursor: pointer; }
+.logo-marca { display: block; width: auto; height: clamp(2.3rem, 5.5vw, 3rem); }
+
+/* Logo al centro del menú (siempre visible con su barra oscura). En escritorio, dos opciones a cada lado.
+   Al bajar por la página las opciones se desvanecen; al subir vuelven a aparecer (js/menu.js pone la clase menu-oculto). */
+.menu, .galeria-cabecera { min-height: calc(clamp(2.3rem, 5.5vw, 3rem) + 3.2rem); }
+.menu .marca, .galeria-cabecera .marca { position: absolute; top: 1.1rem; left: 50%; transform: translateX(-44%); z-index: 1; }   /* un poco a la derecha: el lucero pesa a ese lado y el texto queda centrado con los títulos */
+.menu li, .galeria-cabecera li, .menu .hamb, .galeria-cabecera .hamb { transition: opacity 0.35s ease, visibility 0s; }
+.menu-oculto li, .menu-oculto .hamb { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  .menu li, .galeria-cabecera li, .menu .hamb, .galeria-cabecera .hamb, .menu-oculto li, .menu-oculto .hamb { transition: none; }
+}
+@media (min-width: 641px) {
+  .menu .panel, .galeria-cabecera .panel,
+  .menu ul, .galeria-cabecera ul { display: contents; }
+  .menu li:nth-child(2), .galeria-cabecera li:nth-child(2) { margin-right: auto; }   /* 2 opciones a la izquierda, 2 a la derecha */
+  .menu, .galeria-cabecera { flex-wrap: nowrap; }
+}

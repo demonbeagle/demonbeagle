@@ -182,8 +182,8 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.1;
-      animation: destello 6s ease-in-out infinite, aparecer 1.6s ease-out both;
     }
+    .landing h1 img { display: block; width: min(82vw, 60rem); height: auto; filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.6)); }
 
     @keyframes aparecer {
       from { opacity: 0; transform: translateY(1.2rem); }
@@ -196,7 +196,6 @@
       font-size: clamp(0.95rem, 2vw, 1.55rem);
       letter-spacing: 1.04em;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-      animation: aparecer 1.6s 0.5s ease-out both;
     }
 
     .entrar {
@@ -208,7 +207,6 @@
       font-weight: bold;
       letter-spacing: 0.12em;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-      animation: aparecer 1.6s 0.9s ease-out both;
     }
 
     .entrar::after {
@@ -230,6 +228,12 @@
     .landing:not(.listo) h1,
     .landing:not(.listo) .lema,
     .landing:not(.listo) .entrar { opacity: 0; animation: none; pointer-events: none; }
+    /* Durante el destello el titulo se revela cuadro por cuadro (js/destello.js controla --to, --tb y --tl) */
+    .landing.listo:not(.titulo) h1,
+    .landing.listo:not(.titulo) .lema,
+    .landing.listo:not(.titulo) .entrar { opacity: var(--to, 0); filter: blur(var(--tb, 0px)) brightness(var(--tl, 1)); pointer-events: none; }
+    .destello-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .destello { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; pointer-events: none; }
 
     .carga {
       position: absolute;
@@ -289,8 +293,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem 2rem;
-      padding: 1.1rem clamp(1.5rem, 5vw, 2.5rem);
-      background: linear-gradient(var(--fondo) 70%, transparent);
+      margin-bottom: -1rem;   /* la barra oscura baja 1rem más sin mover el contenido */
+      padding: 1.1rem clamp(1.5rem, 5vw, 2.5rem) 2.1rem;
+      background: linear-gradient(var(--fondo) 75%, transparent);
     }
 
     .marca {
@@ -518,22 +523,6 @@
     }
     .ig-enlace:hover, .ig-enlace:focus-visible { color: var(--ambar); }
 
-    /* ---------- Video del proceso: a todo el ancho, encima del paseo de piezas disponibles (mismo ancho que Instagram) ---------- */
-    /* separación ligera: arriba y abajo el mismo espacio ligero; la línea de arriba es la de este bloque y la de abajo es la de Instagram */
-    .proceso { position: relative; margin-bottom: clamp(0.6rem, 1.5vw, 1rem); padding-top: clamp(0.6rem, 1.5vw, 1rem); border-top: 1px solid #4a4256; }
-    .proceso-marco { position: relative; width: 100%; height: clamp(21rem, 42vw, 36rem); background: #000; overflow: hidden; }
-    .proceso-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .proceso-sonido {
-      position: absolute; right: clamp(0.8rem, 2vw, 1.4rem); bottom: clamp(0.8rem, 2vw, 1.4rem); width: 2.5rem; height: 2.5rem; padding: 0; margin: 0;
-      display: grid; place-items: center; color: var(--texto); background: rgba(21, 17, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .proceso-sonido:hover, .proceso-sonido:focus-visible { background: rgba(21, 17, 26, 0.92); border-color: var(--ambar); color: var(--ambar); }
-    .proceso-sonido svg { width: 1.2rem; height: 1.2rem; }
-    .proceso-sonido .ico-on { display: none; }
-    .proceso-sonido[aria-pressed="true"] .ico-on { display: block; }
-    .proceso-sonido[aria-pressed="true"] .ico-off { display: none; }
-
     /* ---------- Movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
       .metal, .landing h1, .lema, .entrar { animation: none; }
@@ -567,9 +556,11 @@
       <source src="/video/video.mp4" type="video/mp4">
     </video>
     <div class="velo"></div>
+    <video class="destello-video" id="destello-video" src="/video/destello.mp4" playsinline webkit-playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+    <canvas class="destello" id="destello" aria-hidden="true"></canvas>
     <div class="carga" id="carga" aria-hidden="true"></div>
 
-    <h1 class="metal">DEMONBEAGLE</h1>
+    <h1 class="logo-portada"><img src="/img/logo.webp" width="1800" height="397" alt="DEMONBEAGLE" fetchpriority="high"></h1>
     <p class="lema" data-i18n="portada.lema">ARTE TEXTIL</p>
     <button class="entrar" id="entrar" type="button" data-i18n="portada.entrar">INGRESAR</button>
   </section>
@@ -577,7 +568,7 @@
   <!-- Galería de trabajos -->
   <section class="galeria" id="galeria" aria-label="Inicio" data-i18n-aria="nav.home" inert>
     <header class="galeria-cabecera">
-      <button class="marca metal" id="volver" type="button" aria-label="Ir al inicio" data-i18n-aria="portada.volver">DEMONBEAGLE</button>
+      <button class="marca" id="volver" type="button" aria-label="Ir al inicio" data-i18n-aria="portada.volver"><img class="logo-marca" src="/img/logo.webp" width="1800" height="397" alt=""></button>
       <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
       <nav class="panel" id="menu-panel" aria-label="Principal" data-i18n-aria="nav.principal">
         <ul>
@@ -626,16 +617,6 @@
         <a class="cta" href="/stock/" data-i18n="home.disp.cta">EXPLORA EL CATALOGO</a>
       </section>
 
-      <section class="proceso" aria-label="Video del proceso" data-i18n-aria="home.video.aria">
-        <div class="proceso-marco">
-          <video class="proceso-video" id="proceso-video" data-src="/video/proceso.mp4" poster="/video/proceso.jpg" muted loop playsinline preload="none" disablepictureinpicture></video>
-          <button class="proceso-sonido" id="proceso-sonido" type="button" aria-pressed="false" aria-label="Activar sonido" data-i18n-aria="home.video.sonido">
-            <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-            <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          </button>
-        </div>
-      </section>
-
       <section class="instagram" data-nube aria-label="Instagram">
         <div class="nube" data-nube-capa aria-hidden="true"></div>
         <a class="ig-enlace nube-texto" data-nube-texto href="https://www.instagram.com/demonbeagle/" target="_blank" rel="noopener" aria-label="Instagram @demonbeagle" data-i18n-aria="home.ig.aria">INSTAGRAM</a>
@@ -650,7 +631,7 @@
   </section>
 
   <script src="/js/idioma.js"></script>
-  <script src="/js/proceso.js"></script>
+  <script src="/js/destello.js"></script>
   <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js"></script>
   <script src="/js/paseo.js"></script>
@@ -742,6 +723,8 @@
         portadaLista = true;
         clearTimeout(topeCarga);
         landing.classList.add("listo");
+        if (window.destelloPortada && !estaAbierta()) window.destelloPortada(function () { landing.classList.add("titulo"); });
+        else landing.classList.add("titulo");
       }
 
       function alCorrer() {

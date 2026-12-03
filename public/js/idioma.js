@@ -120,7 +120,7 @@
       "muro.19": "Tapete con la palabra Blasphemous",
       "muro.20": "Tapete de anime visto en ángulo, con un perrito encima",
       "home.ig.aria": "Instagram @demonbeagle (se abre en una pestaña nueva)",
-      "home.video.aria": "Video del proceso de una pieza",
+      "home.video.aria": "Video del proceso de elaboración de una pieza",
       "home.video.sonido": "Activar sonido",
       "home.video.silencio": "Silenciar",
       "ficha.ver": "Ver detalles de la pieza",

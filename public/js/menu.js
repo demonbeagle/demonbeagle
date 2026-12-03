@@ -40,3 +40,44 @@
     window.addEventListener("hashchange", function () { cerrar(contenedor, boton); });
   });
 })();
+
+// Logo: si la página está más abajo del inicio, sube al principio; si ya está arriba, sigue su enlace normal
+(function () {
+  var logo = document.querySelector(".menu .marca");
+  if (!logo) return;
+  logo.addEventListener("click", function (e) {
+    if (window.scrollY > 4) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+})();
+
+// Al bajar por la página las opciones del menú se desvanecen; al subir (o estar arriba) reaparecen
+(function () {
+  var cab = document.querySelector(".menu, .galeria-cabecera");
+  if (!cab) return;
+  var zona = document.getElementById("galeria");          // en el inicio el scroll es del contenedor, no de la ventana
+  var fuente = zona || window;
+  var ultimo = 0;
+
+  function posicion() { return zona ? zona.scrollTop : window.scrollY; }
+
+  function mostrar(ver) {
+    if (cab.classList.contains("menu-oculto") === !ver) return;
+    cab.classList.toggle("menu-oculto", !ver);
+    if (!ver) {                                           // si el menú móvil estaba abierto, se cierra
+      var hamb = cab.querySelector(".hamb");
+      cab.classList.remove("abierto-menu");
+      if (hamb) hamb.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  fuente.addEventListener("scroll", function () {
+    var y = posicion();
+    if (y <= 8) mostrar(true);
+    else if (y - ultimo > 6) mostrar(false);
+    else if (ultimo - y > 6) mostrar(true);
+    if (Math.abs(y - ultimo) > 6 || y <= 8) ultimo = y;
+  }, { passive: true });
+})();

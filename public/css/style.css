@@ -36,8 +36,8 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 0.5rem 2rem;
   width: 100%;
-  margin: 0;
-  padding: 1.1rem clamp(1.5rem, 5vw, 2.5rem);
+  margin: 0 0 -1rem;          /* la barra oscura baja 1rem más sin mover el contenido */
+  padding: 1.1rem clamp(1.5rem, 5vw, 2.5rem) 2.1rem;
 }
 
 .menu .marca {

@@ -28,16 +28,17 @@
 
 /* Menú compartido: enlaces, selector ES / EN y menú hamburguesa (móvil) */
 /* El menú siempre por encima del contenido de la página (tarjetas, efectos), pero debajo de los popups */
-.menu { position: relative; z-index: 50; }
+.menu { position: sticky; top: 0; z-index: 50; background: linear-gradient(var(--fondo) 70%, transparent); }   /* mismo degradado que el menú del inicio; el menú se queda pegado arriba al bajar, como en el inicio */
 
-/* Línea fina bajo el menú (STOCK e INQUIRIES), igual a la que enmarca el carrusel del inicio.
-   Va dentro del menú para que se quede quieta al cambiar de página. */
-.menu-regla::after {
+/* Línea fina bajo el menú (STOCK, CUSTOMS y FAQ), igual a la que enmarca el carrusel del inicio.
+   Va en el borde superior del contenido: se queda debajo del menú y se va con el scroll (no se queda pegada). */
+.menu-regla + main { position: relative; }
+.menu-regla + main::before {
   content: "";
   position: absolute;
+  top: 0;
   left: clamp(1.5rem, 5vw, 2.5rem);
   right: clamp(1.5rem, 5vw, 2.5rem);
-  bottom: 0;
   border-top: 1px solid #4a4256;   /* mismo tono que --regla del carrusel */
   pointer-events: none;
 }

@@ -10,6 +10,7 @@
   var FICHAS = {
     ytek: {
       nombre: "YTEK x DEMONBEAGLE",
+      ig: "https://www.instagram.com/reel/De2aU9lSNL0/",
       nombreI18n: "pieza.ytek",
       precio: 43700,                 // en pesos (2,300 USD x 19)
       dim: "ficha.ytek.dim",
@@ -28,6 +29,7 @@
     },
     ojo: {
       nombre: "OJO FLAMEANTE",
+      ig: "https://www.instagram.com/reel/DW1rjAWgiqp/",
       nombreI18n: "pieza.ojo",
       precio: 4750,                  // en pesos (250 USD x 19)
       dim: "ficha.ojo.dim",
@@ -36,44 +38,70 @@
       fotos: ["/img/stock/ojo-1.jpg", "/img/stock/ojo-2.jpg", "/img/stock/ojo.webp"]
     },
     lobo: {
-      nombre: "LOBO NEGRO",
+      nombre: "LOBO ESTEPARIO",
+      ig: "https://www.instagram.com/p/DcbsdJrmhiR/?img_index=1",
       nombreI18n: "pieza.lobo",
       vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
-      precio: 6500,                 // en pesos (EJEMPLO: ajustar)
+      precio: 8000,// en pesos (EJEMPLO: ajustar)
       dim: "ficha.lobo.dim",
       fecha: "ficha.lobo.fecha",
       desc: "ficha.lobo.desc",
-      fotos: ["/img/stock/lobo.webp"]
+      fotos: ["/img/stock/lobo-1.jpg", "/img/stock/lobo-2.jpg", "/img/stock/lobo-3.jpg", "/img/stock/lobo.webp"]
     },
     astro: {
       nombre: "ASTRO BOY",
+      ig: "https://www.instagram.com/reel/DXNMkCsEpHX/",
       nombreI18n: "pieza.astro",
       vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
-      precio: 5800,                 // en pesos (EJEMPLO: ajustar)
+      precio: 16000,// en pesos (EJEMPLO: ajustar)
       dim: "ficha.astro.dim",
       fecha: "ficha.astro.fecha",
       desc: "ficha.astro.desc",
-      fotos: ["/img/stock/astro.webp"]
+      fotos: ["/img/stock/astro-1.jpg", "/img/stock/astro-2.jpg", "/img/stock/astro.webp"]
     },
     dualidad: {
-      nombre: "DUALIDAD",
+      nombre: "RENGOKU X AKAZA",
+      ig: "https://www.instagram.com/p/Dd7isG6j8ih/?img_index=1",
       nombreI18n: "pieza.dualidad",
       vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
-      precio: 4900,                 // en pesos (EJEMPLO: ajustar)
+      precio: 8000,// en pesos (EJEMPLO: ajustar)
       dim: "ficha.dualidad.dim",
       fecha: "ficha.dualidad.fecha",
       desc: "ficha.dualidad.desc",
       fotos: ["/img/stock/dualidad.webp"]
     },
     ventana: {
-      nombre: "VENTANA ENREJADA",
+      nombre: "GOBLIN",
+      ig: "https://www.instagram.com/reel/DY-UiwFBP5u/",
       nombreI18n: "pieza.ventana",
       vendida: true,                 // pieza vendida: no se puede adquirir (DATOS DE EJEMPLO: ajustar fecha, medidas y descripcion)
-      precio: 5200,                 // en pesos (EJEMPLO: ajustar)
+      precio: 5000,// en pesos (EJEMPLO: ajustar)
       dim: "ficha.ventana.dim",
       fecha: "ficha.ventana.fecha",
       desc: "ficha.ventana.desc",
-      fotos: ["/img/stock/ventana.webp"]
+      fotos: ["/img/stock/ventana-1.jpg", "/img/stock/ventana-2.jpg", "/img/stock/ventana.webp"]
+    },
+    rhcp: {
+      nombre: "RHCP MAYA",
+      ig: "https://www.instagram.com/p/DRKus2fEpio/?img_index=1",
+      nombreI18n: "pieza.rhcp",
+      vendida: true,                 // pieza vendida: no se puede adquirir
+      precio: 13000,                 // en pesos
+      dim: "ficha.rhcp.dim",
+      fecha: "ficha.rhcp.fecha",
+      desc: "ficha.rhcp.desc",
+      fotos: ["/img/stock/rhcp-1.jpg", "/img/stock/rhcp-2.jpg", "/img/stock/rhcp-3.jpg", "/img/stock/rhcp.webp"]
+    },
+    eclipse: {
+      nombre: "ECLIPSE GUTS",
+      ig: "https://www.instagram.com/reel/DUB0W9REtqU/",
+      nombreI18n: "pieza.eclipse",
+      vendida: true,                 // pieza vendida: no se puede adquirir
+      precio: 8000,                  // en pesos
+      dim: "ficha.eclipse.dim",
+      fecha: "ficha.eclipse.fecha",
+      desc: "ficha.eclipse.desc",
+      fotos: ["/img/stock/eclipse-1.jpg", "/img/stock/eclipse-2.jpg", "/img/stock/eclipse-3.jpg", "/img/stock/eclipse.webp"]
     }
   };
 
@@ -91,6 +119,8 @@
   var elPrecio = document.getElementById("ficha-precio");
   var elAdquirir = document.getElementById("ficha-adquirir");
   var elVendida = document.getElementById("ficha-vendida");
+  var elIg = document.getElementById("ficha-ig");
+  var elSep = document.getElementById("ficha-sep");
   var elWa = document.getElementById("ficha-wa");
   var claveActual = null;
 
@@ -165,13 +195,16 @@
     elDesc.setAttribute("data-i18n", d.desc);
     elPrecio.setAttribute("data-precio", String(d.precio));
     claveActual = clave;
-    // Pieza vendida: sin WhatsApp y con la leyenda "PIEZA VENDIDA"; el botón invita a pedir una parecida
+    // Enlace al post de Instagram de la pieza (si la pieza todavía no tiene, se oculta)
+    if (elIg) { if (d.ig) { elIg.href = d.ig; elIg.style.display = ""; } else { elIg.style.display = "none"; } }
+    // Pieza vendida (es única): con la leyenda "PIEZA VENDIDA" y sin botón ADQUIRIR; se queda el WhatsApp y el Instagram
     var vendida = !!d.vendida;
     if (elVendida) elVendida.style.display = vendida ? "" : "none";
-    if (elWa) elWa.style.display = vendida ? "none" : "";
-    elAdquirir.setAttribute("data-i18n", vendida ? "ficha.similar" : "ficha.adquirir");
-    elAdquirir.href = vendida ? "/inquiries/" : "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
-    caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE);
+    if (elWa) elWa.style.display = "";
+    elAdquirir.style.display = vendida ? "none" : "";
+    if (elSep) elSep.style.display = (elIg && elIg.style.display !== "none") ? "" : "none";   // la barra | solo si se ven los dos enlaces
+    elAdquirir.href = "/inquiries/?pieza=" + encodeURIComponent(clave);   // la clave; customs.js pone el nombre en el idioma de quien escribe
+    caja.classList.toggle("legendaria", d.precio > LEGENDARIA_DESDE && !vendida);   // las vendidas no llevan el fondo dorado
 
     if (window.idioma) window.idioma.aplicar();
     actualizarWa();

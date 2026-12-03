@@ -518,6 +518,22 @@
     }
     .ig-enlace:hover, .ig-enlace:focus-visible { color: var(--ambar); }
 
+    /* ---------- Video del proceso: a todo el ancho, encima del paseo de piezas disponibles (mismo ancho que Instagram) ---------- */
+    /* separación ligera: arriba y abajo el mismo espacio ligero; la línea de arriba es la de este bloque y la de abajo es la de Instagram */
+    .proceso { position: relative; margin-bottom: clamp(0.6rem, 1.5vw, 1rem); padding-top: clamp(0.6rem, 1.5vw, 1rem); border-top: 1px solid #4a4256; }
+    .proceso-marco { position: relative; width: 100%; height: clamp(21rem, 42vw, 36rem); background: #000; overflow: hidden; }
+    .proceso-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .proceso-sonido {
+      position: absolute; right: clamp(0.8rem, 2vw, 1.4rem); bottom: clamp(0.8rem, 2vw, 1.4rem); width: 2.5rem; height: 2.5rem; padding: 0; margin: 0;
+      display: grid; place-items: center; color: var(--texto); background: rgba(21, 17, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .proceso-sonido:hover, .proceso-sonido:focus-visible { background: rgba(21, 17, 26, 0.92); border-color: var(--ambar); color: var(--ambar); }
+    .proceso-sonido svg { width: 1.2rem; height: 1.2rem; }
+    .proceso-sonido .ico-on { display: none; }
+    .proceso-sonido[aria-pressed="true"] .ico-on { display: block; }
+    .proceso-sonido[aria-pressed="true"] .ico-off { display: none; }
+
     /* ---------- Movimiento reducido ---------- */
     @media (prefers-reduced-motion: reduce) {
       .metal, .landing h1, .lema, .entrar { animation: none; }
@@ -610,6 +626,16 @@
         <a class="cta" href="/stock/" data-i18n="home.disp.cta">EXPLORA EL CATALOGO</a>
       </section>
 
+      <section class="proceso" aria-label="Video del proceso" data-i18n-aria="home.video.aria">
+        <div class="proceso-marco">
+          <video class="proceso-video" id="proceso-video" data-src="/video/proceso.mp4" poster="/video/proceso.jpg" muted loop playsinline preload="none" disablepictureinpicture></video>
+          <button class="proceso-sonido" id="proceso-sonido" type="button" aria-pressed="false" aria-label="Activar sonido" data-i18n-aria="home.video.sonido">
+            <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+      </section>
+
       <section class="instagram" data-nube aria-label="Instagram">
         <div class="nube" data-nube-capa aria-hidden="true"></div>
         <a class="ig-enlace nube-texto" data-nube-texto href="https://www.instagram.com/demonbeagle/" target="_blank" rel="noopener" aria-label="Instagram @demonbeagle" data-i18n-aria="home.ig.aria">INSTAGRAM</a>
@@ -624,6 +650,7 @@
   </section>
 
   <script src="/js/idioma.js"></script>
+  <script src="/js/proceso.js"></script>
   <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js"></script>
   <script src="/js/paseo.js"></script>

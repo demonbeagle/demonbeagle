@@ -18,12 +18,12 @@
     if (img.complete) listo(); else { img.addEventListener("load", listo); img.addEventListener("error", listo); }
   });
 
-  // Piezas legendarias: toda pieza con precio mayor a este monto (en pesos) recibe la animación
+  // Piezas legendarias: toda pieza DISPONIBLE con precio mayor a este monto (en pesos) recibe la animación
   var LEGENDARIA_DESDE = 10000;
   document.querySelectorAll(".pieza").forEach(function (pieza) {
     var etiqueta = pieza.querySelector("[data-precio]");
     var pesos = etiqueta ? Number(etiqueta.getAttribute("data-precio")) : 0;
-    if (!(pesos > LEGENDARIA_DESDE)) return;
+    if (!(pesos > LEGENDARIA_DESDE) || pieza.classList.contains("vendida")) return;   // las vendidas no llevan el fondo dorado
     pieza.classList.add("legendaria");
     var foto = pieza.querySelector(".foto");
     if (!foto) return;

@@ -10,27 +10,98 @@
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var stickers = Array.prototype.slice.call(muro.querySelectorAll(".sticker"));
 
-  /* ---------- Entrada: cada sticker aparece con un "pop" al llegar a la pantalla ---------- */
-  if (!reducido && "IntersectionObserver" in window) {
-    stickers.forEach(function (s) { s.classList.add("oculto"); });
-    var lote = 0, ultimo = 0;
+  /* ---------- Acomodo: franja baja, stickers mezclados distinto en cada visita (como la nube de Instagram) ---------- */
+  var seccion = muro.parentNode;
+  var titulo = seccion.querySelector(".muro-titulo");
+  var semilla = 20261202;   // fija: el collage se ve igual en cada visita
+  function azar(s) { return function () { s |= 0; s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  var anchoPrevio = 0, claveVieja = "";
+
+  function colocarTodo() {
+    var W = seccion.clientWidth, H = seccion.clientHeight;
+    if (!W || !H) return;
+    var clave = W + "x" + H;
+    if (clave === claveVieja) return;
+    claveVieja = clave; anchoPrevio = W;
+    var rnd = azar(semilla);
+    var movil = W < 640, hueco = 0, sale = 0.2;     // sale: cuánto puede salirse de la franja (fracción del sticker)
+    var datos = stickers.map(function (el) {
+      var im = el.querySelector("img");
+      return { el: el, f: parseFloat(el.style.getPropertyValue("--f")) || 1, r: (im.width / im.height) || 1 };
+    });
+    // Collage tipo laptop: stickers grandes, amontonados, con traslape pequeño para que se alcancen a ver sus bordes.
+    function traslape(a, b) {
+      var ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ix <= 0 || iy <= 0) return 0;
+      return (ix * iy) / Math.min(a.w * a.h, b.w * b.h);
+    }
+    var lista = null, base = Math.sqrt(W * H * 3.2 / datos.reduce(function (t, d) { return t + d.f * d.f / d.r; }, 0));
+    for (var vuelta = 0; vuelta < 60 && !lista; vuelta++, base *= 0.97) {
+      var cajas = datos.map(function (d) {
+        var w = base * d.f, h = w / d.r;
+        if (h > H * 0.92) { h = H * 0.92; w = h * d.r; }
+        return { d: d, w: w, h: h };
+      }).sort(function (a, b) { return b.w * b.h - a.w * a.h; });
+      var puestas = [], bien = true, NX = 48, NY = 18, cub = new Uint8Array(NX * NY);
+      for (var i = 0; i < cajas.length && bien; i++) {
+        var c = cajas[i], mejor = null, mejorDist = -1;
+        for (var k = 0; k < 500; k++) {
+          var x = -c.w * sale + rnd() * (W - c.w + 2 * c.w * sale);
+          var y = -c.h * sale + rnd() * (H - c.h + 2 * c.h * sale);
+          var cand = { x: x, y: y, w: c.w, h: c.h }, ok = true;
+          for (var j = 0; j < puestas.length; j++) { if (traslape(cand, puestas[j]) > 0.38) { ok = false; break; } }
+          if (!ok) continue;
+          // gana el lugar que tapa más huecos de la franja (así se llena parejo, como un collage)
+          var nuevo = 0, i0 = Math.max(0, Math.floor(x / W * NX)), i1 = Math.min(NX - 1, Math.floor((x + c.w) / W * NX));
+          var j0 = Math.max(0, Math.floor(y / H * NY)), j1 = Math.min(NY - 1, Math.floor((y + c.h) / H * NY));
+          for (var gy = j0; gy <= j1; gy++) for (var gx = i0; gx <= i1; gx++) if (!cub[gy * NX + gx]) nuevo++;
+          if (nuevo > mejorDist) { mejorDist = nuevo; mejor = cand; }
+        }
+        if (!mejor) { bien = false; break; }
+        mejor.d = c.d; puestas.push(mejor);
+        for (var gy2 = Math.max(0, Math.floor(mejor.y / H * NY)); gy2 <= Math.min(NY - 1, Math.floor((mejor.y + mejor.h) / H * NY)); gy2++)
+          for (var gx2 = Math.max(0, Math.floor(mejor.x / W * NX)); gx2 <= Math.min(NX - 1, Math.floor((mejor.x + mejor.w) / W * NX)); gx2++) cub[gy2 * NX + gx2] = 1;
+      }
+      if (bien) lista = puestas;
+    }
+    if (!lista) return;
+    var zs = lista.map(function (_, i) { return i; });
+    for (var q = zs.length - 1; q > 0; q--) { var r2 = Math.floor(rnd() * (q + 1)), tz = zs[q]; zs[q] = zs[r2]; zs[r2] = tz; }
+    lista.forEach(function (p, i) { p.d.el.style.zIndex = String(zs[i] + 1); });
+    lista.forEach(function (p) {
+      p.d.el.style.left = p.x.toFixed(1) + "px";
+      p.d.el.style.top = p.y.toFixed(1) + "px";
+      p.d.el.style.width = p.w.toFixed(1) + "px";
+    });
+  }
+
+  /* ---------- Entrada: al llegar a la pantalla por primera vez, aparecen despacio (en orden revuelto) ---------- */
+  var porRevelar = !reducido && "IntersectionObserver" in window;
+  if (porRevelar) stickers.forEach(function (s) { s.classList.add("oculto"); });
+  colocarTodo();
+  if (porRevelar) {
     var io = new IntersectionObserver(function (entradas) {
-      var ahora = Date.now();
-      if (ahora - ultimo > 250) lote = 0;
-      ultimo = ahora;
-      entradas.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var s = e.target;
-        io.unobserve(s);
-        s.style.transitionDelay = (lote++ * 0.06) + "s";
+      if (!entradas.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var orden = stickers.slice(), rnd2 = azar(semilla ^ 0x9E3779B9);
+      for (var i = orden.length - 1; i > 0; i--) { var j = Math.floor(rnd2() * (i + 1)), t = orden[i]; orden[i] = orden[j]; orden[j] = t; }
+      orden.forEach(function (s, n) {
+        s.style.transitionDelay = (n * 0.08) + "s";
         requestAnimationFrame(function () {
           s.classList.remove("oculto");
-          setTimeout(function () { s.style.transitionDelay = ""; }, 900);
+          setTimeout(function () { s.style.transitionDelay = ""; }, 1200 + n * 80);
         });
       });
-    }, { threshold: 0.12 });
-    stickers.forEach(function (s) { io.observe(s); });
+    }, { threshold: 0.25 });
+    io.observe(seccion);
   }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(colocarTodo);
+  window.addEventListener("load", colocarTodo);
+  var tReajuste;
+  window.addEventListener("resize", function () {
+    clearTimeout(tReajuste);
+    tReajuste = setTimeout(function () { if (Math.abs(seccion.clientWidth - anchoPrevio) > 8) colocarTodo(); }, 200);
+  });
 
   /* ---------- Visor ---------- */
   var animando = false, origen = null, volando = null;

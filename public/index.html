@@ -382,18 +382,31 @@
     /* foto + texto, juntos y centrados en la pantalla */
     .sobre-fila {
       display: grid;
-      grid-template-columns: minmax(0, 22rem) minmax(0, 36rem);
+      grid-template-columns: minmax(0, 30rem) minmax(0, 34rem);
       justify-content: center;
       gap: clamp(1.5rem, 5vw, 4rem);
       align-items: center;
     }
 
-    .sobre-foto img {
+    .sobre-foto { position: relative; }
+
+    .sobre-img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
+    }
+
+    /* logo circular encimado en la esquina de la foto */
+    .sobre-logo {
+      position: absolute;
+      right: -1.6rem;
+      bottom: -1.6rem;
+      width: 38%;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--fondo);
     }
 
     .sobre-texto { text-align: center; }
@@ -420,7 +433,7 @@
 
     @media (max-width: 700px) {
       .sobre-fila { grid-template-columns: minmax(0, 1fr); }
-      .sobre-foto { max-width: 20rem; width: 100%; margin: 0 auto; }
+      .sobre-foto { max-width: 26rem; width: calc(100% - 1.6rem); margin: 0 auto; }
     }
 
     /* ---------- Piezas disponibles: pasean solas por el carrusel ---------- */
@@ -592,12 +605,13 @@
         <h2 id="sobre-titulo" data-i18n="home.titulo">JOSE SANCHEZ [DEMONBEAGLE]</h2>
         <div class="sobre-fila">
           <div class="sobre-foto">
-            <img src="/img/artista.jpg" alt="El artista sosteniendo un tapete hecho a mano" data-i18n-alt="home.foto" width="800" height="1000" loading="lazy">
+            <img class="sobre-img" src="/img/sobre-foto.jpg" alt="El artista sentado junto a su perro Namine y un tapete de lobo, rodeados de dibujos de diablitos" data-i18n-alt="home.foto" width="750" height="1000" loading="lazy">
+            <img class="sobre-logo" src="/img/sobre-logo.webp" alt="Logo de la Demonbeagle: un perro con cuernos" data-i18n-alt="home.logo" width="480" height="480" loading="lazy">
           </div>
           <div class="sobre-texto">
-            <p data-i18n="home.p1">ARTISTA INDEPENDIENTE DE MEXICALI, BAJA CALIFORNIA. ACTIVO DESDE 2025 BRINDANDO UNA PROPUESTA FRESCA Y UNICA A ESPACIOS ESPECIALES PARA TODO EL MUNDO.</p>
-            <p data-i18n="home.p2">HECHO COMPLETAMENTE A MANO, PULIENDO DETALLES PARA BRINDAR VIDA A CADA PIEZA QUE ES UNICA Y DEJANDO EL CORAZON.</p>
-            <p data-i18n="home.p3">CADA PIEZA CUENTA UNA HISTORIA: NACE DE UNA IDEA, SE TEJE HILO POR HILO Y TERMINA HABITANDO TU ESPACIO COMO UN FRAGMENTO DE ARTE QUE LO CAMBIA PARA SIEMPRE.</p>
+            <p data-i18n="home.p1">QUE ONDA RAZITA, MI NOMBRE ES JOSE SANCHEZ Y SOY UN ARTISTA INDEPENDIENTE DE MEXICALI BAJA CALIFORNIA, LA CIUDAD MAS CALIENTE DEL PLANETA. JUNTO A MI ACOMPAÑANTE DE VIDA LA NAMINE (LA DEMONBEAGLE) HACEMOS PIEZAS TEXTILES BIEN PASADITAS DE BURGUER PARA TODO EL GLOBO TERRAQUEO.</p>
+            <p data-i18n="home.p2">EN 2025 DEJE MI TRABAJO COMO PROGRAMADOR PARA SEGUIR MI SUEÑO DE CREAR ALGO QUE LLENARA MI ALMA, ENCONTRE ESE ALGO EN EL TUFTING Y DISFRUTO DE CREAR COSAS MAS CABRONAS CADA VEZ HASTA QUE MI CUERPO NO AGUANTE. ESTA PAGINA RECOPILA UN POCO DE LO QUE SOY Y LO QUE ME GUSTA HACER.</p>
+            <p data-i18n="home.p3">LAS PIEZAS QUE HAGO SON UNICAS Y CADA UNA REPRESENTA UNA HISTORIA. DISFRUTO MUCHO DE LOS DISEÑOS PSICODELICOS, ANIME QUE TENGAN IMPACTO A LA VISTA Y COSAS RELACIONADAS A LA CULTURA MUSICAL PUES ES UN GRAN PILAR EN MI VIDA. NO DUDEN EN PREGUNTARME CUALQUIER COSA, TIENEN MI INSTAGRAM ABAJO Y COMO DICE UN GRAN POETA DEL SIGLO XXI: "QUE SIGA LA MATA DANDO VIEJILLO SHAUUU".</p>
             <a class="cta" href="/inquiries/" data-i18n="home.cta">ADQUIERE TU PIEZA PERSONALIZADA</a>
           </div>
         </div>

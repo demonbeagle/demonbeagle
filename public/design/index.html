@@ -48,13 +48,9 @@
   <link rel="expect" href="#i18n-listo" blocking="render">
   <style>
     .design { padding-top: clamp(1.5rem, 4vw, 3rem); }
-    .design h1 { margin-bottom: 0.9rem; }
-    .design-nota .rojo { color: var(--brasa); font-weight: 700; -webkit-text-stroke: 0.5px currentColor; font-size: 1.08em; }
-    .design-nota { margin: 0; max-width: 46ch; font-size: 0.8rem; letter-spacing: 0.14em; line-height: 1.8; color: var(--texto-suave); opacity: 0.85; }
-    .design-cab { display: flex; align-items: stretch; justify-content: center; gap: clamp(0.9rem, 3vw, 2rem); margin: 0 auto clamp(2rem, 5vw, 3.5rem); max-width: 48rem; }
-    .design-cab .design-nota { flex: 0 1 auto; margin: 0; align-self: center; }
-    .design-sep { flex: none; width: 1px; background: #4a4256; }
-    .design-wa { flex: none; align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; max-width: 15rem; padding: 0.9rem 1.2rem; border: 1px solid var(--brasa); color: var(--texto); text-decoration: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.6; text-align: center; transition: background 0.25s; -webkit-tap-highlight-color: transparent; }
+    .design h1 { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+    .design-cierre { display: flex; justify-content: center; margin: clamp(2rem, 5vw, 3.5rem) auto 0; }
+    .design-wa { flex: none; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.6rem; max-width: 22rem; padding: 0.9rem 1.4rem; border: 1px solid var(--brasa); color: var(--texto); text-decoration: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.6; text-align: center; transition: background 0.25s; -webkit-tap-highlight-color: transparent; }
     .design-wa svg { flex: none; color: var(--brasa); transition: color 0.25s; }
     .design-wa:hover, .design-wa:focus-visible { background: var(--brasa); }
     .design-wa:hover svg, .design-wa:focus-visible svg { color: var(--texto); }
@@ -90,9 +86,7 @@
       .fila { gap: 0.5rem; }
       .fila + .fila { border-top: 1px solid #4a4256; padding-top: 1.25rem; }
       figcaption { font-size: 0.56rem; letter-spacing: 0.08em; gap: 0.4rem; margin-top: 0.5rem; }
-      .design-cab .design-nota { font-size: 0.64rem; letter-spacing: 0.08em; line-height: 1.7; }
-      .design-cab { gap: 0.8rem; }
-      .design-wa { max-width: 8.6rem; font-size: 0.52rem; letter-spacing: 0.08em; padding: 0.6rem 0.55rem; gap: 0.4rem; }
+      .design-wa { max-width: 17rem; font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.7rem 0.8rem; gap: 0.5rem; }
       .design-wa svg { width: 15px; height: 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -119,11 +113,6 @@
 
   <main class="design">
     <h1 data-i18n="design.titulo">PAGINA DE DISEÑADOR</h1>
-    <div class="design-cab">
-      <p class="design-nota" data-i18n="design.nota" data-i18n-html>ESTOS SON <b class="rojo">MOCKUPS</b> VISUALES HECHOS CON AYUDA DE LA <b class="rojo">IA</b> PARA IMAGINARSE LA PIEZA EN UN ESPACIO DE DISEÑADOR.</p>
-      <span class="design-sep" aria-hidden="true"></span>
-      <a class="design-wa" href="https://wa.me/524521201009?text=Hola%20Jos%C3%A9%2C%20vi%20tu%20p%C3%A1gina%20para%20dise%C3%B1adores%20y%20me%20interesa%20ver%20tu%20portafolio%20completo." data-i18n-href="design.wa.href" target="_blank" rel="noopener" aria-label="Escribirme por WhatsApp para recibir el portafolio completo" data-i18n-aria="design.wa.aria"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="design.wa">TE PASO MI PORTAFOLIO COMPLETO POR WHATSAPP</span></a>
-    </div>
 
     <div class="galeria-d">
       <div class="fila">
@@ -186,6 +175,10 @@
           <figcaption class="der"><span data-i18n="design.procesos">VIDEOS DE PROCESO</span></figcaption>
         </figure>
       </div>
+    </div>
+
+    <div class="design-cierre">
+      <a class="design-wa" href="https://wa.me/524521201009?text=Hola%20Jos%C3%A9%2C%20vi%20tu%20p%C3%A1gina%20para%20dise%C3%B1adores%20y%20me%20interesa%20ver%20tu%20portafolio%20completo." data-i18n-href="design.wa.href" target="_blank" rel="noopener" aria-label="Escribirme por WhatsApp para recibir el portafolio completo" data-i18n-aria="design.wa.aria"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="design.wa">TE PASO MI PORTAFOLIO COMPLETO POR WHATSAPP</span></a>
     </div>
   </main>
 

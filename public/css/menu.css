@@ -36,7 +36,7 @@
 .menu-regla + main::before {
   content: "";
   position: absolute;
-  top: 1rem;                       /* justo debajo de la barra oscura */
+  top: 0;                          /* justo debajo de la barra oscura: misma altura que la línea del inicio */
   left: clamp(1.5rem, 5vw, 2.5rem);
   right: clamp(1.5rem, 5vw, 2.5rem);
   border-top: 1px solid #4a4256;   /* mismo tono que --regla del carrusel */
@@ -231,6 +231,10 @@ body > footer.pie {
 .menu-oculto li, .menu-oculto .hamb { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
 @media (prefers-reduced-motion: reduce) {
   .menu li, .galeria-cabecera li, .menu .hamb, .galeria-cabecera .hamb, .menu-oculto li, .menu-oculto .hamb { transition: none; }
+}
+/* En celular el logo queda a la misma altura que el botón del menú (centrado en la barra) */
+@media (max-width: 900px) {
+  .menu .marca, .galeria-cabecera .marca { top: calc(2.5rem - clamp(2.3rem, 5.5vw, 3rem) / 2); }
 }
 @media (min-width: 901px) {
   .menu .panel, .galeria-cabecera .panel,

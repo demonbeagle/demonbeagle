@@ -235,6 +235,8 @@ body > footer.pie {
 /* En celular el logo queda a la misma altura que el botón del menú (centrado en la barra) */
 @media (max-width: 900px) {
   .menu .marca, .galeria-cabecera .marca { top: calc(2.5rem - clamp(2.3rem, 5.5vw, 3rem) / 2); }
+  /* En pantallas con menú hamburguesa, el botón siempre se ve (aunque las opciones se desvanezcan al bajar) */
+  .menu.menu-oculto .hamb, .galeria-cabecera.menu-oculto .hamb { opacity: 1; visibility: visible; transition: none; }
 }
 @media (min-width: 901px) {
   .menu .panel, .galeria-cabecera .panel,

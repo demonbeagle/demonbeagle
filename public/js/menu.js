@@ -83,15 +83,30 @@
     if (Math.abs(y - ultimo) > 6 || y <= 8) ultimo = y;
   }, { passive: true });
 
-  // Al girar el dispositivo (o cambiar el ancho) el menú vuelve a mostrarse, para que el botón no se quede oculto
+  // Al girar el dispositivo (o cambiar el ancho) el menú vuelve a mostrarse, para que el botón no se quede oculto.
+  // En iPad/iOS el tamaño nuevo llega con retraso, por eso se repite unos instantes después del giro.
   var ancho = window.innerWidth;
-  function alGirar() {
-    if (window.innerWidth === ancho) return;              // en celular la barra del navegador también dispara resize: se ignora
-    ancho = window.innerWidth;
-    hastaGiro = Date.now() + 700;
+  var alto = window.innerHeight;
+  function girar() {
+    hastaGiro = Date.now() + 1500;                        // el reacomodo del scroll tras girar no debe ocultarlo
     mostrar(true);
     ultimo = posicion();
   }
-  window.addEventListener("resize", alGirar);
-  window.addEventListener("orientationchange", function () { setTimeout(alGirar, 250); });
+  function revisar() {
+    var cambio = window.innerWidth !== ancho || (window.innerWidth > window.innerHeight) !== (ancho > alto);
+    ancho = window.innerWidth;
+    alto = window.innerHeight;
+    if (cambio) girar();
+  }
+  window.addEventListener("resize", revisar);
+  window.addEventListener("orientationchange", function () {
+    girar();
+    [150, 400, 900].forEach(function (ms) { setTimeout(function () { revisar(); girar(); }, ms); });
+  });
+  if (window.matchMedia) {
+    var vertical = window.matchMedia("(orientation: portrait)");
+    var cb = function () { girar(); setTimeout(girar, 400); };
+    if (vertical.addEventListener) vertical.addEventListener("change", cb);
+    else if (vertical.addListener) vertical.addListener(cb);
+  }
 })();

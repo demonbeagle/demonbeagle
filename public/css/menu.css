@@ -121,14 +121,22 @@
     border-radius: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    overflow: visible;
   }
 
   .hamb:hover { background: none; }
 
   .hamb span {
     display: block;
+    flex: none;
+    align-self: center;
+    width: 26px;
     height: 2px;
-    background: var(--texto);
+    background: #f3ede6;
+    background: var(--texto, #f3ede6);
     transition: transform 0.3s, opacity 0.2s;
   }
 

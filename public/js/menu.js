@@ -73,11 +73,25 @@
     }
   }
 
+  var hastaGiro = 0;                                      // tras girar, el reacomodo del scroll no debe ocultar el menú
   fuente.addEventListener("scroll", function () {
     var y = posicion();
+    if (Date.now() < hastaGiro) { ultimo = y; return; }
     if (y <= 8) mostrar(true);
     else if (y - ultimo > 6) mostrar(false);
     else if (ultimo - y > 6) mostrar(true);
     if (Math.abs(y - ultimo) > 6 || y <= 8) ultimo = y;
   }, { passive: true });
+
+  // Al girar el dispositivo (o cambiar el ancho) el menú vuelve a mostrarse, para que el botón no se quede oculto
+  var ancho = window.innerWidth;
+  function alGirar() {
+    if (window.innerWidth === ancho) return;              // en celular la barra del navegador también dispara resize: se ignora
+    ancho = window.innerWidth;
+    hastaGiro = Date.now() + 700;
+    mostrar(true);
+    ultimo = posicion();
+  }
+  window.addEventListener("resize", alGirar);
+  window.addEventListener("orientationchange", function () { setTimeout(alGirar, 250); });
 })();

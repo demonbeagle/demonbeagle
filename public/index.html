@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Arte textil hecho completamente a mano desde Mexicali, Baja California. Piezas únicas, de colección y trabajos personalizados." data-i18n-content="meta.home.d">
   <meta name="twitter:image" content="https://demonbeagle.com/img/og.jpg?v=2">
   <meta name="theme-color" content="#15111a">
-  <link rel="stylesheet" href="/css/menu.css?v=4">
+  <link rel="stylesheet" href="/css/menu.css?v=5">
   <link rel="stylesheet" href="/css/nube.css">
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -276,6 +276,13 @@
       transform: translateY(8%);
       transition: transform 1s var(--curva), opacity 1s var(--curva), visibility 0s 1s;
     }
+
+    /* con el banner de descuento arriba, la portada y el inicio empiezan debajo de él */
+    html.promo-on .galeria { top: var(--promo-h, 0px); }
+    /* sin barra roja sobre el video de portada: baja suave cuando termina de subir la cortina */
+    body:not(.abierto) .promo { opacity: 0; visibility: hidden; transform: translateY(-100%); transition: none; }
+    body.abierto .promo { opacity: 1; visibility: visible; transform: none; transition: transform 0.6s var(--curva) 1s, opacity 0.5s ease 1s, visibility 0s 1s; }
+    body.sin-anim .promo { transition: none !important; }
 
     body.abierto .galeria {
       visibility: visible;
@@ -575,7 +582,7 @@
     @media (prefers-reduced-motion: reduce) {
       .metal, .landing h1, .lema, .entrar { animation: none; }
       .fondo-video { display: none; }
-      .landing, .galeria, body.abierto .galeria { transition-duration: 0.01s; }
+      .landing, .galeria, body.abierto .galeria, body.abierto .promo { transition-duration: 0.01s; transition-delay: 0s; }
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"demonbeagle","url":"https://demonbeagle.com/","logo":"https://demonbeagle.com/img/favicon-512.png","description":"Arte textil hecho completamente a mano desde Mexicali, Baja California. Piezas únicas, de colección y trabajos personalizados.","sameAs":["https://www.instagram.com/demonbeagle/"],"address":{"@type":"PostalAddress","addressLocality":"Mexicali","addressCountry":"MX"}}</script>
@@ -658,8 +665,15 @@
         <div class="paseo">
           <div class="paseo-pista" id="paseo-pista">
             <div class="caminante leg"><img src="/img/stock/ytek.webp" width="1018" height="1502" alt="YTEK x DEMONBEAGLE" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.65"><img src="/img/stock/tempo.webp" width="1200" height="846" alt="TEMPO" data-i18n-alt="pieza.tempo" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.9"><img src="/img/stock/snoopy-rojo.webp" width="736" height="1100" alt="MF SNOOPY (ROJO)" data-i18n-alt="pieza.snoopy-rojo" loading="lazy" decoding="async"></div>
             <div class="caminante"><img src="/img/stock/eva01.webp" width="806" height="1126" alt="EVA 01" loading="lazy" decoding="async"></div>
             <div class="caminante" style="--f: 0.6"><img src="/img/stock/ojo.webp" width="941" height="621" alt="OJO FLAMEANTE" data-i18n-alt="pieza.ojo" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.9"><img src="/img/stock/snoopy-amarillo.webp" width="722" height="1100" alt="MF SNOOPY (DORADO)" data-i18n-alt="pieza.snoopy-amarillo" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.9"><img src="/img/stock/snoopy-gris.webp" width="734" height="1100" alt="MF SNOOPY (GRIS)" data-i18n-alt="pieza.snoopy-gris" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.75"><img src="/img/stock/purple-haze.webp" width="900" height="1100" alt="PURPLE HAZE" data-i18n-alt="pieza.purple-haze" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.75"><img src="/img/stock/void-mirror.webp" width="870" height="1100" alt="VOID MIRROR" data-i18n-alt="pieza.void-mirror" loading="lazy" decoding="async"></div>
+            <div class="caminante" style="--f: 0.75"><img src="/img/stock/neo-brick.webp" width="900" height="1100" alt="NEO BRICK" data-i18n-alt="pieza.neo-brick" loading="lazy" decoding="async"></div>
           </div>
         </div>
         <span class="paseo-etiqueta" aria-hidden="true" data-i18n="home.disp.cta">EXPLORA EL CATALOGO</span>
@@ -704,10 +718,11 @@
     </main>
   </section>
 
-  <script src="/js/idioma.js"></script>
+  <script src="/js/idioma.js?v=6"></script>
   <script src="/js/destello.js"></script>
   <i id="i18n-listo" hidden></i>
   <script src="/js/menu.js?v=3"></script>
+  <script src="/js/promo.js?v=4"></script>
   <script src="/js/paseo.js"></script>
   <script src="/js/nube.js"></script>
   <script>

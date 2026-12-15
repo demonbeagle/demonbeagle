@@ -16,26 +16,103 @@
       dim: "ficha.ytek.dim",
       fecha: "ficha.ytek.fecha",
       desc: "ficha.ytek.desc",
+      nota: "ficha.ytek.nota",
       fotos: ["/img/stock/ytek-1.jpg", "/img/stock/ytek-2.jpg", "/img/stock/ytek-3.jpg", "/img/stock/ytek-4.jpg", "/img/stock/ytek.webp"]
+    },
+    "tempo": {
+      nombre: "TEMPO",
+      ig: "https://www.instagram.com/p/Dg1JjpWRuvj/",
+      nombreI18n: "pieza.tempo",
+      precio: 5000,                 // en pesos
+      dim: "ficha.tempo.dim",
+      fecha: "ficha.tempo.fecha",
+      desc: "ficha.tempo.desc",
+      nota: "ficha.tempo.nota",
+      fotos: ["/img/stock/tempo-pared.jpg", "/img/stock/tempo-1.webp", "/img/stock/tempo-2.jpg", "/img/stock/tempo.webp"]
+    },
+    "snoopy-rojo": {
+      nombre: "MF SNOOPY (ROJO)",
+      nombreI18n: "pieza.snoopy-rojo",
+      precio: 2000,                 // en pesos
+      dim: "ficha.snoopy-rojo.dim",
+      fecha: "ficha.snoopy-rojo.fecha",
+      desc: "ficha.snoopy-rojo.desc",
+      nota: "ficha.snoopy-rojo.nota",
+      fotos: ["/img/stock/snoopy-rojo.webp", "/img/stock/snoopy-pared.jpg", "/img/stock/snoopy-back.jpg"]
+    },
+    "snoopy-amarillo": {
+      nombre: "MF SNOOPY (GOLD)",
+      nombreI18n: "pieza.snoopy-amarillo",
+      precio: 2000,                 // en pesos
+      dim: "ficha.snoopy-amarillo.dim",
+      fecha: "ficha.snoopy-amarillo.fecha",
+      desc: "ficha.snoopy-amarillo.desc",
+      nota: "ficha.snoopy-amarillo.nota",
+      fotos: ["/img/stock/snoopy-amarillo.webp", "/img/stock/snoopy-pared-amarillo.jpg", "/img/stock/snoopy-back.jpg"]
+    },
+    "snoopy-gris": {
+      nombre: "MF SNOOPY (GRIS)",
+      nombreI18n: "pieza.snoopy-gris",
+      precio: 2000,                 // en pesos
+      dim: "ficha.snoopy-gris.dim",
+      fecha: "ficha.snoopy-gris.fecha",
+      desc: "ficha.snoopy-gris.desc",
+      nota: "ficha.snoopy-gris.nota",
+      fotos: ["/img/stock/snoopy-gris.webp", "/img/stock/snoopy-pared-gris.jpg", "/img/stock/snoopy-back.jpg"]
+    },
+    "purple-haze": {
+      nombre: "PURPLE HAZE",
+      ig: "https://www.instagram.com/p/Df7-rVPimS9/",
+      nombreI18n: "pieza.purple-haze",
+      precio: 1140,                 // en pesos (60 USD x 19)
+      dim: "ficha.purple-haze.dim",
+      fecha: "ficha.purple-haze.fecha",
+      desc: "ficha.purple-haze.desc",
+      nota: "ficha.purple-haze.nota",
+      fotos: ["/img/stock/purple-haze-pared.jpg", "/img/stock/purple-haze-1.jpg", "/img/stock/purple-haze-2.jpg", "/img/stock/purple-haze.webp"]
+    },
+    "void-mirror": {
+      nombre: "VOID MIRROR",
+      ig: "https://www.instagram.com/p/Df7-rVPimS9/",
+      nombreI18n: "pieza.void-mirror",
+      precio: 1140,                 // en pesos (60 USD x 19)
+      dim: "ficha.void-mirror.dim",
+      fecha: "ficha.void-mirror.fecha",
+      desc: "ficha.void-mirror.desc",
+      nota: "ficha.void-mirror.nota",
+      fotos: ["/img/stock/void-mirror-pared.jpg", "/img/stock/void-mirror-1.jpg", "/img/stock/void-mirror-2.jpg", "/img/stock/void-mirror.webp"]
+    },
+    "neo-brick": {
+      nombre: "NEO BRICK",
+      ig: "https://www.instagram.com/p/Df7-rVPimS9/",
+      nombreI18n: "pieza.neo-brick",
+      precio: 1140,                 // en pesos (60 USD x 19)
+      dim: "ficha.neo-brick.dim",
+      fecha: "ficha.neo-brick.fecha",
+      desc: "ficha.neo-brick.desc",
+      nota: "ficha.neo-brick.nota",
+      fotos: ["/img/stock/neo-brick-pared.jpg", "/img/stock/neo-brick-1.jpg", "/img/stock/neo-brick-2.jpg", "/img/stock/neo-brick.webp"]
     },
     eva01: {
       nombre: "EVA 01",
       nombreI18n: "pieza.eva01",
-      precio: 4750,                  // en pesos (250 USD x 19)
+      precio: 3420,                  // en pesos (180 USD x 19)
       dim: "ficha.eva01.dim",
       fecha: "ficha.eva01.fecha",
       desc: "ficha.eva01.desc",
+      nota: "ficha.eva01.nota",
       fotos: ["/img/stock/eva01-1.jpg", "/img/stock/eva01-2.jpg", "/img/stock/eva01-3.jpg", "/img/stock/eva01.webp"]
     },
     ojo: {
       nombre: "OJO FLAMEANTE",
       ig: "https://www.instagram.com/reel/DW1rjAWgiqp/",
       nombreI18n: "pieza.ojo",
-      precio: 4750,                  // en pesos (250 USD x 19)
+      precio: 3420,                  // en pesos (180 USD x 19)
       dim: "ficha.ojo.dim",
       fecha: "ficha.ojo.fecha",
       desc: "ficha.ojo.desc",
-      fotos: ["/img/stock/ojo-1.jpg", "/img/stock/ojo-2.jpg", "/img/stock/ojo.webp"]
+      nota: "ficha.ojo.nota",
+      fotos: ["/img/stock/ojo-2.jpg", "/img/stock/ojo.webp"]
     },
     lobo: {
       nombre: "LOBO ESTEPARIO",
@@ -116,6 +193,7 @@
   var elDim = document.getElementById("ficha-dim");
   var elFecha = document.getElementById("ficha-fecha");
   var elDesc = document.getElementById("ficha-desc");
+  var elNota = document.getElementById("ficha-nota");
   var elPrecio = document.getElementById("ficha-precio");
   var elAdquirir = document.getElementById("ficha-adquirir");
   var elVendida = document.getElementById("ficha-vendida");
@@ -193,7 +271,13 @@
     elDim.setAttribute("data-i18n", d.dim);
     elFecha.setAttribute("data-i18n", d.fecha);
     elDesc.setAttribute("data-i18n", d.desc);
+    // Nota corta debajo de la descripción (p. ej. la cinta adhesiva incluida); si la pieza no tiene, se oculta
+    if (elNota) {
+      if (d.nota) { elNota.setAttribute("data-i18n", d.nota); elNota.hidden = false; }
+      else { elNota.removeAttribute("data-i18n"); elNota.textContent = ""; elNota.hidden = true; }
+    }
     elPrecio.setAttribute("data-precio", String(d.precio));
+    elPrecio.setAttribute("data-clave", clave);
     claveActual = clave;
     // Enlace al post de Instagram de la pieza (si la pieza todavía no tiene, se oculta)
     if (elIg) { if (d.ig) { elIg.href = d.ig; elIg.style.display = ""; } else { elIg.style.display = "none"; } }

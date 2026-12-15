@@ -321,6 +321,8 @@ main { overflow-x: clip; }
 .ficha-nombre { margin: 0; font-size: clamp(1.3rem, 3.6vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.01em; }
 .ficha-dim { margin: 0; color: var(--texto-suave); font-size: 0.85rem; letter-spacing: 0.04em; }
 .ficha-desc { margin: 0.3rem 0; color: var(--texto-suave); font-size: clamp(0.88rem, 1.9vw, 0.98rem); line-height: 1.85; text-align: justify; text-align-last: center; }
+.ficha-nota { margin: 0.5rem 0 0.7rem; color: var(--texto-suave); font-size: clamp(0.748rem, 1.615vw, 0.833rem); /* 15% menos que la descripción */ line-height: 1.6; text-align: center; letter-spacing: 0.02em; }
+.ficha-nota[hidden] { display: none; }
 .ficha-precio { margin: 0; color: var(--texto); font-size: clamp(1.15rem, 3vw, 1.4rem); font-weight: 400; letter-spacing: 0.03em; }
 .ficha-adquirir {
   justify-self: center; display: inline-block; padding: 0.8rem 2.4rem;
@@ -509,3 +511,11 @@ footer {
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
 .ficha-vendida { margin: 0; color: var(--brasa); font-size: clamp(0.95rem, 2.4vw, 1.1rem); font-weight: 700; letter-spacing: 0.16em; }
+
+/* Descuento de temporada: banner delgado en rojo y precios con descuento (js/promo.js) */
+.precio-ant { display: block; opacity: 0.6; text-decoration: line-through; font-size: 0.82em; }
+.precio-nuevo { font-weight: 700; }
+.precio-pct { display: inline-block; padding: 0.05em 0.4em; margin-left: 0.2em; background: var(--brasa); color: #fff; border-radius: 3px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.04em; vertical-align: 0.08em; }
+.promo-on .pieza .precio { margin-top: 1rem; }
+.precio-bloque { position: relative; display: inline-block; }
+.precio-ant-mini { position: absolute; left: 0; bottom: 100%; margin-bottom: 0.05rem; white-space: nowrap; font-size: 0.66rem; line-height: 1.1; font-weight: 400; color: var(--texto-suave); text-decoration: line-through; }

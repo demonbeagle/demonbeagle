@@ -53,6 +53,7 @@
     "snoopy-gris": {
       nombre: "MF SNOOPY (GRIS)",
       nombreI18n: "pieza.snoopy-gris",
+      vendida: true,                 // pieza vendida: no se puede adquirir
       precio: 2000,                 // en pesos
       dim: "ficha.snoopy-gris.dim",
       fecha: "ficha.snoopy-gris.fecha",

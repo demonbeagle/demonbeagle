@@ -65,6 +65,7 @@
       nombre: "PURPLE HAZE",
       ig: "https://www.instagram.com/p/Df7-rVPimS9/",
       nombreI18n: "pieza.purple-haze",
+      vendida: true,                 // pieza vendida: no se puede adquirir
       precio: 1140,                 // en pesos (60 USD x 19)
       dim: "ficha.purple-haze.dim",
       fecha: "ficha.purple-haze.fecha",
@@ -76,6 +77,7 @@
       nombre: "VOID MIRROR",
       ig: "https://www.instagram.com/p/Df7-rVPimS9/",
       nombreI18n: "pieza.void-mirror",
+      vendida: true,                 // pieza vendida: no se puede adquirir
       precio: 1140,                 // en pesos (60 USD x 19)
       dim: "ficha.void-mirror.dim",
       fecha: "ficha.void-mirror.fecha",

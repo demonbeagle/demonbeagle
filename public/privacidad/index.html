@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.priv.t">Aviso de privacidad · demonbeagle</title>
+  <link rel="canonical" href="https://demonbeagle.com/privacidad/">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=4">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=4">
+  <meta name="description" content="Aviso de privacidad de DEMONBEAGLE: qué datos recabamos, para qué los usamos y cómo ejercer tus derechos." data-i18n-content="meta.priv.d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="demonbeagle">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Aviso de privacidad · demonbeagle" data-i18n-content="meta.priv.t">
+  <meta property="og:description" content="Aviso de privacidad de DEMONBEAGLE: qué datos recabamos, para qué los usamos y cómo ejercer tus derechos." data-i18n-content="meta.priv.d">
+  <meta property="og:url" content="https://demonbeagle.com/privacidad/">
+  <meta property="og:image" content="https://demonbeagle.com/img/og.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="demonbeagle · arte textil hecho a mano">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aviso de privacidad · demonbeagle" data-i18n-content="meta.priv.t">
+  <meta name="twitter:description" content="Aviso de privacidad de DEMONBEAGLE: qué datos recabamos, para qué los usamos y cómo ejercer tus derechos." data-i18n-content="meta.priv.d">
+  <meta name="twitter:image" content="https://demonbeagle.com/img/og.jpg?v=1">
+  <meta name="theme-color" content="#15111a">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/menu.css?v=6">
+  <link rel="stylesheet" href="/css/privacidad.css?v=1">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Si la página va a verse en inglés, el cuerpo se oculta un instante para que no se vea el español antes del cambio de idioma
+       (idioma.js lo muestra en cuanto traduce; el temporizador es solo un seguro). */
+    (function () {
+      try {
+        var g = localStorage.getItem("idioma");
+        var l = (g === "es" || g === "en") ? g : (String((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+        if (l === "en") {
+          document.documentElement.classList.add("i18n-espera");
+          setTimeout(function () { document.documentElement.classList.remove("i18n-espera"); }, 1500);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>html.i18n-espera body { visibility: hidden; }</style>
+  <link rel="expect" href="#i18n-listo" blocking="render">
+</head>
+<body>
+  <nav class="menu menu-regla" aria-label="Principal" data-i18n-aria="nav.principal">
+    <a class="marca" href="/#home"><img class="logo-marca" src="/img/logo.webp" width="1800" height="397" alt="DEMONBEAGLE"></a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú" data-i18n-aria="menu.abrir"><span></span><span></span><span></span></button>
+    <div class="panel" id="menu-panel">
+      <ul>
+        <li><a href="/#home" data-i18n="nav.home">INICIO</a></li>
+        <li><a href="/stock/" data-i18n="nav.stock">CATALOGO</a></li>
+        <li><a class="nav-design" href="/design/" data-i18n="nav.design">DESIGN</a></li>
+        <li><a href="/inquiries/" data-i18n="nav.customs">INQUIRIES</a></li>
+        <li><a href="/faq/" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+      <button class="idioma idioma-menu" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
+    </div>
+  </nav>
+
+  <main class="priv">
+    <h1 data-i18n="priv.titulo">AVISO DE PRIVACIDAD</h1>
+    <p class="priv-marca" data-i18n="priv.marca">DEMONBEAGLE</p>
+
+    <div class="priv-cuerpo">
+      <section aria-labelledby="p-1">
+        <h2 id="p-1" data-i18n="priv.h1">RESPONSABLE</h2>
+        <p data-i18n="priv.p1">José Sánchez Hernández (DEMONBEAGLE Tufted Art), con domicilio en Mexicali, Baja California, México, es responsable del uso y protección de tus datos personales.</p>
+        <p><span data-i18n="priv.contacto">Contacto:</span> <a href="mailto:demonbeagle@gmail.com">demonbeagle@gmail.com</a> · WhatsApp: <a href="https://wa.me/524521201009" target="_blank" rel="noopener">+52 (452) 120 1009</a></p>
+      </section>
+
+      <section aria-labelledby="p-2">
+        <h2 id="p-2" data-i18n="priv.h2">DATOS QUE RECABAMOS</h2>
+        <p data-i18n="priv.p2">Nombre, número de teléfono, ciudad, correo electrónico (si lo proporcionas) y las respuestas que envíes en nuestros formularios, por ejemplo el tipo de pieza que buscas y tu presupuesto aproximado.</p>
+      </section>
+
+      <section aria-labelledby="p-3">
+        <h2 id="p-3" data-i18n="priv.h3">PARA QUE USAMOS TUS DATOS</h2>
+        <ol>
+          <li data-i18n="priv.l1">Contactarte por WhatsApp, teléfono o correo para atender tu solicitud.</li>
+          <li data-i18n="priv.l2">Enviarte cotizaciones e información sobre piezas disponibles o personalizadas.</li>
+          <li data-i18n="priv.l3">Dar seguimiento a tu pedido, compra o envío.</li>
+        </ol>
+        <p data-i18n="priv.p3">De forma adicional, podemos avisarte sobre nuevas piezas o drops. Si no quieres recibir estos avisos, escríbenos y dejaremos de enviarlos.</p>
+      </section>
+
+      <section aria-labelledby="p-4">
+        <h2 id="p-4" data-i18n="priv.h4">TRANSFERENCIA DE DATOS</h2>
+        <p data-i18n="priv.p4">No vendemos ni compartimos tus datos personales con terceros, salvo cuando sea necesario para enviar tu pieza (por ejemplo, la paquetería) o cuando lo exija una autoridad.</p>
+      </section>
+
+      <section aria-labelledby="p-5">
+        <h2 id="p-5" data-i18n="priv.h5">TUS DERECHOS</h2>
+        <p data-i18n="priv.p5">Puedes pedir acceder, corregir o eliminar tus datos, u oponerte a su uso, escribiendo al correo de contacto. Responderemos tu solicitud en un plazo razonable.</p>
+      </section>
+
+      <section aria-labelledby="p-6">
+        <h2 id="p-6" data-i18n="priv.h6">CAMBIOS A ESTE AVISO</h2>
+        <p data-i18n="priv.p6">Cualquier cambio se publicará en esta misma página.</p>
+      </section>
+
+      <p class="priv-fecha" data-i18n="priv.fecha">Última actualización: diciembre de 2026.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <span>&copy; <span id="anio">2026</span> DEMONBEAGLE · MEXICALI, B.C.</span>
+    <a class="pie-wa" href="https://wa.me/524521201009" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-i18n-aria="pie.wa"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WHATSAPP</span></a>
+    <a class="pie-link" href="/privacidad/" data-i18n="pie.priv">PRIVACIDAD</a>
+    <button class="idioma" type="button" data-cambiar aria-label="Cambiar idioma / Change language" title="ES / EN"><span data-l="es">ES</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
+  </footer>
+  <script src="/js/idioma.js?v=7"></script>
+  <i id="i18n-listo" hidden></i>
+  <script src="/js/menu.js?v=3"></script>
+  <script src="/js/promo.js?v=4"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

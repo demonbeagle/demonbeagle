@@ -227,6 +227,15 @@ body > footer.pie {
 .pie-wa:hover, .pie-wa:focus-visible { color: var(--texto); opacity: 1; }
 .pie-wa:focus-visible { outline: 1px solid var(--texto-suave); outline-offset: 4px; border-radius: 2px; }
 
+/* Enlace al aviso de privacidad en el pie */
+.pie-link {
+  padding: 0.5rem 0; margin: -0.5rem 0;
+  color: var(--texto-suave); text-decoration: none; letter-spacing: 0.08em; opacity: 0.75;
+  transition: opacity 0.2s, color 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.pie-link:hover, .pie-link:focus-visible { color: var(--texto); opacity: 1; }
+.pie-link:focus-visible { outline: 1px solid var(--texto-suave); outline-offset: 4px; border-radius: 2px; }
+
 /* Logo de la marca en el menú (imagen con fondo transparente) */
 .menu .marca, .galeria-cabecera .marca { display: inline-flex; align-items: center; padding: 0; line-height: 0; background: none; border: 0; cursor: pointer; }
 .logo-marca { display: block; width: auto; height: clamp(2.3rem, 5.5vw, 3rem); }

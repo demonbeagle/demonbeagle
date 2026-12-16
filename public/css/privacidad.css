@@ -1,0 +1,12 @@
+/* Aviso de privacidad: texto corrido, legible, alineado a la izquierda */
+.priv-marca { margin: 0 auto; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--ambar); }
+.priv-cuerpo { max-width: 760px; margin: 2.5rem auto 0; text-align: left; }
+.priv-cuerpo section { margin-bottom: 2.2rem; }
+.priv-cuerpo h2 { margin: 0 0 0.7rem; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.18em; color: var(--ambar); }
+.priv-cuerpo p { max-width: none; margin: 0 0 0.9rem; text-align: left; line-height: 1.65; }
+.priv-cuerpo ol { margin: 0 0 0.9rem; padding: 0; list-style: none; counter-reset: p; color: var(--texto-suave); }
+.priv-cuerpo li { position: relative; padding-left: 1.8rem; margin: 0.45rem 0; line-height: 1.6; counter-increment: p; }
+.priv-cuerpo li::before { content: counter(p) "."; position: absolute; left: 0; top: 0; color: var(--ambar); }
+.priv-cuerpo a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--ambar); overflow-wrap: anywhere; }
+.priv-cuerpo a:hover, .priv-cuerpo a:focus-visible { color: var(--ambar); }
+.priv-fecha { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid #4a4256; font-size: 0.85rem; }

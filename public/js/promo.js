@@ -6,7 +6,7 @@
     inicio: "2026-12-14T00:00:00-08:00",     // desde cuándo (hora de Mexicali / Tijuana)
     fin: "2026-12-25T23:59:59-08:00",        // hasta cuándo: se apaga solo, y el banner y los precios vuelven a la normalidad
     descuento: 0.10,                         // 10%
-    excluir: ["ytek"]                        // piezas que NO entran al descuento (la clave de data-ficha)
+    excluir: []                             // piezas que NO entran al descuento (la clave de data-ficha)
   };
 
   // Prueba en la computadora: abrir /stock/?promo=1 (solo funciona en localhost)
@@ -28,7 +28,7 @@
     var txt = document.createElement("span");
     txt.className = "promo-txt";
     txt.setAttribute("data-i18n", "promo.txt");
-    txt.textContent = "10% DE DESCUENTO EN LA TIENDA HASTA EL 25 DE DIC · EXCEPTO YTEK";
+    txt.textContent = "10% DE DESCUENTO EN LA TIENDA HASTA EL 25 DE DIC";
     banner.appendChild(txt);
     document.body.insertBefore(banner, document.body.firstChild);
   }

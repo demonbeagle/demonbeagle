@@ -254,6 +254,8 @@ body > footer.pie {
   .menu .marca, .galeria-cabecera .marca { top: calc(2.5rem - clamp(2.3rem, 5.5vw, 3rem) / 2); }
   /* En pantallas con menú hamburguesa, el botón siempre se ve (aunque las opciones se desvanezcan al bajar) */
   .menu.menu-oculto .hamb, .galeria-cabecera.menu-oculto .hamb { opacity: 1; visibility: visible; transition: none; }
+  /* Si se abre el menú hamburguesa con la página ya bajada, las opciones del panel se ven (no esperan a subir) */
+  .menu.menu-oculto.abierto-menu li, .galeria-cabecera.menu-oculto.abierto-menu li { opacity: 1; visibility: visible; transition: none; }
 }
 @media (min-width: 901px) {
   .menu .panel, .galeria-cabecera .panel,
